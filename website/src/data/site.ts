@@ -43,7 +43,7 @@ export function getChrome(): SiteChrome {
         {
           title: 'Skills',
           links: [
-            { href: '/skills/sneat/', label: 'Sneat skill' },
+            { href: '/skills/sneat/', label: 'sneat skill' },
             { href: '/skills/wb/', label: 'WB skills' },
             { href: '/skills/specscore/', label: 'SpecScore skills' },
             { href: '/skills/datatug/', label: 'DataTug skill' },

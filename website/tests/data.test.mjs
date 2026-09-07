@@ -7,6 +7,18 @@ import { AGENTS } from '../src/data/agents.ts';
 import { MOMENTS } from '../src/data/moments.ts';
 import { HERO_VARIANTS, HERO } from '../src/data/hero.ts';
 import { CHANNELS } from '../src/data/channels.ts';
+import * as capabilitiesNs from '../src/data/capabilities.ts';
+import * as appsNs from '../src/data/apps.ts';
+import * as skillsNs from '../src/data/skills.ts';
+import * as agentsNs from '../src/data/agents.ts';
+import * as momentsNs from '../src/data/moments.ts';
+import * as heroNs from '../src/data/hero.ts';
+import * as channelsNs from '../src/data/channels.ts';
+// site.ts is deliberately excluded: it exports functions (getSite/getChrome),
+// not arrays, and getChrome().brand + .tld are an intentional split — the
+// shared @sneat/astro Header/Footer renders them as one "Sneat.ai" brand
+// mark, styling the tld separately. That is the pattern the brand rule
+// allows, not a bare "Sneat".
 
 const unique = (xs) => new Set(xs).size === xs.length;
 const FORBIDDEN = /revolutionary|best-in-class|magic/i;
@@ -68,5 +80,37 @@ test('hero variant A is the default and every variant has three CTAs', () => {
     assert.equal(v.primary.href, '/chat');
     assert.ok(v.secondary.href && v.tertiary.href);
     assert.doesNotMatch(v.headline, FORBIDDEN);
+  }
+});
+
+const BARE_SNEAT = /\bSneat\b(?![.\s]*(?:Co\.|ai\b|app\b|apps\b|work\b|club\b|money\b|dev\b|AI\b|Chat\b|ecosystem\b|platform\b|product\b|products\b|module\b|modules\b|MCP\b|skill\b|skills\b))(?!Bot)/;
+
+test('every string field in src/data/*.ts avoids a bare "Sneat" outside the allowed compound forms', () => {
+  const namespaces = { capabilitiesNs, appsNs, skillsNs, agentsNs, momentsNs, heroNs, channelsNs };
+  const seen = new Set();
+  const walk = (value, path) => {
+    if (typeof value === 'string') {
+      assert.doesNotMatch(value, BARE_SNEAT, path);
+      return;
+    }
+    if (typeof value === 'function') {
+      if (value.length > 0) return; // needs args, not a data getter
+      let result;
+      try { result = value(); } catch { return; }
+      walk(result, `${path}()`);
+      return;
+    }
+    if (Array.isArray(value)) {
+      value.forEach((v, i) => walk(v, `${path}[${i}]`));
+      return;
+    }
+    if (value && typeof value === 'object') {
+      if (seen.has(value)) return;
+      seen.add(value);
+      for (const [k, v] of Object.entries(value)) walk(v, `${path}.${k}`);
+    }
+  };
+  for (const [nsName, ns] of Object.entries(namespaces)) {
+    for (const [exportName, value] of Object.entries(ns)) walk(value, `${nsName}.${exportName}`);
   }
 });

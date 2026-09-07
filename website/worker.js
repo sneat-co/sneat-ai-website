@@ -1,6 +1,8 @@
 // Edge router for sneat.ai: static landing first; under /chat an asset miss
 // gets the Angular shell (dist/chat/index.html) so deep links load; every
-// other miss stays a 404 (auto-trailing-slash + 404-page semantics preserved).
+// other reserved miss serves the branded dist/404.html (not_found_handling:
+// "404-page"). serveWithAppShell branches on response status 404 regardless
+// of body, so /chat/* deep links still get the shell ahead of that fallback.
 import { serveWithAppShell } from '@sneat/astro/scripts/worker.mjs';
 
 export function isChatPath(pathname) {
