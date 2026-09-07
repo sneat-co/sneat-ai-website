@@ -4,11 +4,13 @@ import { InputGroup } from 'primeng/inputgroup';
 import { InputText } from 'primeng/inputtext';
 import { Button } from 'primeng/button';
 import { ChatStore } from '../chat-store';
+import { ProviderPicker } from './provider-picker';
 
 @Component({
   selector: 'app-composer',
-  imports: [FormsModule, InputGroup, InputText, Button],
+  imports: [FormsModule, InputGroup, InputText, Button, ProviderPicker],
   template: `
+    <app-provider-picker />
     <p-inputgroup>
       <p-button icon="pi pi-paperclip" [text]="true" ariaLabel="Attach" />
       <input

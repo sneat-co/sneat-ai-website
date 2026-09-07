@@ -1,14 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ToggleSwitch } from 'primeng/toggleswitch';
-import { Select } from 'primeng/select';
 import { Tag } from 'primeng/tag';
 import { ChatStore } from '../chat-store';
-import { SCOPES, MODELS, type ScopeId } from '../mock/conversation';
+import { SCOPES, type ScopeId } from '../mock/conversation';
 
 @Component({
   selector: 'app-context-panel',
-  imports: [FormsModule, ToggleSwitch, Select, Tag],
+  imports: [FormsModule, ToggleSwitch, Tag],
   template: `
     <section>
       <h3>What the model can see</h3>
@@ -21,14 +20,6 @@ import { SCOPES, MODELS, type ScopeId } from '../mock/conversation';
           />
         </div>
       }
-    </section>
-    <section>
-      <h3>Model</h3>
-      <p-select
-        [options]="models"
-        [ngModel]="store.model()"
-        (ngModelChange)="store.model.set($event)"
-      />
     </section>
     <section>
       <h3>Channels</h3>
@@ -51,7 +42,6 @@ import { SCOPES, MODELS, type ScopeId } from '../mock/conversation';
 export class ContextPanel {
   protected readonly store = inject(ChatStore);
   protected readonly scopes = SCOPES;
-  protected readonly models = MODELS;
 
   protected setScope(id: ScopeId, value: boolean) {
     this.store.scopes.update((scopes) => ({ ...scopes, [id]: value }));
