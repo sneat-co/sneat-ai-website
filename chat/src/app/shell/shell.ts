@@ -2,6 +2,7 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { Toolbar } from 'primeng/toolbar';
 import { Button } from 'primeng/button';
 import { Drawer } from 'primeng/drawer';
+import { Tag } from 'primeng/tag';
 import { SpaceRail } from '../rail/space-rail';
 import { ContextPanel } from '../context/context-panel';
 import { Composer } from '../composer/composer';
@@ -9,7 +10,7 @@ import { Thread } from '../thread/thread';
 
 @Component({
   selector: 'app-shell',
-  imports: [Toolbar, Button, Drawer, SpaceRail, ContextPanel, Composer, Thread],
+  imports: [Toolbar, Button, Drawer, Tag, SpaceRail, ContextPanel, Composer, Thread],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })

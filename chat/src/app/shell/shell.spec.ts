@@ -3,7 +3,11 @@ import { Shell } from './shell';
 import { appConfig } from '../app.config';
 
 describe('Shell', () => {
+  const originalMatchMedia = window.matchMedia;
+
   beforeEach(() => TestBed.configureTestingModule({ imports: [Shell], providers: appConfig.providers }));
+  afterEach(() => { window.matchMedia = originalMatchMedia; });
+
   it('renders rail, thread and panel on desktop', () => {
     window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })) as any;
     const f = TestBed.createComponent(Shell); f.detectChanges();

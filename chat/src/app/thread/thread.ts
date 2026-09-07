@@ -19,7 +19,7 @@ import { GraphCard } from './graph-card';
       }
     }
   </div>`,
-  styles: `.messages { display: grid; gap: .75rem; padding: 1rem; } .bubble { max-width: 70%; padding: .6rem .9rem; border-radius: 14px; background: var(--p-surface-100); margin: 0; } .you { margin-left: auto; background: var(--sneat-accent); color: #fff; }`,
+  styles: `:host { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; } .messages { display: grid; gap: .75rem; padding: 1rem; } .bubble { max-width: 70%; padding: .6rem .9rem; border-radius: 14px; background: var(--p-surface-100); margin: 0; } .you { margin-left: auto; background: var(--sneat-accent); color: #fff; }`,
 })
 export class Thread {
   readonly store = inject(ChatStore);

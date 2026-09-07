@@ -14,9 +14,9 @@ import type { ActionMessage } from '../mock/conversation';
       <p class="detail">{{ current().detail }}</p>
       @if (current().state === 'proposed') {
         <div class="actions">
-          <p-button label="Confirm" icon="pi pi-check" data-action="confirm" (click)="store.confirm(message().id)" />
+          <p-button label="Confirm" icon="pi pi-check" data-action="confirm" (click)="store.confirm(current().id)" />
           <p-button label="Edit" icon="pi pi-pencil" [outlined]="true" />
-          <p-button label="Cancel" icon="pi pi-times" [text]="true" severity="secondary" data-action="cancel" (click)="store.cancel(message().id)" />
+          <p-button label="Cancel" icon="pi pi-times" [text]="true" severity="secondary" data-action="cancel" (click)="store.cancel(current().id)" />
         </div>
       }
     </p-card>`,
