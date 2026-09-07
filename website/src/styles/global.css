@@ -26,3 +26,10 @@ pre { background: var(--code-bg); color: var(--code-fg); border: 1px solid var(-
     html[data-reveal="css"] [data-reveal] { animation: reveal 0.6s var(--ease) both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
 }
+
+/* Mobile overflow guard: grid and flex tracks must never be sized by the
+   intrinsic width of a <pre>; code blocks scroll inside their own box, and
+   install commands wrap so they fit a phone screen. */
+:is(.grid, .panels, .cards, .tiles, .moments, .rows, .list, .points, .install, .chain) > * { min-width: 0; }
+pre { max-width: 100%; box-sizing: border-box; }
+.install pre, .install code { white-space: pre-wrap; overflow-wrap: anywhere; }
