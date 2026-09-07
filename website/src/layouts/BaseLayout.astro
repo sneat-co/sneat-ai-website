@@ -17,6 +17,9 @@ interface Props {
 }
 const { title, description, transparentNav = false, noindex = false, ogImage, jsonld = [] } = Astro.props;
 const site = getSite();
+const siteJsonld = [
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Sneat AI', applicationCategory: 'ProductivityApplication', operatingSystem: 'Web, macOS, Linux', url: 'https://sneat.ai', description: site.description, offers: { '@type': 'Offer', price: '0' }, publisher: { '@type': 'Organization', name: 'Sneat Co.', url: 'https://sneat.co' } },
+];
 ---
 
 <SneatBaseLayout
@@ -29,7 +32,7 @@ const site = getSite();
   transparentNav={transparentNav}
   noindex={noindex}
   ogImage={ogImage}
-  jsonld={jsonld}
+  jsonld={[...siteJsonld, ...jsonld]}
   langSwitcher={false}
 >
   <slot name="head" slot="head" />
