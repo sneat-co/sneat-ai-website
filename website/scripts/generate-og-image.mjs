@@ -16,8 +16,11 @@ const HEIGHT = 630;
 const BG = '#0f766e';
 const FG = '#ffffff';
 
-const headline = 'An AI that already knows your family, your work and your code.';
-const headline2 = 'It asks before it acts.';
+const headlineLines = [
+  'An AI that already knows your family,',
+  'your work and your code.',
+  'It asks before it acts.',
+];
 
 const svg = `
 <svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
@@ -30,9 +33,8 @@ const svg = `
   </defs>
   <rect width="${WIDTH}" height="${HEIGHT}" fill="${BG}" />
   <text x="80" y="160" class="wordmark" font-size="88" fill="${FG}">Sneat AI</text>
-  <text x="80" y="300" class="headline" font-size="46" fill="${FG}">
-    <tspan x="80" dy="0">${headline}</tspan>
-    <tspan x="80" dy="60">${headline2}</tspan>
+  <text x="80" y="280" class="headline" font-size="46" fill="${FG}">
+    ${headlineLines.map((line, i) => `<tspan x="80" dy="${i === 0 ? 0 : 60}">${line}</tspan>`).join('\n    ')}
   </text>
   <text x="80" y="${HEIGHT - 60}" class="domain" font-size="32" fill="${FG}">sneat.ai</text>
 </svg>
