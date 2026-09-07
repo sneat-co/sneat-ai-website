@@ -199,4 +199,40 @@ describe('ChatStore', () => {
     expect(store.selectedProvider()).toBe('claude-cli');
     expect(store.selectedModel()).toBe('default');
   });
+
+  it('starts a signed-in space with a fresh thread, never the unauthenticated preview mock conversation', async () => {
+    const fakeUser: AuthUser = { uid: 'u1', displayName: 'Test User', email: 'u1@test.dev' };
+    const authService = {
+      user: signal<AuthUser | null>(null),
+      signIn: vi.fn().mockImplementation(async () => authService.user.set(fakeUser)),
+    };
+    // A real family space happens to share the mock's literal id, the
+    // worst case for the mock conversation leaking through.
+    const initUserRecord = vi
+      .fn()
+      .mockResolvedValue({ family: { id: 'family', type: 'family', title: 'The Family' } });
+    const getChatOptions = vi.fn().mockResolvedValue({ providers: [], defaultProvider: '' });
+
+    TestBed.configureTestingModule({
+      providers: [
+        ...appConfig.providers,
+        { provide: AuthService, useValue: authService },
+        {
+          provide: ChatApiService,
+          useValue: { initUserRecord, getChatOptions, apiBaseUrl: 'http://localhost:4310/v0/' },
+        },
+      ],
+    });
+    const store = TestBed.inject(ChatStore);
+
+    // Before sign-in, the unauthenticated preview still shows its mock
+    // conversation — mock data isn't gone, just never reused once signed in.
+    expect(store.messages().some((m) => m.id === 'f1')).toBe(true);
+
+    await store.signIn();
+
+    const messages = store.messages();
+    expect(messages.some((m) => m.id.startsWith('f'))).toBe(false);
+    expect(messages.every((m) => m.kind === 'text')).toBe(true);
+  });
 });

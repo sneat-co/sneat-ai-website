@@ -1,20 +1,25 @@
 <div class="shell" [class.shell--mobile]="isMobile()">
   @if (isMobile()) {
     <p-toolbar class="topbar">
-      <ng-template #start><p-button icon="pi pi-bars" [text]="true" (onClick)="railOpen.set(true)" ariaLabel="Spaces" /></ng-template>
+      <ng-template #start>
+        <p-button icon="pi pi-bars" [text]="true" (onClick)="railOpen.set(true)" ariaLabel="Menu" />
+      </ng-template>
       <ng-template #center><strong>Sneat Chat</strong></ng-template>
-      <ng-template #end><p-button icon="pi pi-sliders-h" [text]="true" (onClick)="panelOpen.set(true)" ariaLabel="Context" /></ng-template>
     </p-toolbar>
     <p-drawer [(visible)]="railOpen" position="left"><app-space-rail /></p-drawer>
-    <p-drawer [(visible)]="panelOpen" position="right"><app-context-panel /></p-drawer>
   } @else {
     <aside class="rail"><app-space-rail /></aside>
   }
   <main class="thread">
     @if (store.user(); as user) {
       <div class="preview-strip preview-strip--live">
-        <span>Signed in as {{ user.displayName || user.email || user.uid }} — talking to the real Sneat.ai agent.</span>
-        @if (store.error(); as err) { <p-tag [value]="err" severity="danger" /> }
+        <span
+          >Signed in as {{ user.displayName || user.email || user.uid }} — talking to the real
+          Sneat.ai agent.</span
+        >
+        @if (store.error(); as err) {
+          <p-tag [value]="err" severity="danger" />
+        }
         <p-button label="Sign out" [text]="true" size="small" (onClick)="signOut()" />
       </div>
     } @else {
@@ -23,7 +28,7 @@
         <p-button label="Sign in" size="small" [loading]="signingIn()" (onClick)="signIn()" />
       </div>
     }
-    <app-thread /><app-composer />
+    <app-thread />
+    <div class="composer-bar"><app-composer /></div>
   </main>
-  @if (!isMobile()) { <aside class="panel"><app-context-panel /></aside> }
 </div>

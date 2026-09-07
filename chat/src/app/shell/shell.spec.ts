@@ -5,23 +5,41 @@ import { appConfig } from '../app.config';
 describe('Shell', () => {
   const originalMatchMedia = window.matchMedia;
 
-  beforeEach(() => TestBed.configureTestingModule({ imports: [Shell], providers: appConfig.providers }));
-  afterEach(() => { window.matchMedia = originalMatchMedia; });
+  beforeEach(() =>
+    TestBed.configureTestingModule({ imports: [Shell], providers: appConfig.providers }),
+  );
+  afterEach(() => {
+    window.matchMedia = originalMatchMedia;
+  });
 
-  it('renders rail, thread and panel on desktop', () => {
-    window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })) as any;
-    const f = TestBed.createComponent(Shell); f.detectChanges();
+  it('renders the rail (with Settings), the thread, and a sticky composer bar on desktop', () => {
+    window.matchMedia = ((q: string) => ({
+      matches: false,
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+    })) as any;
+    const f = TestBed.createComponent(Shell);
+    f.detectChanges();
     const el: HTMLElement = f.nativeElement;
     expect(el.querySelector('.rail')).toBeTruthy();
     expect(el.querySelector('.thread')).toBeTruthy();
-    expect(el.querySelector('.panel')).toBeTruthy();
+    expect(el.querySelector('.composer-bar app-composer')).toBeTruthy();
+    expect(el.querySelector('app-settings-panel')).toBeTruthy();
+    expect(el.textContent).toContain('Settings');
   });
-  it('collapses to one column with drawers on mobile', () => {
-    window.matchMedia = ((q: string) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} })) as any;
-    const f = TestBed.createComponent(Shell); f.detectChanges();
+
+  it('collapses to one column with a rail drawer on mobile', () => {
+    window.matchMedia = ((q: string) => ({
+      matches: true,
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+    })) as any;
+    const f = TestBed.createComponent(Shell);
+    f.detectChanges();
     const el: HTMLElement = f.nativeElement;
     expect(el.querySelector('.rail')).toBeNull();
-    expect(el.querySelector('.panel')).toBeNull();
     expect(el.querySelector('p-drawer')).toBeTruthy();
   });
 });

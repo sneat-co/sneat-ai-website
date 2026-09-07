@@ -19,6 +19,17 @@ const CONVERSATION_ID_STORAGE_PREFIX = 'sneatai-chat-conversation:';
 const PROVIDER_STORAGE_KEY = 'sneatai-chat-provider';
 const MODEL_STORAGE_KEY = 'sneatai-chat-model';
 
+/** What a real, signed-in space's thread starts with — never the
+ * unauthenticated preview's canned mock conversation. */
+const SIGNED_IN_WELCOME: Message[] = [
+  {
+    id: 'welcome',
+    kind: 'text',
+    from: 'ai',
+    text: "You're signed in. Ask anything, or forward something to get started.",
+  },
+];
+
 function readLocalStorage(key: string): string | null {
   try {
     return localStorage.getItem(key);
@@ -171,7 +182,10 @@ export class ChatStore {
       const family = entries.find((s) => s.type === 'family') ?? entries[0];
       if (family) {
         this.space.set(family.id);
-        this.all.update((all) => (all[family.id] ? all : { ...all, [family.id]: [] }));
+        // Always start a real space's thread fresh — never fall through to
+        // the unauthenticated preview's mock conversation, even if the
+        // server-assigned id happens to collide with a mock literal.
+        this.all.update((all) => ({ ...all, [family.id]: [...SIGNED_IN_WELCOME] }));
       }
     } catch (e) {
       this.error.set(e instanceof Error ? e.message : 'Could not load your spaces');

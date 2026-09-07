@@ -4,14 +4,13 @@ import { Button } from 'primeng/button';
 import { Drawer } from 'primeng/drawer';
 import { Tag } from 'primeng/tag';
 import { SpaceRail } from '../rail/space-rail';
-import { ContextPanel } from '../context/context-panel';
 import { Composer } from '../composer/composer';
 import { Thread } from '../thread/thread';
 import { ChatStore } from '../chat-store';
 
 @Component({
   selector: 'app-shell',
-  imports: [Toolbar, Button, Drawer, Tag, SpaceRail, ContextPanel, Composer, Thread],
+  imports: [Toolbar, Button, Drawer, Tag, SpaceRail, Composer, Thread],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
@@ -20,7 +19,6 @@ export class Shell {
   private readonly mediaQuery = window.matchMedia('(max-width: 900px)');
   protected readonly isMobile = signal(this.mediaQuery.matches);
   protected readonly railOpen = signal(false);
-  protected readonly panelOpen = signal(false);
   protected readonly signingIn = signal(false);
 
   constructor() {
