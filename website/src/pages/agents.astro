@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import StatusPill from '../components/StatusPill.astro';
+import ChannelBadges from '../components/ChannelBadges.astro';
+import { AGENTS } from '../data/agents.ts';
+import { appById } from '../data/apps.ts';
+---
+<BaseLayout title="Sneat AI agents — narrow jobs, clear limits" description="Bills, Assets, Contacts, Standup, Retro and Sourcer agents: what each watches, proposes and never does on its own.">
+  <main id="main"><section class="section"><div class="container">
+    <SectionHead eyebrow="Agents" title="Each agent has a narrow job and a clear 'never'." lede="An agent here is a named bundle of typed actions with a watch, a proposal and a limit. The limit is enforced by the runtime, not by the prompt." />
+    <ul class="list">{AGENTS.map((a) => <li id={a.slug}><header><h2>{a.name}</h2><StatusPill status={a.status} /></header><p class="tag">{a.tagline}</p>
+      <dl><div><dt>Watches</dt><dd>{a.watches}</dd></div><div><dt>Proposes</dt><dd>{a.proposes}</dd></div><div><dt>Never on its own</dt><dd>{a.neverAlone}</dd></div></dl>
+      <p class="meta">In {a.apps.map((id) => appById(id)!.name).join(', ')}</p><ChannelBadges channels={a.channels} /></li>)}</ul>
+  </div></section></main>
+</BaseLayout>
+<style>
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+  li { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.5rem; }
+  header { display: flex; justify-content: space-between; align-items: center; } h2 { margin: 0; font-size: 1.4rem; }
+  .tag { color: var(--color-text-muted); } dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+  dt { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-strong); } dd { margin: 0.2rem 0 0; }
+  .meta { font-size: 0.85rem; color: var(--color-text-faint); }
+  @media (max-width: 860px) { dl { grid-template-columns: 1fr; } }
+</style>

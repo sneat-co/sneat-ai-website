@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import StatusPill from '../../components/StatusPill.astro';
+import InstallBlock from '../../components/InstallBlock.astro';
+import CapabilityRow from '../../components/CapabilityRow.astro';
+import TrustChain from '../../components/TrustChain.astro';
+import UiFrame from '../../components/UiFrame.astro';
+import { SKILLS, type Skill } from '../../data/skills.ts';
+import { capabilityById } from '../../data/capabilities.ts';
+export function getStaticPaths() { return SKILLS.map((s) => ({ params: { slug: s.slug }, props: { skill: s } })); }
+interface Props { skill: Skill }
+const { skill } = Astro.props;
+const caps = skill.capabilities.map((id) => capabilityById(id)!);
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: `${skill.name} skill`, applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS, Linux', url: `https://sneat.ai/skills/${skill.slug}/`, softwareHelp: skill.docs, downloadUrl: skill.repo, offers: { '@type': 'Offer', price: '0' } }];
+---
+<BaseLayout title={`${skill.name} skill — ${skill.tagline}`} description={skill.blurb} jsonld={jsonld}>
+  <main id="main">
+    <section class="section"><div class="container grid">
+      <div><p class="eyebrow">Skill · <StatusPill status={skill.status} /></p><h1>{skill.name}</h1><p class="sub">{skill.blurb}</p>
+        <p class="links"><a href={skill.skillSource}>Read the SKILL.md</a> · <a href={skill.repo}>Repository</a> · <a href={skill.docs}>Docs</a></p></div>
+      <UiFrame title="Example" kind="chat">{skill.example.map((e) => <p class={e.from}>{e.text}{e.action && <code class="act">{e.action}</code>}</p>)}</UiFrame>
+    </div></section>
+    <section class="section alt"><div class="container"><SectionHead eyebrow="Install" title="Pick your agent." /><InstallBlock prerequisite={skill.prerequisite} install={skill.install} /></div></section>
+    <section class="section"><div class="container"><SectionHead eyebrow="What it reaches" title="Capabilities behind this skill." /><ul class="rows">{caps.map((c) => <CapabilityRow capability={c} />)}</ul></div></section>
+    <section class="section alt"><div class="container"><SectionHead eyebrow="The chain" title="How a request reaches your data." /><TrustChain /></div></section>
+  </main>
+</BaseLayout>
+<style>
+  .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+  .sub { color: var(--color-text-muted); font-size: 1.1rem; } .alt { background: var(--color-bg-2); }
+  .you, .agent { padding: 0.5rem 0.8rem; border-radius: 12px; margin: 0 0 0.5rem; font-size: 0.9rem; } .you { background: var(--color-accent); color: #fff; } .agent { background: var(--color-soft); }
+  .act { display: block; margin-top: 0.3rem; font-size: 0.75rem; color: var(--color-text-faint); }
+  .rows { list-style: none; padding: 0; margin: 0; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

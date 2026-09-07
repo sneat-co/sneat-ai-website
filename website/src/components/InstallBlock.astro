@@ -12,10 +12,10 @@ const { prerequisite, install } = Astro.props;
     </details>
   ))}
 </div>
-<style>
+<style is:global>
   .install { display: grid; gap: 0.5rem; }
-  .label { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-faint); margin: 0 0 0.3rem; }
-  details { border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
-  summary { cursor: pointer; padding: 0.6rem 0.9rem; font-weight: 600; }
-  details pre { margin: 0; border-radius: 0 0 var(--radius-sm) var(--radius-sm); border-width: 1px 0 0; }
+  .install .label { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-faint); margin: 0 0 0.3rem; }
+  .install details { border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
+  .install summary { cursor: pointer; padding: 0.6rem 0.9rem; font-weight: 600; }
+  .install details pre { margin: 0; border-radius: 0 0 var(--radius-sm) var(--radius-sm); border-width: 1px 0 0; }
 </style>

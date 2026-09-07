@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrustChain from '../components/TrustChain.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<BaseLayout title="Trust — how Sneat AI reaches your data" description="The typed-action contract, propose-then-confirm, storage isolation, Space-bounded data, private storage, your own model and what we log.">
+  <main id="main">
+    <section class="section"><div class="container-narrow">
+      <p class="eyebrow">Trust</p>
+      <h1>How a request reaches your data, and where it stops.</h1>
+      <p class="lede">Every surface, from Telegram to your terminal, goes through the same rules. This page states them plainly, one at a time.</p>
+
+      <h2>1. The typed-action contract</h2>
+      <p>The model emits actions from a published registry (<code>sneat convo actions --json</code>). Each action has a scope, parameters and a confirmation flag. The runtime validates every action before anything runs. The registry is the same one the CLI, the bot and the web app read, so there is no separate list of "what the AI can do".</p>
+
+      <h2>2. Propose, then confirm</h2>
+      <p>Actions that create, change, delete or spend are proposals until you confirm. Reads are not. Destructive actions always confirm, even when an agent is told to auto-approve. That rule is enforced by the runtime that executes the action, not by the wording of a prompt.</p>
+
+      <h2>3. Storage isolation</h2>
+      <p>The model never reads or writes the datastore. Application facades do, the same ones the apps use. The model receives action definitions and the slice of data the scope allows.</p>
+
+      <TrustChain />
+
+      <h2>4. Space-bounded data</h2>
+      <p>Records belong to a Space, and access follows that Space's membership. There is no per-user shadow copy for the assistant. Add or remove someone from a Space and their access to it, through any surface, changes with them.</p>
+
+      <h2>5. Private storage</h2>
+      <p>OpenVaultDB lets a Space keep its records in a store you control. Sneat AI reads through the same facades; it does not receive a copy.</p>
+
+      <h2>6. Your model, your key</h2>
+      <p>Claude by default. Bring your own key or provider. The action contract does not change with the model, so switching providers does not change what the assistant can reach or how a change gets confirmed.</p>
+
+      <h2>7. No anonymous accounts</h2>
+      <p>An account exists to connect people. Reading public things needs no sign-in; writing does. We do not create anonymous accounts.</p>
+
+      <h2>8. What we log</h2>
+      <p>Actions and confirmations, so you can see what changed and why. Not your conversations for training.</p>
+    </div></section>
+
+    <CtaBand title="See the contract in your own words." lede="Try it in Sneat Chat, or read the skills that carry the same rules into your terminal." primary={{ href: '/chat', label: 'Open Sneat Chat' }} secondary={{ href: '/skills/', label: 'Browse skills' }} />
+  </main>
+</BaseLayout>
+<style>
+  .container-narrow { padding-block: clamp(1rem, 4vw, 2rem); }
+  h1 { margin: 0.5rem 0 1rem; font-size: clamp(2rem, 4.5vw, 3rem); }
+  .lede { color: var(--color-text-muted); font-size: 1.1rem; max-width: 60ch; margin-bottom: 2.5rem; }
+  h2 { margin-top: 2.75rem; }
+  h2 + p { color: var(--color-text-muted); max-width: 68ch; }
+  code { font-family: var(--font-mono); font-size: 0.85em; background: var(--color-bg-3); padding: 0.1rem 0.35rem; border-radius: 4px; }
+</style>
