@@ -11,3 +11,5 @@ specscore.local.yaml
 .specscore-lifecycle.lock
 .superpowers/
 .claude/launch.json
+website/.screenshots/
+website/lighthouse-*.json

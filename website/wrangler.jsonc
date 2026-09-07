@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sneat-ai-website",
+  "compatibility_date": "2026-09-01",
+  "main": "worker.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 },
+  // Apex only, per the house rule; www.sneat.ai gets a zone Redirect Rule → apex (301).
+  // The custom domain is attached out-of-band (dashboard/API) because the org CI token lacks Zone:DNS:Edit.
+  "routes": [{ "pattern": "sneat.ai", "custom_domain": true }]
+}
