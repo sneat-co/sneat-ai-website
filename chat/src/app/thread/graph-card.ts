@@ -21,7 +21,7 @@ import type { GraphCard as GraphCardMessage } from '../mock/conversation';
     .people { display: grid; gap: .5rem; }
     .person { display: grid; gap: .1rem; }
     .name { font-weight: 600; }
-    .path { color: var(--p-text-muted-color); font-family: monospace; font-size: .85rem; }
+    .path { color: var(--p-text-muted-color); font-size: .9rem; }
     .note { color: var(--p-text-muted-color); font-size: .85rem; margin-top: .75rem; }
   `,
 })

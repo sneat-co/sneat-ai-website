@@ -38,6 +38,15 @@ import { SCOPES, MODELS, type ScopeId } from '../mock/conversation';
       <p-tag value="CLI" />
     </section>
   `,
+  styles: `
+    .scope-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.35rem 0;
+    }
+  `,
 })
 export class ContextPanel {
   protected readonly store = inject(ChatStore);
