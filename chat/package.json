@@ -3,10 +3,11 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build --configuration production --base-href /chat/",
+    "prepare:config": "node scripts/prepare-local-config.mjs",
+    "start": "pnpm prepare:config && ng serve",
+    "build": "pnpm prepare:config && ng build --configuration production --base-href /chat/",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test --watch=false"
+    "test": "pnpm prepare:config && ng test --watch=false"
   },
   "private": true,
   "packageManager": "pnpm@11.20.0",

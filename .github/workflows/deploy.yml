@@ -17,3 +17,4 @@ jobs:
       smoke-command: node scripts/post-deploy-smoke.mjs https://sneat.ai
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      PRIMEUI_LICENSE: ${{ secrets.PRIMEUI_LICENSE }}

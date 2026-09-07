@@ -2,6 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessC
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
+import { primeUILicense } from './primeui-license.local';
 
 // PrimeNG Aura's default primary is emerald (#10b981); white label text on
 // that background is 2.53:1, below WCAG AA for normal text. Swap the primary
@@ -30,6 +31,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
     provideBrowserGlobalErrorListeners(),
-    providePrimeNG({ theme: { preset: SneatPreset, options: { darkModeSelector: '.sneat-dark' } } }),
+    providePrimeNG({
+      theme: { preset: SneatPreset, options: { darkModeSelector: '.sneat-dark' } },
+      license: primeUILicense,
+    }),
   ],
 };

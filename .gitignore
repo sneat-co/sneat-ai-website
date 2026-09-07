@@ -13,3 +13,5 @@ specscore.local.yaml
 .claude/launch.json
 website/.screenshots/
 website/lighthouse-*.json
+chat/src/app/primeui-license.local.ts
+chat/.env.local

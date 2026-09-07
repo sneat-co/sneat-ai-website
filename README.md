@@ -49,6 +49,16 @@ A push to `main` that touches `website/`, `chat/`, or the workspace manifests ru
 
 The chosen mode is remembered in `localStorage['sneat-reveal']` per browser; visit `?reveal=` (empty value) to clear it and fall back to the default.
 
+## PrimeUI license
+
+`chat/` uses PrimeNG 22, which verifies a PrimeUI license at app init. For local
+dev, put `PRIMEUI_LICENSE=…` in `chat/.env.local` (gitignored); `chat`'s
+`prepare:config` script (run automatically before `start`, `build`, and `test`)
+reads it into the gitignored `chat/src/app/primeui-license.local.ts`. CI reads
+the license from the org-level `PRIMEUI_LICENSE` secret instead. Without a key
+the mockup still runs — PrimeNG just shows its "Invalid PrimeUI License"
+banner.
+
 ## Out-of-band steps
 
 These are founder or Cloudflare-dashboard actions, not part of CI:
