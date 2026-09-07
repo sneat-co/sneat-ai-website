@@ -6,6 +6,6 @@ export const CHANNELS: Channel[] = [
   { id: 'whatsapp', name: 'WhatsApp', blurb: 'The same conversational runtime on WhatsApp.', status: 'coming-soon' },
   { id: 'cli', name: 'Terminal', blurb: 'The sneat CLI: `sneat convo say "buy milk"` and authenticated commands.', status: 'beta' },
   { id: 'agent-skill', name: 'Agent skills', blurb: 'Claude Code, Codex, Hermes, Copilot CLI, Cursor and Gemini CLI call the CLI through a thin SKILL.md.', status: 'beta' },
-  { id: 'connector', name: 'ChatGPT and Claude connectors', blurb: 'Add Sneat to a consumer assistant without a terminal.', status: 'roadmap' },
+  { id: 'connector', name: 'ChatGPT and Claude connectors', blurb: 'Add Sneat AI to a consumer assistant without a terminal.', status: 'roadmap' },
   { id: 'app-ui', name: 'Sneat apps', blurb: 'Sneat.app, Sneat.work and Sneat.club show the same data with AI proposals inline.', status: 'live' },
 ];

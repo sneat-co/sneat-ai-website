@@ -73,7 +73,7 @@ Everything else in this spec is the assistant's design and is open to challenge.
 
 1. **Hero.** Headline "An AI that already knows your family, your work and your code — and never
    touches your data without asking." Sub-line names the three ways in. Primary CTA "Open Sneat
-   Chat" (`/chat`), secondary "Add Sneat to ChatGPT or Claude" (`/skills/sneat/`), tertiary text
+   Chat" (`/chat`), secondary "Add Sneat AI to ChatGPT or Claude" (`/skills/sneat/`), tertiary text
    link "Developer? Install the skills" (`/for-developers/`). Copy is stored as a variants array so
    a later Worker can split traffic; variant A ships.
 2. **Three ways in.** Chat on the web (sneat.ai/chat). Chat where you already chat (Telegram today,
