@@ -254,3 +254,15 @@ test('no placeholder prompt appears on more than one built page', () => {
     else assert.ok(hits <= 1, `the prompt for ${slot.id} appears on ${hits} pages, expected at most one`);
   }
 });
+
+test('v2 landing page renders the reference-mock content and leaves the home page untouched', () => {
+  const html = read('v2/index.html');
+  assert.match(html, /Less noise\./);
+  assert.match(html, /Knows your world/);
+  assert.match(html, /PART OF SOMETHING BIGGER/);
+  assert.match(html, /Calendarius/);
+  const v2Markup = html.slice(html.indexOf('class="v2"'), html.lastIndexOf('</body>')).replace(/<script[\s\S]*?<\/script>/g, ' ');
+  assert.doesNotMatch(v2Markup, /data-reveal/);
+  const home = read('index.html');
+  assert.match(home, /id="hero"/);
+});
