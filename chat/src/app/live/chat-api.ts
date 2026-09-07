@@ -8,6 +8,17 @@ export interface ChatUsage {
   turns: number;
   costMicroUSD: number;
   durationMS: number;
+  /** Space context + conversation history reads, before the prompt is built. */
+  contextMS?: number;
+  /** The single provider completion call; absent when no model was called. */
+  modelMS?: number;
+  /** Create/patch, validate and commit through the domain facades. */
+  actionMS?: number;
+  inputTokens?: number;
+  outputTokens?: number;
+  /** How the turn was answered: 'model', or 'fastpath' when a deterministic
+   * pattern matched and no model was called at all. */
+  route?: string;
 }
 
 export interface ChatSendResponse {

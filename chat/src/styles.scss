@@ -19,3 +19,11 @@ body {
   font-family: Inter, system-ui, sans-serif;
   background: var(--sneat-surface);
 }
+
+/* The usage tooltip is a small table of numbers, so its newlines must
+   survive; PrimeNG renders tooltips at the body, outside component styles. */
+.usage-tip .p-tooltip-text {
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}

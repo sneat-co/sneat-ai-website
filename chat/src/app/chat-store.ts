@@ -272,6 +272,7 @@ export class ChatStore {
                 pending: false,
                 provider: resp.provider,
                 model: resp.model,
+                usage: resp.usage,
               }
             : m,
         );

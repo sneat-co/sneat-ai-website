@@ -1,3 +1,4 @@
+import type { ChatUsage } from '../live/chat-api';
 // SpaceId is a plain string so a real, server-assigned space id (e.g.
 // "fam_7f3k9m2x") fits the same signal as the mock's 'family' | 'private' |
 // 'work' literals once the user signs in — see live/chat-api.ts.
@@ -17,6 +18,8 @@ export interface TextMessage {
   /** The provider/model that answered this turn, when the host reports it. */
   provider?: string;
   model?: string;
+  /** What the turn cost: timings, tokens, money, and whether a model ran. */
+  usage?: ChatUsage;
 }
 export interface ActionMessage {
   id: string;
