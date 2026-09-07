@@ -1,0 +1,42 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { capabilityById } from '../../data/capabilities.ts';
+import StatusPill from '../StatusPill.astro';
+const q = capabilityById('graph-relationship-queries')!;
+const shared = capabilityById('graph-shared-by-extensions')!;
+---
+<section id="graph" class="section alt"><div class="container grid">
+  <div data-reveal>
+    <SectionHead eyebrow="The relationship graph" title="Not a contact list. The parents of your kid's friend." lede="Every Sneat module reads and enriches one graph: who is whose parent, teammate, neighbour, customer. Calendar, lists, events, money, school and club all add edges. The longer you use it, the more questions it can answer." />
+    <ul class="points">
+      <li><strong>Reused everywhere.</strong> A parent added from a school RSVP shows up when the club needs a driver. <StatusPill status={shared.status} /></li>
+      <li><strong>Answers with a path.</strong> "Mia → Leo → Anna (Leo's mum)" so you can see why. <StatusPill status={q.status} /></li>
+      <li><strong>Yours to correct.</strong> The assistant proposes merges and links; owner-entered facts are never overwritten.</li>
+    </ul>
+  </div>
+  <figure class="graph" data-reveal aria-label="A small relationship graph: Mia is in Class 3B with Leo and Sofia; Anna is Leo's mum; Tom is Sofia's dad; both are linked to Saturday's match.">
+    <svg viewBox="0 0 420 300" role="img">
+      <g stroke="var(--color-border)" stroke-width="2">
+        <line x1="210" y1="60" x2="120" y2="140"/><line x1="210" y1="60" x2="300" y2="140"/><line x1="210" y1="60" x2="210" y2="150"/>
+        <line x1="120" y1="140" x2="80" y2="230"/><line x1="300" y1="140" x2="340" y2="230"/><line x1="80" y1="230" x2="210" y2="260"/><line x1="340" y1="230" x2="210" y2="260"/>
+      </g>
+      <g font-family="var(--font-sans)" font-size="13" text-anchor="middle">
+        <circle cx="210" cy="60" r="26" fill="var(--color-accent-soft)"/><text x="210" y="64">Class 3B</text>
+        <circle cx="210" cy="150" r="24" fill="var(--color-accent)"/><text x="210" y="154" fill="#fff">Mia</text>
+        <circle cx="120" cy="140" r="22" fill="var(--color-soft)"/><text x="120" y="144">Leo</text>
+        <circle cx="300" cy="140" r="22" fill="var(--color-soft)"/><text x="300" y="144">Sofia</text>
+        <circle cx="80" cy="230" r="24" fill="var(--warm-soft)"/><text x="80" y="234">Anna</text>
+        <circle cx="340" cy="230" r="24" fill="var(--warm-soft)"/><text x="340" y="234">Tom</text>
+        <rect x="150" y="242" width="120" height="34" rx="17" fill="var(--ink-950)"/><text x="210" y="264" fill="#fff">Sat match</text>
+      </g>
+    </svg>
+  </figure>
+</div></section>
+<style>
+  .alt { background: var(--color-bg-2); }
+  .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+  .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; color: var(--color-text-muted); }
+  .graph { margin: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1rem; }
+  svg { width: 100%; height: auto; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

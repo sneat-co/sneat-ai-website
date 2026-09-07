@@ -10,3 +10,4 @@ specscore.local.yaml
 **/.*.lifecycle-transaction.lock
 .specscore-lifecycle.lock
 .superpowers/
+.claude/launch.json

@@ -1,0 +1,15 @@
+---
+import SectionHead from '../SectionHead.astro';
+import StatusPill from '../StatusPill.astro';
+import { AGENTS } from '../../data/agents.ts';
+---
+<section id="agents" class="section"><div class="container">
+  <SectionHead eyebrow="Agents" title="Named agents with a narrow job and a clear 'never'." lede="Each one watches something, proposes something, and states what it will never do on its own." center />
+  <ul class="grid">{AGENTS.slice(0, 6).map((a) => <li data-reveal><a href={`/agents/#${a.slug}`}><strong>{a.name}</strong><span>{a.tagline}</span><StatusPill status={a.status} /></a></li>)}</ul>
+</div></section>
+<style>
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  a { display: grid; gap: 0.3rem; text-decoration: none; color: inherit; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 1rem; }
+  span { color: var(--color-text-muted); font-size: 0.9rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>
