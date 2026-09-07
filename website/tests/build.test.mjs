@@ -22,3 +22,18 @@ test('the default OG image is built and is 1200x630', () => {
   assert.equal(width, 1200);
   assert.equal(height, 630);
 });
+
+test('the hero photograph is built at both widths in both formats, each under 350 KB', () => {
+  const publicDir = new URL('../public/img/', import.meta.url);
+  const files = ['hero-desk.jpg', 'hero-desk.webp', 'hero-desk@800.jpg', 'hero-desk@800.webp'];
+  const MAX = 350 * 1024;
+  for (const f of files) {
+    const url = new URL(f, publicDir);
+    assert.ok(existsSync(url), `public/img/${f} missing — run pnpm img:hero`);
+    const bytes = readFileSync(url).length;
+    assert.ok(bytes > 0, `public/img/${f} is empty`);
+    assert.ok(bytes < MAX, `public/img/${f} is ${(bytes / 1024).toFixed(1)} KB, over the 350 KB budget`);
+    // The same file must reach the built site, since that is what the page loads.
+    assert.ok(existsSync(new URL(`img/${f}`, dist)), `dist/img/${f} missing — run pnpm build:site first`);
+  }
+});

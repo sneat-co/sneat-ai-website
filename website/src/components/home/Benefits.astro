@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+
+const tiles = [
+  { icon: 'graph', title: 'Knows your world', body: 'Connected to your calendar, contacts, lists, money and more.' },
+  { icon: 'propose', title: 'Helps you act', body: 'Not just answers. It proposes the next step and waits for you.' },
+  { icon: 'area', title: 'Private by design', body: "Your data stays in your family's private area. You confirm every change." },
+  { icon: 'mug', title: 'Built for real life', body: "From “who can drive on Saturday?” to “why is next month expensive?”" },
+] as const;
+---
+<section id="benefits" class="section"><div class="container">
+  <h2 class="sr-only">What it does</h2>
+  <div class="tiles">{tiles.map((t) => (
+    <div class="tile" data-reveal>
+      <Icon name={t.icon} />
+      <h3>{t.title}</h3>
+      <p>{t.body}</p>
+    </div>))}
+  </div>
+</div></section>
+<style>
+  /* No boxes at all. The reference's tiles breathe because they have no
+     border, no surface and no shadow — only an icon, a line and two lines of
+     text sitting on open paper. */
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-6) var(--sp-5); }
+  .tile h3 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-22); font-weight: 700; }
+  .tile p { margin: 0; color: var(--ink-muted); max-width: 30ch; }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .tiles { grid-template-columns: 1fr; gap: var(--sp-5); } }
+</style>

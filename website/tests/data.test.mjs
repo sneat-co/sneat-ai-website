@@ -7,6 +7,7 @@ import { AGENTS } from '../src/data/agents.ts';
 import { MOMENTS } from '../src/data/moments.ts';
 import { HERO_VARIANTS, HERO } from '../src/data/hero.ts';
 import { CHANNELS } from '../src/data/channels.ts';
+import { IMAGES, PROMPT_SPINE, imageById } from '../src/data/images.ts';
 import * as capabilitiesNs from '../src/data/capabilities.ts';
 import * as appsNs from '../src/data/apps.ts';
 import * as skillsNs from '../src/data/skills.ts';
@@ -14,6 +15,7 @@ import * as agentsNs from '../src/data/agents.ts';
 import * as momentsNs from '../src/data/moments.ts';
 import * as heroNs from '../src/data/hero.ts';
 import * as channelsNs from '../src/data/channels.ts';
+import * as imagesNs from '../src/data/images.ts';
 // site.ts is deliberately excluded: it exports functions (getSite/getChrome),
 // not arrays, and getChrome().brand + .tld are an intentional split — the
 // shared @sneat/astro Header/Footer renders them as one "Sneat.ai" brand
@@ -86,7 +88,7 @@ test('hero variant A is the default and every variant leads with Telegram', () =
 const BARE_SNEAT = /\bSneat\b(?![.\s]*(?:Co\.|ai\b|app\b|apps\b|work\b|club\b|money\b|dev\b|AI\b|Chat\b|ecosystem\b|platform\b|product\b|products\b|module\b|modules\b|MCP\b|skill\b|skills\b))(?!Bot)/;
 
 test('every string field in src/data/*.ts avoids a bare "Sneat" outside the allowed compound forms', () => {
-  const namespaces = { capabilitiesNs, appsNs, skillsNs, agentsNs, momentsNs, heroNs, channelsNs };
+  const namespaces = { capabilitiesNs, appsNs, skillsNs, agentsNs, momentsNs, heroNs, channelsNs, imagesNs };
   const seen = new Set();
   const walk = (value, path) => {
     if (typeof value === 'string') {
@@ -113,4 +115,35 @@ test('every string field in src/data/*.ts avoids a bare "Sneat" outside the allo
   for (const [nsName, ns] of Object.entries(namespaces)) {
     for (const [exportName, value] of Object.entries(ns)) walk(value, `${nsName}.${exportName}`);
   }
+});
+
+const IMAGE_PAGES = ['/', '/for-families/', '/for-work/', '/for-developers/'];
+
+test('every image slot has a unique id, a known page, an aspect ratio and an alt', () => {
+  assert.ok(IMAGES.length >= 7);
+  assert.ok(unique(IMAGES.map((i) => i.id)));
+  for (const img of IMAGES) {
+    assert.ok(IMAGE_PAGES.includes(img.page), `${img.id} sits on an unknown page: ${img.page}`);
+    assert.match(img.aspect, /^\d+\s*\/\s*\d+$/, `${img.id} has no usable aspect ratio`);
+    assert.ok(img.alt.trim().length > 20, `${img.id} needs a real alt text`);
+    assert.equal(imageById(img.id).id, img.id);
+  }
+});
+
+test('every prompt reuses the locked spine verbatim, so a generated set reads as one shoot', () => {
+  const spineHead = PROMPT_SPINE.split(/\s+/).slice(0, 6).join(' ');
+  for (const img of IMAGES) {
+    assert.ok(img.prompt.trim().length > 0, `${img.id} has an empty prompt`);
+    assert.ok(img.prompt.includes(spineHead), `${img.id} does not open with the prompt spine`);
+    assert.ok(img.prompt.includes(PROMPT_SPINE), `${img.id} varies the spine instead of only the subject clause`);
+    assert.ok(img.prompt.length > PROMPT_SPINE.length + 20, `${img.id} has no subject clause`);
+  }
+});
+
+test('the hero is the only real photograph; the two capture slots forbid generated imagery', () => {
+  const real = IMAGES.filter((i) => i.real).map((i) => i.id);
+  assert.deepEqual(real.sort(), ['home-confirm', 'home-hero']);
+  assert.equal(imageById('home-hero').real, '/img/hero-desk.jpg');
+  assert.match(imageById('developers-terminal').prompt, /never generate code/);
+  assert.match(imageById('home-confirm').prompt, /never draw a user interface/);
 });

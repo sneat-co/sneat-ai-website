@@ -6,18 +6,61 @@ import { MOMENTS } from '../src/data/moments.ts';
 import { SKILLS } from '../src/data/skills.ts';
 import { CAPABILITIES, STATUS_LABEL } from '../src/data/capabilities.ts';
 import { AGENTS } from '../src/data/agents.ts';
+import { IMAGES } from '../src/data/images.ts';
 const dist = new URL('../dist/', import.meta.url);
 const read = (p) => readFileSync(new URL(p, dist), 'utf8');
 
+const HOME_SECTIONS = ['hero', 'benefits', 'graph', 'confirm', 'use-cases', 'trust', 'ecosystem', 'cta'];
+
+/** Tag-stripped, entity-decoded page text — what a reader actually sees. */
+function pageText(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#39;|&rsquo;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&[a-z]+;|&#\d+;/g, ' ')
+    .replace(/\s+/g, ' ');
+}
+
 test('home renders the eight sections in the specified order and the hero primary CTA goes to Telegram', () => {
   const html = read('index.html');
-  const ids = ['hero', 'ways-in', 'graph', 'journey', 'apps', 'trust', 'developers', 'agents'];
-  const positions = ids.map((id) => html.indexOf(`id="${id}"`));
-  for (const [i, pos] of positions.entries()) assert.ok(pos >= 0, `section ${ids[i]} missing`);
+  const positions = HOME_SECTIONS.map((id) => html.indexOf(`id="${id}"`));
+  for (const [i, pos] of positions.entries()) assert.ok(pos >= 0, `section ${HOME_SECTIONS[i]} missing`);
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-  const heroHtml = html.slice(html.indexOf('id="hero"'), html.indexOf('id="ways-in"'));
+  const heroHtml = html.slice(html.indexOf('id="hero"'), html.indexOf('id="benefits"'));
   assert.match(heroHtml, /href="https:\/\/t\.me\/SneatBot"[^>]*>Try it on Telegram/);
   assert.doesNotMatch(html, /revolutionary|best-in-class|magic/i);
+});
+
+test('home keeps one dark band and at most two card grids', () => {
+  const html = read('index.html');
+  assert.equal((html.match(/dark-band/g) || []).length, 1, 'the home page must carry exactly one dark band');
+  assert.ok((html.match(/class="cards/g) || []).length <= 2, 'the home page may use at most two card grids');
+});
+
+test('home copy carries no system vocabulary and no headline runs past 40 characters', () => {
+  // TODO(Task 5): extend this to /for-families/ and /for-work/ once their copy
+  // has been rewritten — the AC covers all three consumer pages.
+  const html = read('index.html');
+  const text = pageText(html);
+  for (const word of ['typed action', 'registry', 'facade', 'runtime', 'scope']) {
+    assert.ok(!text.toLowerCase().includes(word), `home leaks the system word "${word}"`);
+  }
+  assert.doesNotMatch(text, /\bSpace\b/, 'home says "Space" instead of "your family\'s private area"');
+  const headings = [...html.matchAll(/<(h1|h2)[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => pageText(m[2]).trim());
+  assert.ok(headings.length >= 5, 'expected the home page to carry headings');
+  for (const h of headings) assert.ok(h.length < 40, `headline is ${h.length} characters: "${h}"`);
+});
+
+test('the home confirm section shows the real captured confirm card', () => {
+  const html = read('index.html');
+  const confirm = html.slice(html.indexOf('id="confirm"'), html.indexOf('id="use-cases"'));
+  assert.match(confirm, /src="\/img\/screens\/confirm-card\.png"/, 'the confirm section shows no real screenshot');
+  assert.match(confirm, /Nothing is sent, spent or changed until you tap Confirm\./);
+  assert.doesNotMatch(confirm, /plain-example/, 'the confirm section still draws a hand-built frame');
+  assert.ok(statSync(new URL('img/screens/confirm-card.png', dist)).size > 0, 'the capture was not copied into dist');
 });
 
 test('tailored landings render, and the families page opens with the relationship graph moment', () => {
@@ -154,4 +197,60 @@ test('built CSS is warmed to the new palette and drops the old indigo accents', 
   const css = builtCss();
   assert.match(css, /#fffdf9/i, 'built CSS should contain the warm background #FFFDF9');
   assert.doesNotMatch(css, /#6366f1/i, 'built CSS should not contain the old indigo #6366f1');
+});
+
+test('the home hero serves the photograph through a <picture> with both formats and both widths', () => {
+  const html = read('index.html');
+  const heroHtml = html.slice(html.indexOf('id="hero"'), html.indexOf('id="benefits"'));
+  const picture = heroHtml.slice(heroHtml.indexOf('<picture'), heroHtml.indexOf('</picture>'));
+  assert.ok(picture.length > 0, 'the hero has no <picture> element');
+  assert.match(picture, /type="image\/webp"/, 'the hero <picture> offers no webp source');
+  for (const f of ['/img/hero-desk.jpg', '/img/hero-desk.webp', '/img/hero-desk@800.jpg', '/img/hero-desk@800.webp']) {
+    assert.ok(picture.includes(f), `the hero <picture> never references ${f}`);
+  }
+  // The box must be reserved before the photo lands, and it must be the LCP.
+  assert.match(picture, /width="1600"/);
+  assert.match(picture, /height="1067"/);
+  assert.match(picture, /loading="eager"/);
+  assert.match(picture, /fetchpriority="high"/);
+  const alt = IMAGES.find((i) => i.id === 'home-hero').alt;
+  assert.ok(picture.includes(alt.slice(0, 40)), 'the hero image does not carry the slot alt text');
+  // The photograph replaced the hand-built chat frame.
+  assert.doesNotMatch(heroHtml, /plain-example/, 'the hero still renders a drawn example frame');
+});
+
+test('the home page carries the hand-drawn relationship graph with an accessible title and description', () => {
+  const html = read('index.html');
+  const graph = html.slice(html.indexOf('id="graph"'), html.indexOf('id="confirm"'));
+  assert.ok(
+    graph.includes('<title id="rgraph-title">Mia\'s relationship graph, drawn by hand</title>'),
+    'the graph SVG has no accessible <title>',
+  );
+  assert.ok(graph.includes('<desc id="rgraph-desc"'), 'the graph SVG has no <desc>');
+  assert.ok(graph.includes('aria-labelledby="rgraph-title rgraph-desc"'));
+  assert.ok(graph.includes('role="img"'));
+  for (const name of ['Class 3B', 'Swim team', 'Leo', 'Sofia', 'Anna', 'Tom', 'Sat match', 'Mia']) {
+    assert.ok(graph.includes(`>${name}</text>`), `the graph has no node labelled ${name}`);
+  }
+  for (const label of ['mum of', 'dad of', 'class 3B', 'swim team', 'needs a lift']) {
+    assert.ok(graph.includes(`>${label}</text>`), `the graph has no edge labelled "${label}"`);
+  }
+  // Hand-drawn, not plotted: the shapes are paths, and there are no <line>s left.
+  assert.doesNotMatch(graph, /<line /, 'the graph still uses straight <line> elements');
+  assert.ok((graph.match(/<path /g) || []).length > 30, 'the graph has too few strokes to be double-drawn');
+});
+
+test('no placeholder prompt appears on more than one built page', () => {
+  // TODO(Task 5): tighten the remaining slots to "on exactly one page" once
+  // Task 5 has mounted every ImagePlaceholder. Until then a prompt may still
+  // legitimately appear nowhere; home-cta is already mounted, so it is exact.
+  const htmlFiles = walk(distPath, '.html');
+  const pages = htmlFiles.map((f) => readFileSync(f, 'utf8'));
+  for (const slot of IMAGES) {
+    if (slot.real) continue;
+    const needle = slot.prompt.slice(0, 120);
+    const hits = pages.filter((h) => h.includes(needle)).length;
+    if (slot.id === 'home-cta') assert.equal(hits, 1, `the prompt for ${slot.id} appears on ${hits} pages, expected exactly one`);
+    else assert.ok(hits <= 1, `the prompt for ${slot.id} appears on ${hits} pages, expected at most one`);
+  }
 });

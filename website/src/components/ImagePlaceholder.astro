@@ -1,0 +1,57 @@
+---
+/**
+ * A stand-in for an image that has not been shot or captured yet.
+ *
+ * It is deliberately not a decorative grey box: it shows the exact prompt the
+ * image will be generated from and the alt text it will carry, so a reviewer
+ * reading the page can judge the art direction before anything is commissioned.
+ */
+import { imageById } from '../data/images.ts';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const image = imageById(id);
+if (!image) throw new Error(`ImagePlaceholder: unknown image id "${id}" — add it to src/data/images.ts`);
+---
+
+<figure class="placeholder" style={`aspect-ratio: ${image.aspect}`} role="group" aria-label="Image placeholder">
+  <p class="label">Image placeholder</p>
+  <p class="prompt">{image.prompt}</p>
+  <p class="alt"><span class="alt-key">Alt text.</span> {image.alt}</p>
+</figure>
+
+<style>
+  .placeholder {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    justify-content: center;
+    padding: var(--sp-5);
+    background: var(--paper-2);
+    border: 1px dashed var(--ash);
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+    overflow: auto;
+  }
+  .label {
+    margin: 0;
+    font-size: var(--fs-13);
+    font-weight: 600;
+    color: var(--color-text-faint);
+  }
+  .prompt {
+    margin: 0;
+    font-size: var(--fs-15);
+    line-height: 1.5;
+    max-width: 66ch;
+  }
+  .alt {
+    margin: 0;
+    font-size: var(--fs-13);
+    line-height: 1.5;
+    max-width: 66ch;
+    color: var(--color-text-faint);
+  }
+  .alt-key { font-weight: 600; }
+</style>

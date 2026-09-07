@@ -8,9 +8,9 @@ const { title, lede, primary, secondary } = Astro.props;
   <p class="ctas"><a class="btn btn-primary" href={primary.href}>{primary.label}</a>{secondary && <a class="btn btn-secondary" href={secondary.href}>{secondary.label}</a>}</p>
 </div></section>
 <style>
-  .band { background: var(--ink-950); color: #fff; }
+  .band { background: var(--teal-deep); color: var(--paper); }
   .inner { text-align: center; }
-  .inner h2 { color: #fff; }
-  .inner p { color: rgba(255,255,255,0.75); max-width: 60ch; margin-inline: auto; }
+  .inner h2 { color: var(--paper); }
+  .inner p { color: color-mix(in srgb, var(--paper) 78%, var(--teal-deep)); max-width: 60ch; margin-inline: auto; }
   .ctas { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
 </style>

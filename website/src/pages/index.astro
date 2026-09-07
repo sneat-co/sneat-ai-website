@@ -1,20 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
-import WaysIn from '../components/home/WaysIn.astro';
+import Benefits from '../components/home/Benefits.astro';
 import GraphSection from '../components/home/GraphSection.astro';
-import Journey from '../components/home/Journey.astro';
-import AppsGrid from '../components/home/AppsGrid.astro';
+import ConfirmShot from '../components/home/ConfirmShot.astro';
+import UseCases from '../components/home/UseCases.astro';
 import TrustBlock from '../components/home/TrustBlock.astro';
-import DeveloperBridge from '../components/home/DeveloperBridge.astro';
-import AgentsTeaser from '../components/home/AgentsTeaser.astro';
-import CtaBand from '../components/CtaBand.astro';
+import Ecosystem from '../components/home/Ecosystem.astro';
+import CtaPhoto from '../components/home/CtaPhoto.astro';
 import { SITE } from '../config';
 import { HERO } from '../data/hero.ts';
 ---
-<BaseLayout title={`${SITE.name} — ${HERO.headline}`} description={SITE.description}>
+<BaseLayout title={`${SITE.name} — ${HERO.headline}`} description={SITE.description} transparentNav>
   <main id="main">
-    <Hero /><WaysIn /><GraphSection /><Journey /><AppsGrid /><TrustBlock /><DeveloperBridge /><AgentsTeaser />
-    <CtaBand title="Start with the door that suits you." lede="@SneatBot on Telegram, or a skill in your own agent." primary={{ href: 'https://t.me/SneatBot', label: 'Try it on Telegram' }} secondary={{ href: '/chat/', label: 'Preview Sneat Chat' }} />
+    <Hero />
+    <Benefits />
+    <GraphSection />
+    <ConfirmShot />
+    <UseCases />
+    <TrustBlock />
+    <Ecosystem />
+    <CtaPhoto />
   </main>
 </BaseLayout>

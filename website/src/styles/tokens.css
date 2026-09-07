@@ -1,41 +1,114 @@
+/* sneat.ai design system — the ten-value palette from the design review's
+   colour table, plus the type, spacing, shadow and geometry scales it names.
+   Everything else in the site (and every @sneat/astro component, via the
+   contract mapping at the bottom of this block) resolves back to these ten
+   values. No other colour is allowed outside the code-block trio. */
 :root {
-  --color-bg: #FFFDF9;
-  --color-bg-2: #F6F1E8;
-  --color-bg-3: #EFE8DC;
-  --color-surface: #ffffff;
-  --color-soft: #F9F5EE;
-  --color-border: #DED8CD;
+  /* ---- Palette: the review's table, verbatim ---- */
+  --ink: #0F1A18;        /* headlines and body */
+  --ink-muted: #4A5C58;  /* ledes, secondary, eyebrows */
+  --paper: #FFFDF9;      /* the page ground — warm white, never #fff */
+  --paper-2: #F6F1E8;    /* alternating band — a visible warm cream */
+  --teal: #0F766E;       /* brand: primary buttons, links, logo dot */
+  --teal-deep: #0B4F4A;  /* hover and the one dark band per page */
+  --teal-wash: #E3F0EC;  /* tints only */
+  --sun: #E9A23B;        /* the warm accent — 5% of a page, on consent */
+  --sun-wash: #FBEFD9;   /* the confirm card's ground */
+  --ash: #DED8CD;        /* warm hairlines */
+  /* Paper's own channels, so a gradient can fade the page ground to nothing
+     without inventing an eleventh colour or interpolating through grey. */
+  --paper-rgb: 255 253 249;
 
-  --color-text: #10201d;
-  --color-text-muted: #47605b;
-  --color-text-faint: #5c736e;
-
-  --color-accent: #0f766e;
-  --color-accent-strong: #0b5c56;
-  --color-accent-soft: #d9f0ec;
-  --color-accent-text: #ffffff;
-  --color-danger: #c2410c;
-
-  --warm: #d97706;
-  --warm-soft: #fdf1dc;
-  --ink-950: #07110f;
+  /* Code blocks and terminal captures keep their own dark trio: they are
+     quoted machine output, not part of the page's warm surface language. */
   --code-bg: #0c1a18;
   --code-fg: #e6f2ef;
   --code-border: #1f3532;
 
-  --font-display: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  /* ---- Type ---- */
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: var(--font-sans);
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Scale: 64 / 44 / 30 / 22 / 17 / 15 / 13. Two hero-scale steps so one
+     section can be bigger news than its neighbour. */
+  --fs-64: 64px;
+  --fs-44: 44px;
+  --fs-30: 30px;
+  --fs-22: 22px;
+  --fs-17: 17px;
+  --fs-15: 15px;
+  --fs-13: 13px;
+
+  /* ---- Spacing ----
+     Two scales, deliberately separate.
+
+     `--space-1..6` belongs to the @sneat/astro theming contract: the shared
+     Header and Footer size their padding, margins and nav gaps from it. Those
+     components' rules are Astro-scoped (`[data-astro-cid-…]`), so a consuming
+     site cannot restyle them with a plain `.site-footer { … }` selector — the
+     scoped rule always wins. The only honest way to keep the chrome's rhythm
+     is therefore to leave the contract's own values alone. They are restated
+     here at the contract's defaults so the ownership is explicit rather than
+     implicit in :where(:root)'s zero specificity. Do not retune them; if the
+     chrome's spacing is wrong, fix it upstream in @sneat/astro. */
+  --space-1: 0.5rem;   /* 8px  */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2.5rem;   /* 40px */
+  --space-5: 4rem;     /* 64px */
+  --space-6: 6rem;     /* 96px */
+
+  /* The redesign's own scale: 4 / 8 / 12 / 20 / 32 / 52 / 84 / 136 (~x1.6).
+     Everything this site draws uses these; nothing in the shared chrome does. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 20px;
+  --sp-5: 32px;
+  --sp-6: 52px;
+  --sp-7: 84px;   /* supporting section padding */
+  --sp-8: 136px;  /* tentpole section padding */
+
+  /* ---- Geometry and light ---- */
   --radius: 18px;
   --radius-sm: 10px;
   --radius-pill: 999px;
-  --shadow: 0 24px 60px -28px rgba(16, 32, 29, 0.28);
-  --shadow-sm: 0 2px 10px rgba(16, 32, 29, 0.08);
+  /* Warm-tinted, agreeing with an upper-left light. Never neutral grey. */
+  --shadow: 0 18px 40px -22px rgba(30, 24, 16, .28);
+  --shadow-sm: 0 2px 10px rgba(30, 24, 16, .10);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --maxw: 1160px;
-  --container: min(1160px, calc(100vw - 44px));
-  --container-narrow: min(760px, calc(100vw - 44px));
+  --maxw: 1200px;
+  --container: min(1200px, calc(100vw - 48px));
+  --container-narrow: min(760px, calc(100vw - 48px));
+
+  /* ---- @sneat/astro theming contract, mapped onto the palette ---- */
+  --color-bg: var(--paper);
+  --color-bg-2: var(--paper-2);
+  --color-bg-3: var(--ash);
+  --color-surface: var(--paper);
+  --color-soft: var(--paper-2);
+  --color-border: var(--ash);
+
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-muted);
+  /* #5F6D69 measures 5.33:1 against --paper (#FFFDF9), clearing WCAG AA's
+     4.5:1 body-text floor; the prior color-mix landed under 4:1. */
+  --color-text-faint: #5F6D69;
+
+  --color-accent: var(--teal);
+  --color-accent-strong: var(--teal-deep);
+  --color-accent-soft: var(--teal-wash);
+  --color-accent-text: var(--paper);
+  --color-danger: color-mix(in srgb, var(--sun) 55%, var(--ink));
+}
+
+@media (max-width: 720px) {
+  :root {
+    --container: min(1200px, calc(100vw - 40px));
+    --container-narrow: min(760px, calc(100vw - 40px));
+  }
 }
