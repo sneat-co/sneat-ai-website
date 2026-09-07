@@ -5,11 +5,35 @@ import CapabilityRow from '../components/CapabilityRow.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { momentsFor, type Audience } from '../data/moments.ts';
-import { capabilitiesForApp } from '../data/capabilities.ts';
+import { capabilitiesForApp, type Status } from '../data/capabilities.ts';
 import { appById, type AppId } from '../data/apps.ts';
-interface Props { audience: Audience; title: string; description: string; eyebrow: string; headline: string; sub: string; primary: { href: string; label: string }; secondary: { href: string; label: string }; appIds: AppId[] }
-const { audience, title, description, eyebrow, headline, sub, primary, secondary, appIds } = Astro.props;
+interface Props {
+  audience: Audience;
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  sub: string;
+  primary: { href: string; label: string };
+  secondary: { href: string; label: string };
+  appIds: AppId[];
+  showSource?: boolean;
+  statuses?: Status[];
+  momentsTitle?: string;
+  modulesTitle?: string;
+}
+const {
+  audience, title, description, eyebrow, headline, sub, primary, secondary, appIds,
+  showSource = false,
+  statuses,
+  momentsTitle = 'What it looks like on a normal day.',
+  modulesTitle = 'Every capability, with its status.',
+} = Astro.props;
 const moments = momentsFor(audience);
+const capsForApp = (id: AppId) => {
+  const caps = capabilitiesForApp(id);
+  return statuses ? caps.filter((c) => statuses.includes(c.status)) : caps;
+};
 ---
 <BaseLayout title={title} description={description}>
   <main id="main">
@@ -19,15 +43,16 @@ const moments = momentsFor(audience);
       <div data-reveal><slot name="hero-visual" /></div>
     </div></section>
     <section class="section"><div class="container">
-      <SectionHead eyebrow="Moments" title="What it looks like on a normal day." />
+      <SectionHead eyebrow="Moments" title={momentsTitle} />
       <div class="moments">{moments.map((m) => <MomentCard moment={m} />)}</div>
     </div></section>
     <slot />
     <section id="modules" class="section alt"><div class="container">
-      <SectionHead eyebrow="Modules" title="Every capability, with its status." lede="Statuses are the same on every page of this site and on the roadmap." />
-      {appIds.map((id) => <div class="app"><h3>{appById(id)!.name}</h3><ul class="rows">{capabilitiesForApp(id).map((c) => <CapabilityRow capability={c} />)}</ul></div>)}
+      <SectionHead eyebrow="Modules" title={modulesTitle} lede="Statuses are the same on every page of this site and on the roadmap." />
+      {appIds.map((id) => <div class="app"><h3>{appById(id)!.name}</h3><ul class="rows">{capsForApp(id).map((c) => <CapabilityRow capability={c} showSource={showSource} />)}</ul></div>)}
+      {statuses && <p class="more"><a href="/roadmap/">See the full roadmap →</a></p>}
     </div></section>
-    <CtaBand title="Try it the way that suits you." primary={primary} secondary={secondary} />
+    <CtaBand title="Try it the way that suits you." primary={{ href: 'https://t.me/SneatBot', label: 'Try it on Telegram' }} secondary={{ href: '/chat/', label: 'Preview Sneat Chat' }} />
   </main>
 </BaseLayout>
 <style>
@@ -37,5 +62,6 @@ const moments = momentsFor(audience);
   .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
   .moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .alt { background: var(--color-bg-2); } .rows { list-style: none; padding: 0; margin: 0 0 2rem; }
+  .more { margin-top: 0.5rem; }
   @media (max-width: 860px) { .grid, .moments { grid-template-columns: 1fr; } }
 </style>

@@ -25,8 +25,9 @@ export function getChrome(): SiteChrome {
       { href: '/for-developers/', label: 'Developers' },
       { href: '/skills/', label: 'Skills' },
       { href: '/trust/', label: 'Trust' },
+      { href: '/chat/', label: 'Chat preview' },
     ],
-    cta: { href: SITE.chatHref, label: 'Open Sneat Chat', labelShort: 'Chat' },
+    cta: { href: 'https://t.me/SneatBot', label: 'Try it on Telegram', labelShort: 'Telegram' },
     footer: {
       tagline: 'One AI across your family, your work and your code. It asks before it acts.',
       groups: [
