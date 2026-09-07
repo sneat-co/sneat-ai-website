@@ -6,3 +6,6 @@ dist/
 .DS_Store
 *.log
 .worktrees/
+specscore.local.yaml
+**/.*.lifecycle-transaction.lock
+.specscore-lifecycle.lock
