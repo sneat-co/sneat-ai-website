@@ -9,7 +9,7 @@ h3 { font-size: 1.2rem; }
 .container { width: var(--container); margin-inline: auto; }
 .container-narrow { width: var(--container-narrow); margin-inline: auto; }
 .section { padding-block: clamp(3rem, 8vw, 6rem); }
-.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-strong); }
+.eyebrow { font-family: var(--font-sans); font-size: 0.95rem; text-transform: none; letter-spacing: 0; color: var(--color-text-faint); font-weight: 500; }
 .section-head p { color: var(--color-text-muted); max-width: 60ch; }
 .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.2rem; border-radius: var(--radius-pill); font-weight: 600; text-decoration: none; transition: transform 0.2s var(--ease), background 0.2s var(--ease); }
 .btn:hover { transform: translateY(-1px); }
