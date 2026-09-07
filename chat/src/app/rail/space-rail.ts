@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Listbox } from 'primeng/listbox';
 import { Tag } from 'primeng/tag';
@@ -10,7 +10,7 @@ import { SPACES } from '../mock/conversation';
   imports: [FormsModule, Listbox, Tag],
   template: `
     <p-listbox
-      [options]="spaces"
+      [options]="spaces()"
       optionLabel="name"
       optionValue="id"
       [ngModel]="store.space()"
@@ -34,5 +34,12 @@ import { SPACES } from '../mock/conversation';
 })
 export class SpaceRail {
   protected readonly store = inject(ChatStore);
-  protected readonly spaces = SPACES;
+
+  // Once signed in, the caller's real spaces (from init_user_record)
+  // replace the mockup's decorative family/private/work list.
+  protected readonly spaces = computed(() => {
+    const live = this.store.liveSpaces();
+    if (live.length === 0) return SPACES;
+    return live.map((s) => ({ id: s.id, name: s.title || s.type, icon: s.type === 'family' ? 'pi pi-home' : 'pi pi-briefcase' }));
+  });
 }

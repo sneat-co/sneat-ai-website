@@ -49,6 +49,51 @@ A push to `main` that touches `website/`, `chat/`, or the workspace manifests ru
 
 The chosen mode is remembered in `localStorage['sneat-reveal']` per browser; visit `?reveal=` (empty value) to clear it and fall back to the default.
 
+## Chat: real vs. mockup
+
+`/chat` starts as the mockup (canned replies, nothing saved). Signing in
+(top-right of the thread) switches it to a real chat: messages POST to
+`<apiBaseUrl>/v0/sneatai/chat_send` on the [Action Protocol backend]
+(sneat-ai-backend), replies render with any Sneat deep links as clickable
+anchors, and the conversation id is kept in `sessionStorage` per space so a
+page reload continues the same conversation. Sign-in uses the Firebase Web
+SDK directly (same `sneat-eur3-1` project as sneat.app), loaded lazily so
+the mockup never pays for it until someone actually signs in.
+
+`apiBaseUrl` resolves automatically: `https://api.sneat.cloud/v0/` in
+production, `http://localhost:4310/v0/` when served from `localhost` or
+`127.0.0.1`, or a `?api=<url>` query override for pointing at any other host
+without rebuilding.
+
+[sneat-ai-backend]: https://github.com/sneat-co/sneat-ai-backend
+
+### Run the chat locally
+
+1. Start the local Sneat API with a chat runner, from `sneat-go`:
+
+   ```bash
+   SNEAT_AI_CHAT_RUNNER=claude-cli SNEAT_AI_PLUGIN_DIR=/path/to/sneat-ai \
+     go run ./cmd/sneat-local-server
+   ```
+
+   This serves the real Action Protocol + chat routes at
+   `http://127.0.0.1:4310/v0/` over an in-memory database, and answers
+   `chat_send` by spawning the local `claude` CLI (see
+   `sneat-ai-backend/chatrunner/claudecli`). `SNEAT_AI_CLAUDE_MODEL`
+   overrides the model (default `haiku`).
+
+2. Start the chat app: `pnpm dev:local` from `chat/` (an alias for `pnpm
+   start` — `ng serve` on `localhost` already resolves `apiBaseUrl` to the
+   local server above).
+
+3. Sign in. **Local mode needs the dev bearer**, not a real Firebase token —
+   the local server only accepts `Authorization: Bearer dev:<uid>`. The app
+   handles this automatically once `apiBaseUrl` is local: it still runs
+   Firebase sign-in (so you have a stable uid across reloads) but sends
+   `dev:<uid>` as the bearer instead of the Firebase ID token. To skip
+   Firebase sign-in entirely in local dev, add `?dev-uid=<any-id>` to the
+   URL — this is dev-only and never accepted by `api.sneat.cloud`.
+
 ## PrimeUI license
 
 `chat/` uses PrimeNG 22, which verifies a PrimeUI license at app init. For local
