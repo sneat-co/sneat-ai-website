@@ -1,0 +1,38 @@
+---
+import { HERO } from '../../data/hero.ts';
+import UiFrame from '../UiFrame.astro';
+---
+<section id="hero" class="hero"><div class="container grid">
+  <div class="copy" data-reveal>
+    <p class="eyebrow">{HERO.eyebrow}</p>
+    <h1>{HERO.headline}</h1>
+    <p class="sub">{HERO.sub}</p>
+    <p class="ctas">
+      <a class="btn btn-primary" href={HERO.primary.href}>{HERO.primary.label}</a>
+      <a class="btn btn-secondary" href={HERO.secondary.href}>{HERO.secondary.label}</a>
+    </p>
+    <p class="tertiary"><a href={HERO.tertiary.href}>{HERO.tertiary.label} →</a></p>
+  </div>
+  <div class="visual" data-reveal>
+    <UiFrame title="Sneat Chat · Family" kind="chat">
+      <p class="you">Who can drive Mia's friends to Saturday's match?</p>
+      <p class="ai">Three parents have a car and are free: Anna (Leo's mum), Tom (Sofia's dad), Priya (Arjun's mum). Want me to ask them?</p>
+      <div class="card"><strong>Send 3 messages</strong><span>Proposed · nothing sent yet</span><span class="actions"><b>Confirm</b><i>Edit</i><i>Cancel</i></span></div>
+    </UiFrame>
+  </div>
+</div></section>
+<style>
+  .hero { padding-block: clamp(4rem, 10vw, 7rem) clamp(3rem, 7vw, 5rem); background: radial-gradient(60% 50% at 80% 10%, var(--color-accent-soft) 0%, transparent 70%); }
+  .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+  .sub { font-size: 1.15rem; color: var(--color-text-muted); max-width: 52ch; }
+  .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .tertiary a { color: var(--color-text-muted); }
+  .you, .ai { padding: 0.6rem 0.9rem; border-radius: 14px; margin: 0 0 0.6rem; max-width: 90%; }
+  .you { background: var(--color-accent); color: #fff; margin-left: auto; }
+  .ai { background: var(--color-soft); }
+  .card { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; display: grid; gap: 0.25rem; font-size: 0.85rem; }
+  .card span { color: var(--color-text-muted); }
+  .actions { display: flex; gap: 0.6rem; margin-top: 0.3rem; }
+  .actions b { color: var(--color-accent-strong); } .actions i { font-style: normal; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,21 @@
+<div class="shell" [class.shell--mobile]="isMobile()">
+  @if (isMobile()) {
+    <p-toolbar class="topbar">
+      <ng-template #start><p-button icon="pi pi-bars" [text]="true" (onClick)="railOpen.set(true)" ariaLabel="Spaces" /></ng-template>
+      <ng-template #center><strong>Sneat Chat</strong></ng-template>
+      <ng-template #end><p-button icon="pi pi-sliders-h" [text]="true" (onClick)="panelOpen.set(true)" ariaLabel="Context" /></ng-template>
+    </p-toolbar>
+    <p-drawer [(visible)]="railOpen" position="left"><app-space-rail /></p-drawer>
+    <p-drawer [(visible)]="panelOpen" position="right"><app-context-panel /></p-drawer>
+  } @else {
+    <aside class="rail"><app-space-rail /></aside>
+  }
+  <main class="thread">
+    <div class="preview-strip">
+      <span>Preview mockup — nothing is saved. Every change would be a confirm card like the ones below.</span>
+      <p-tag value="Coming soon" severity="info" />
+    </div>
+    <app-thread /><app-composer />
+  </main>
+  @if (!isMobile()) { <aside class="panel"><app-context-panel /></aside> }
+</div>

@@ -1,0 +1,101 @@
+<script>
+  (function () {
+    var STORAGE_KEY = 'sneat-reveal';
+    var params = new URLSearchParams(window.location.search);
+    var urlMode = params.has('reveal') ? params.get('reveal') : null;
+    if (urlMode === 'js') urlMode = 'script';
+    var mode: string;
+    if (urlMode !== null) {
+      if (urlMode === '') {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        mode = 'script';
+      } else if (urlMode === 'script' || urlMode === 'css' || urlMode === 'none') {
+        try { localStorage.setItem(STORAGE_KEY, urlMode); } catch (e) {}
+        mode = urlMode;
+      } else {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        mode = 'script';
+      }
+    } else {
+      var stored: string | null = null;
+      try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      mode = stored === 'css' || stored === 'none' || stored === 'script' ? stored : 'script';
+    }
+
+    document.documentElement.dataset.reveal = mode;
+
+    if (mode !== 'script') return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    var els: HTMLElement[] = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (!els.length) return;
+
+    var pending = new Set<HTMLElement>();
+
+    function reveal(el: HTMLElement) {
+      el.style.opacity = '';
+      el.style.transform = '';
+      el.style.transitionDelay = '';
+      pending.delete(el);
+    }
+
+    function revealAll() {
+      pending.forEach(function (el) { reveal(el); });
+    }
+
+    // Register the safety timer before doing any hiding, so a throwing
+    // constructor below can never strand content in the hidden state.
+    setTimeout(revealAll, 2000);
+
+    try {
+      var groups = new Map<Element | null, HTMLElement[]>();
+      els.forEach(function (el) {
+        var parent = el.parentElement;
+        var list = groups.get(parent);
+        if (!list) { list = []; groups.set(parent, list); }
+        list.push(el);
+      });
+
+      function isInViewport(el: HTMLElement) {
+        var rect = el.getBoundingClientRect();
+        return rect.top < (window.innerHeight || document.documentElement.clientHeight) && rect.bottom > 0;
+      }
+
+      var toObserve: HTMLElement[] = [];
+      els.forEach(function (el) {
+        if (isInViewport(el)) return;
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(12px)';
+        pending.add(el);
+        toObserve.push(el);
+      });
+
+      groups.forEach(function (list) {
+        var delayIndex = 0;
+        list.forEach(function (el) {
+          if (!pending.has(el)) return;
+          var delay = Math.min(delayIndex * 80, 400);
+          el.style.transitionDelay = delay + 'ms';
+          delayIndex++;
+        });
+      });
+
+      if (!toObserve.length) return;
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            reveal(entry.target as HTMLElement);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -10% 0px' });
+
+      toObserve.forEach(function (el) { io.observe(el); });
+    } catch (e) {
+      revealAll();
+    }
+  })();
+</script>

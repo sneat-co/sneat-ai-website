@@ -1,0 +1,25 @@
+---
+import SectionHead from '../SectionHead.astro';
+import StatusPill from '../StatusPill.astro';
+import { APPS } from '../../data/apps.ts';
+import { capabilitiesForApp } from '../../data/capabilities.ts';
+const shown = APPS.filter((a) => ['sneat-app', 'sneat-work', 'sneat-club', 'sneat-money'].includes(a.id));
+---
+<section id="apps" class="section alt"><div class="container">
+  <SectionHead eyebrow="Inside our apps" title="The same assistant, in every Sneat app." lede="Each app shows AI proposals inline, next to the data they touch. Nothing is a separate 'AI tab'." />
+  <div class="grid">{shown.map((a) => (
+    <article class="app" data-reveal>
+      <h3><a href={a.landing ?? a.url}>{a.name}</a></h3><p class="tag">{a.tagline}</p>
+      <ul>{capabilitiesForApp(a.id).slice(0, 3).map((c) => <li><span>{c.name}</span><StatusPill status={c.status} /></li>)}</ul>
+    </article>))}
+  </div>
+</div></section>
+<style>
+  .alt { background: var(--color-bg-2); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .app { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.5rem; }
+  .app h3 a { text-decoration: none; color: inherit; } .tag { color: var(--color-text-muted); }
+  ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.4rem; font-size: 0.9rem; }
+  li { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>

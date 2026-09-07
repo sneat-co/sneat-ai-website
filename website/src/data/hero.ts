@@ -1,0 +1,8 @@
+export interface HeroCta { href: string; label: string }
+export interface HeroVariant { id: 'a' | 'b' | 'c'; eyebrow: string; headline: string; sub: string; primary: HeroCta; secondary: HeroCta; tertiary: HeroCta }
+export const HERO_VARIANTS: HeroVariant[] = [
+  { id: 'a', eyebrow: 'Sneat AI', headline: 'An AI that already knows your family, your work and your code. It asks before it acts.', sub: 'Chat at sneat.ai, talk to it where you already chat, or add it to the assistant you use. Every change is a typed action you confirm; the model never touches your data on its own.', primary: { href: '/chat/', label: 'Open Sneat Chat' }, secondary: { href: '/skills/sneat/', label: 'Add Sneat AI to ChatGPT or Claude' }, tertiary: { href: '/for-developers/', label: 'Developer? Install the skills' } },
+  { id: 'b', eyebrow: 'Sneat AI', headline: 'Add Sneat AI to the assistant you already use.', sub: 'ChatGPT, Claude, or a coding agent: one skill, one CLI, one set of typed actions you confirm. Or open Sneat Chat on the web.', primary: { href: '/chat/', label: 'Open Sneat Chat' }, secondary: { href: '/skills/sneat/', label: 'Add to your assistant' }, tertiary: { href: '/for-developers/', label: 'Developer? Install the skills' } },
+  { id: 'c', eyebrow: 'Sneat AI', headline: 'Talk to your family\'s data where you already chat.', sub: 'Telegram today, WhatsApp next, Sneat Chat on the web. Say "buy milk" or "who can drive on Saturday?" and confirm what it proposes.', primary: { href: '/chat/', label: 'Open Sneat Chat' }, secondary: { href: 'https://t.me/SneatBot', label: 'Try @SneatBot on Telegram' }, tertiary: { href: '/for-developers/', label: 'Developer? Install the skills' } },
+];
+export const HERO: HeroVariant = HERO_VARIANTS[0];

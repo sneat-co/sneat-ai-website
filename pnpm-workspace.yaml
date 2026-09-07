@@ -1,0 +1,9 @@
+packages:
+  - website
+  - chat
+allowBuilds:
+  esbuild: true
+  workerd: true
+  '@parcel/watcher': false
+  lmdb: false
+  msgpackr-extract: false

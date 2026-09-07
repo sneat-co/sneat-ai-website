@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import StatusPill from '../../components/StatusPill.astro';
+import TrustChain from '../../components/TrustChain.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SKILLS, AGENT_LABEL } from '../../data/skills.ts';
+---
+<BaseLayout title="Sneat AI skills — for Claude Code, Codex, Hermes, Copilot, Cursor and Gemini" description="Agent Skills for the sneat CLI, WB, SpecScore and DataTug. Thin SKILL.md files over CLIs you can read.">
+  <main id="main">
+    <section class="section"><div class="container">
+      <SectionHead level={1} eyebrow="Skills" title="Thin skills over CLIs you can read." lede="A skill is a SKILL.md with instructions and no business logic. Install it in the agent you use; the CLI does the work and the typed-action registry decides what needs a confirmation." />
+      <ul class="grid">{SKILLS.map((s) => <li><a href={`/skills/${s.slug}/`}><h3>{s.name}</h3><p>{s.tagline}</p><p class="agents">{s.install.map((i) => AGENT_LABEL[i.agent]).join(' · ')}</p><StatusPill status={s.status} /></a></li>)}</ul>
+    </div></section>
+    <section class="section alt"><div class="container"><SectionHead eyebrow="Why thin works" title="Every skill ends at the same registry." /><TrustChain /></div></section>
+    <CtaBand title="Not a developer?" lede="Sneat Chat on the web and @SneatBot on Telegram reach the same actions without a terminal." primary={{ href: '/chat/', label: 'Open Sneat Chat' }} />
+  </main>
+</BaseLayout>
+<style>
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .grid a { display: grid; gap: 0.4rem; text-decoration: none; color: inherit; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.5rem; }
+  .grid p { margin: 0; color: var(--color-text-muted); } .agents { font-size: 0.8rem; font-family: var(--font-mono); }
+  .alt { background: var(--color-bg-2); }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>

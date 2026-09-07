@@ -1,0 +1,17 @@
+import type { Status } from './capabilities.ts';
+import type { AppId } from './apps.ts';
+import type { ChannelId } from './channels.ts';
+export interface Agent {
+  slug: string; name: string; tagline: string;
+  watches: string; proposes: string; neverAlone: string;
+  apps: AppId[]; channels: ChannelId[]; capabilities: string[]; status: Status;
+}
+export const AGENTS: Agent[] = [
+  { slug: 'bills', name: 'Bills agent', tagline: 'Reads what arrives, matches what you expect.', watches: 'Your household bills inbox and the schedules you already keep.', proposes: 'Vendor, date and amount, the matching schedule, the split, and the difference from what was expected.', neverAlone: 'It never records a payment, changes a split or moves money without a confirmation from you.', apps: ['sneat-app', 'sneat-money'], channels: ['web-chat', 'app-ui'], capabilities: ['bills-inbox', 'money-questions', 'surprise-brief'], status: 'roadmap' },
+  { slug: 'assets', name: 'Assets agent', tagline: 'Knows what you own and what it needs.', watches: 'Photos, receipts, warranties and the maintenance history of each asset.', proposes: 'Make and model from a photo, a value estimate with its basis, missing documents, the next service.', neverAlone: 'It never creates, values or disposes of an asset without your one-tap acceptance of each field.', apps: ['sneat-app'], channels: ['web-chat', 'app-ui'], capabilities: ['asset-photo-identify', 'asset-grounded-qa'], status: 'roadmap' },
+  { slug: 'contacts', name: 'Contacts agent', tagline: 'Keeps the graph true.', watches: 'New contacts, business cards, signatures and the events people attend together.', proposes: 'Duplicate merges, household and organisation links, missing details.', neverAlone: 'It never merges, deletes or overwrites a contact you entered; every proposal waits for you.', apps: ['sneat-app', 'sneat-work', 'sneat-club'], channels: ['web-chat', 'agent-skill'], capabilities: ['graph-dedup-enrich', 'graph-relationship-queries'], status: 'roadmap' },
+  { slug: 'standup', name: 'Standup agent', tagline: 'Drafts your standup from work already done.', watches: 'The commits, tasks and calendar your coding agent already holds.', proposes: 'Done, today and blockers as a draft.', neverAlone: 'It never submits a standup on your behalf; you confirm the draft.', apps: ['sneat-work'], channels: ['agent-skill', 'cli'], capabilities: ['standup-from-agent'], status: 'coming-soon' },
+  { slug: 'retro', name: 'Retro agent', tagline: 'Catches the retro moment when it happens.', watches: 'What you say mid-session about what went well or badly.', proposes: 'A retro card in the right column with your vote attached.', neverAlone: 'It never spends votes beyond your budget or posts without your confirmation.', apps: ['sneat-work'], channels: ['agent-skill', 'telegram'], capabilities: ['retro-from-agent', 'mood-pulse'], status: 'coming-soon' },
+  { slug: 'sourcer', name: 'Sourcer', tagline: 'Keeps looking so you do not have to.', watches: 'Marketplaces and suppliers for the one thing you asked for, for as long as it takes.', proposes: 'Vetted candidates and drafted outreach.', neverAlone: 'It never sends a message, negotiates or books without your approval of each message.', apps: ['sneat-app'], channels: ['web-chat', 'telegram'], capabilities: ['graph-relationship-queries'], status: 'vision' },
+];
+export const agentBySlug = (slug: string): Agent | undefined => AGENTS.find((a) => a.slug === slug);

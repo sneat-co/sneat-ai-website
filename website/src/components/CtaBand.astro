@@ -1,0 +1,16 @@
+---
+interface Props { title: string; lede?: string; primary: { href: string; label: string }; secondary?: { href: string; label: string } }
+const { title, lede, primary, secondary } = Astro.props;
+---
+<section class="band section"><div class="container inner" data-reveal>
+  <h2>{title}</h2>
+  {lede && <p>{lede}</p>}
+  <p class="ctas"><a class="btn btn-primary" href={primary.href}>{primary.label}</a>{secondary && <a class="btn btn-secondary" href={secondary.href}>{secondary.label}</a>}</p>
+</div></section>
+<style>
+  .band { background: var(--ink-950); color: #fff; }
+  .inner { text-align: center; }
+  .inner h2 { color: #fff; }
+  .inner p { color: rgba(255,255,255,0.75); max-width: 60ch; margin-inline: auto; }
+  .ctas { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+</style>

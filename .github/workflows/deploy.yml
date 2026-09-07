@@ -1,0 +1,20 @@
+name: Deploy to Cloudflare
+on:
+  push:
+    branches: [main]
+    paths: [website/**, chat/**, package.json, pnpm-lock.yaml, pnpm-workspace.yaml, .github/workflows/deploy.yml]
+  workflow_dispatch:
+concurrency: { group: deploy-production, cancel-in-progress: false }
+jobs:
+  deploy:
+    uses: sneat-co/cicd/.github/workflows/cf-deploy.yml@main
+    with:
+      working-directory: website
+      build-command: pnpm build
+      node-version: "24"
+      cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      extra-install-directory: "."
+      smoke-command: node scripts/post-deploy-smoke.mjs https://sneat.ai
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      PRIMEUI_LICENSE: ${{ secrets.PRIMEUI_LICENSE }}

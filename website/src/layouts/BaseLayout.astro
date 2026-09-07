@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/manrope/index.css';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import '../styles/global.css';
+import SneatBaseLayout from '@sneat/astro/layouts/BaseLayout.astro';
+import { i18n } from '../i18n/config';
+import { getSite, getChrome } from '../data/site';
+import RevealScript from '../components/RevealScript.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  transparentNav?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
+  jsonld?: Record<string, unknown>[];
+}
+const { title, description, transparentNav = false, noindex = false, ogImage, jsonld = [] } = Astro.props;
+const site = getSite();
+const siteJsonld = [
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Sneat AI', applicationCategory: 'ProductivityApplication', operatingSystem: 'Web, macOS, Linux', url: 'https://sneat.ai', description: site.description, offers: { '@type': 'Offer', price: '0' }, publisher: { '@type': 'Organization', name: 'Sneat Co.', url: 'https://sneat.co' } },
+];
+---
+
+<SneatBaseLayout
+  i18n={i18n}
+  site={site}
+  chrome={getChrome()}
+  locale="en"
+  title={title}
+  description={description ?? site.description ?? ''}
+  transparentNav={transparentNav}
+  noindex={noindex}
+  ogImage={ogImage}
+  jsonld={[...siteJsonld, ...jsonld]}
+  langSwitcher={false}
+>
+  <slot name="head" slot="head" />
+  <slot />
+  <Fragment slot="scripts"><RevealScript /><slot name="scripts" /></Fragment>
+</SneatBaseLayout>

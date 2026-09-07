@@ -1,0 +1,11 @@
+---
+const nodes = ['Your agent', 'SKILL.md', 'sneat CLI', 'Typed actions', 'Application facades', 'DALgo', 'Your Space'];
+---
+<ol class="chain" aria-label="How a request reaches your data">{nodes.map((n, i) => <li><span>{n}</span>{i < nodes.length - 1 && <i aria-hidden="true">→</i>}</li>)}</ol>
+<p class="note">The model sees action definitions and the scope you allow. It never sees the datastore. Read facades return the slice you asked for; write facades run only after a confirmation.</p>
+<style>
+  .chain { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .chain span { display: inline-block; padding: 0.45rem 0.8rem; border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent-strong); font-weight: 600; font-size: 0.85rem; }
+  .chain i { margin: 0 0.3rem; color: var(--color-text-faint); font-style: normal; }
+  .note { color: var(--color-text-muted); margin-top: 1rem; }
+</style>
