@@ -1,29 +1,33 @@
 ---
-import SectionHead from '../SectionHead.astro';
-import { capabilityById } from '../../data/capabilities.ts';
-import StatusPill from '../StatusPill.astro';
 import RelationshipGraph from '../RelationshipGraph.astro';
-const q = capabilityById('graph-relationship-queries')!;
-const shared = capabilityById('graph-shared-by-extensions')!;
+
+const claims: [string, string][] = [
+  ['One place, not five lists.', 'A parent you added for a school trip is there when the club needs a driver on Sunday.'],
+  ['It answers with the path.', 'Anna is Leo’s mum, and Leo is in Mia’s class — so you can see why the answer is the answer.'],
+  ['Yours to correct.', 'It proposes links and merges. What you wrote yourself is never overwritten.'],
+];
 ---
-<section id="graph" class="section alt"><div class="container grid">
-  <div data-reveal>
-    <SectionHead eyebrow="The relationship graph" title="Not a contact list. The parents of your kid's friend." lede="Every Sneat module reads and enriches one graph: who is whose parent, teammate, neighbour, customer. Calendar, lists, events, money, school and club all add edges. The longer you use it, the more questions it can answer." />
-    <ul class="points">
-      <li><strong>Reused everywhere.</strong> A parent added from a school RSVP shows up when the club needs a driver. <StatusPill status={shared.status} /></li>
-      <li><strong>Answers with a path:</strong> "Anna is Leo's mum, and Leo is in Mia's class." <StatusPill status={q.status} /></li>
-      <li><strong>Yours to correct.</strong> The assistant proposes merges and links; owner-entered facts are never overwritten.</li>
-    </ul>
-  </div>
-  <figure class="graph" data-reveal>
+<section id="graph" class="section section--tentpole band-paper-2"><div class="container grid">
+  <figure class="drawing" data-reveal>
     <RelationshipGraph />
   </figure>
+  <div class="claims" data-reveal>
+    <h2>It knows who Leo’s mum is.</h2>
+    <dl>{claims.map(([t, b]) => (<div><dt>{t}</dt><dd>{b}</dd></div>))}</dl>
+  </div>
 </div></section>
 <style>
-  .alt { background: var(--color-bg-2); }
-  .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
-  .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; color: var(--color-text-muted); }
-  /* A sheet of paper the drawing sits on — no border, no frame chrome. */
-  .graph { margin: 0; background: var(--paper); border-radius: var(--radius); padding: 1.25rem 1rem; box-shadow: var(--shadow-sm); }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .graph { padding: 1rem 0.4rem; } }
+  /* Asymmetric on purpose: the drawing gets seven columns, the argument five.
+     Nothing here is a card — the graph sits on a sheet of paper. */
+  .grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--sp-6); align-items: center; }
+  .drawing { margin: 0; background: var(--paper); border-radius: var(--radius); padding: var(--sp-4) var(--sp-3); box-shadow: var(--shadow-sm); }
+  .claims h2 { max-width: 14ch; }
+  dl { margin: var(--sp-5) 0 0; display: grid; gap: var(--sp-4); }
+  dt { font-weight: 700; }
+  dd { margin: var(--sp-1) 0 0; color: var(--ink-muted); max-width: 34ch; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; gap: var(--sp-5); }
+    .claims h2 { max-width: none; }
+    .drawing { padding: var(--sp-3) var(--sp-2); }
+  }
 </style>

@@ -40,13 +40,13 @@ h3 { font-size: var(--fs-22); font-weight: 600; letter-spacing: 0; line-height: 
 /* ------------------------------------------------------------- Colour --
    Warm bands. A dark band is teal-deep, never near-black. */
 .band-paper-2 { background: var(--paper-2); }
-.band-dark { background: var(--teal-deep); color: var(--paper); }
-.band-dark :is(h1, h2, h3) { color: var(--paper); }
+.dark-band { background: var(--teal-deep); color: var(--paper); }
+.dark-band :is(h1, h2, h3) { color: var(--paper); }
 /* Zero-specificity base so an otherwise unstyled link cannot fall back to the
    browser's #0000ee — which is how the "See the full roadmap" link was
    rendering. Anything that sets its own colour still wins. */
 :where(a) { color: var(--teal); }
-:where(.band-dark a) { color: var(--paper); }
+:where(.dark-band a) { color: var(--paper); }
 
 /* A stand-in for an image or a real screenshot that Tasks 4 and 5 will
    replace. It is a quiet panel, not a drawn window: nothing on this site

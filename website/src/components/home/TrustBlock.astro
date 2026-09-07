@@ -1,21 +1,39 @@
 ---
-import SectionHead from '../SectionHead.astro';
-const points: [string, string][] = [
-  ['Typed actions only', 'The model emits actions from a published registry. Application facades execute them. The model never reads or writes the datastore.'],
-  ['Propose, then confirm', 'Anything that changes, deletes or spends waits for your confirmation. Read-only questions do not.'],
-  ['Your Space, your members', 'Data lives in the Space you own, gated by its membership. No per-user shadow copies.'],
-  ['Private storage', 'Keep records in an OpenVaultDB store you control. The assistant reads through the same facades.'],
-  ['Your model, your key', 'Claude by default. Bring your own key or provider; the action contract does not change.'],
-  ['No anonymous accounts', 'An account exists to connect people. Reading is free of sign-in where it can be; writing is not.'],
+// Six one-line facts, plain type, no cards and no icons. The review is
+// specific that trust must not arrive as a badge, a shield or a pill.
+const facts = [
+  'It proposes; you confirm.',
+  'It never touches your data on its own.',
+  "Your family's private area, with the people you choose.",
+  'Keep your records in storage you control.',
+  'Use Claude by default, or your own model.',
+  'No anonymous accounts, ever.',
 ];
 ---
-<section id="trust" class="section"><div class="container">
-  <SectionHead eyebrow="Trust" title="It cannot do what you did not allow." lede="These are architectural facts, not policies. Read the full description on the trust page." />
-  <ul class="points">{points.map(([t, b]) => <li data-reveal><strong>{t}</strong><p>{b}</p></li>)}</ul>
-  <p><a class="btn btn-secondary" href="/trust/">How it stays safe →</a></p>
+<section id="trust" class="section section--tentpole dark-band"><div class="container">
+  <h2>It can only do what you allowed.</h2>
+  <ul class="facts">{facts.map((f) => <li data-reveal>{f}</li>)}</ul>
+  <p class="more"><a class="h-30" href="/trust/">How it stays safe →</a></p>
 </div></section>
 <style>
-  .points { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  li { border-top: 3px solid var(--color-accent); padding-top: 0.9rem; } li p { color: var(--color-text-muted); margin: 0.3rem 0 0; }
-  @media (max-width: 860px) { .points { grid-template-columns: 1fr; } }
+  h2 { max-width: 18ch; }
+  .facts {
+    list-style: none;
+    margin: var(--sp-6) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4) var(--sp-6);
+    max-width: 60rem;
+  }
+  .facts li {
+    font-size: var(--fs-22);
+    line-height: 1.4;
+    padding-top: var(--sp-3);
+    border-top: 1px solid color-mix(in srgb, var(--paper) 26%, transparent);
+  }
+  .more { margin: var(--sp-6) 0 0; }
+  .more a { text-decoration: none; }
+  .more a:hover { text-decoration: underline; }
+  @media (max-width: 720px) { .facts { grid-template-columns: 1fr; } .facts li { font-size: var(--fs-17); } }
 </style>

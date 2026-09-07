@@ -1,0 +1,24 @@
+---
+import { APPS } from '../../data/apps.ts';
+
+// One low-contrast row, as in the reference. A name links only where this
+// site already knows a destination for it; the rest are plain labels, because
+// inventing a URL here would be the kind of claim the rest of the page refuses
+// to make.
+const names = ['Calendarius', 'Contactius', 'Budgetus', 'Splitus', 'Debtus', 'Assetus', 'Eventius'];
+const href = (name: string) => APPS.find((a) => a.name.toLowerCase() === `${name.toLowerCase()}.app`)?.url;
+---
+<section id="ecosystem" class="section"><div class="container row" data-reveal>
+  <p class="intro">Works with the Sneat apps that keep life together:</p>
+  <ul>
+    {names.map((n) => <li>{href(n) ? <a href={href(n)}>{n}</a> : <span>{n}</span>}</li>)}
+    <li class="more"><span>and more</span></li>
+  </ul>
+</div></section>
+<style>
+  .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3) var(--sp-5); }
+  .intro { margin: 0; color: var(--ink-muted); font-size: var(--fs-15); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); }
+  li { font-size: var(--fs-15); font-weight: 600; color: var(--ink-muted); }
+  .more { font-weight: 400; color: var(--color-text-faint); }
+</style>

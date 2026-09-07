@@ -15,6 +15,9 @@
   --sun: #E9A23B;        /* the warm accent — 5% of a page, on consent */
   --sun-wash: #FBEFD9;   /* the confirm card's ground */
   --ash: #DED8CD;        /* warm hairlines */
+  /* Paper's own channels, so a gradient can fade the page ground to nothing
+     without inventing an eleventh colour or interpolating through grey. */
+  --paper-rgb: 255 253 249;
 
   /* Code blocks and terminal captures keep their own dark trio: they are
      quoted machine output, not part of the page's warm surface language. */

@@ -1,0 +1,33 @@
+---
+import { imageById } from '../../data/images.ts';
+
+// A real capture of the confirm card, not a hand-built frame. The review is
+// explicit: seeing this object is worth more than any sentence about it.
+const shot = imageById('home-confirm')!;
+---
+<section id="confirm" class="section"><div class="container">
+  <figure data-reveal>
+    <img src={shot.real} width="1736" height="373" alt={shot.alt} loading="lazy" decoding="async" />
+    <figcaption>Every change is a card like this. Nothing is sent, spent or changed until you tap Confirm.</figcaption>
+  </figure>
+</div></section>
+<style>
+  figure { margin: 0 auto; max-width: 960px; }
+  /* No frame chrome — a warm shadow and nothing else. */
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+  }
+  figcaption {
+    margin-top: var(--sp-5);
+    font-size: var(--fs-22);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    max-width: 44ch;
+  }
+  @media (max-width: 720px) { figcaption { font-size: var(--fs-17); margin-top: var(--sp-4); } }
+</style>

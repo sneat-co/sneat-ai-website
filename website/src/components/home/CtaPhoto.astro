@@ -1,0 +1,32 @@
+---
+import ImagePlaceholder from '../ImagePlaceholder.astro';
+---
+<section id="cta" class="section"><div class="container band">
+  <div class="bg"><ImagePlaceholder id="home-cta" /></div>
+  <div class="fg">
+    <h2>Start where you already are.</h2>
+    <p class="ctas"><a class="btn btn-primary" href="https://t.me/SneatBot">Try it on Telegram</a></p>
+    <p class="alt"><a href="/chat/">Or preview Sneat Chat</a></p>
+  </div>
+</div></section>
+<style>
+  /* Photo-backed, one button. Until the frame is shot, the placeholder itself
+     is the background layer: the prompt stays legible enough to review through
+     a paper scrim, which is the honest version of a photograph we do not have. */
+  /* One grid cell, two layers: whichever is taller sets the band's height, and
+     the background stretches to match rather than leaving a gap on a phone. */
+  .band { display: grid; border-radius: var(--radius); overflow: hidden; }
+  .bg, .fg { grid-area: 1 / 1; }
+  .bg > :global(figure) { height: 100%; }
+  .fg {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    padding: var(--sp-6) var(--sp-5);
+    background: rgb(var(--paper-rgb) / .84);
+  }
+  .fg h2 { margin: 0; max-width: 24ch; }
+  .ctas { margin: var(--sp-5) 0 0; }
+  .alt { margin: var(--sp-4) 0 0; font-size: var(--fs-15); }
+</style>

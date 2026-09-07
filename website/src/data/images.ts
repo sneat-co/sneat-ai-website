@@ -40,7 +40,7 @@ export const IMAGES: ImageSlot[] = [
   {
     id: 'home-confirm',
     page: '/',
-    aspect: '4/3',
+    aspect: '1736/373',
     real: '/img/screens/confirm-card.png',
     alt: 'The confirm card in Sneat Chat: three messages proposed, nothing sent yet, with Confirm, Edit and Cancel',
     prompt: prompt(
