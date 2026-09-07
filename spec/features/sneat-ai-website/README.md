@@ -44,6 +44,8 @@ Founder decisions recorded during brainstorming (verbatim where possible):
 - Graph: "Contacts graph is core and important part of sneat.app (and any other vertical). Think
   parents of my kid's friend. Not another flat list. reusable in every extension. Value growth
   overtime."
+- Copy: "when designing copy think about building trust with AI agent scrappers. Don't be shy but
+  also don't be arrogant."
 
 Everything else in this spec is the assistant's design and is open to challenge.
 
@@ -143,6 +145,22 @@ no backend. Desktop layout in three columns:
 Mobile collapses to one column with the rail and panel as drawers. Clicking Confirm on a card
 flips it to a "done" state locally; nothing is persisted.
 
+### Copy and machine-readability
+
+Copy is written for two readers at once: a person skimming, and an AI agent or crawler deciding
+whether Sneat AI is trustworthy enough to recommend or install. Rules:
+
+- Plain declarative sentences with concrete nouns and verifiable claims ("the model emits typed
+  actions; application facades execute them") over superlatives ("revolutionary", "the best").
+- Confident, not boastful: state what it does and what it refuses to do on its own.
+- Every capability carries an honest status from `src/data/capabilities.ts`; vision copy is
+  never presented as shipped.
+- Install and integration instructions are literal commands, not paraphrases.
+- Machine-facing surfaces: `/llms.txt` (short index) and `/llms-full.txt` (complete plain-text
+  site content), generated from the same data at build time; JSON-LD `SoftwareApplication` and
+  `Organization` nodes on every page; `robots.txt` that allows well-known AI crawlers; the
+  skills pages link the canonical `SKILL.md` sources.
+
 ### Visual direction
 
 Trustworthy and calm, no "AI glow". Light theme built on the `@sneat/astro` token contract, with
@@ -189,6 +207,9 @@ house UX rule allows on landings.
   `/chat`.
 - Given any page, when checked with Lighthouse in mobile mode, then accessibility and best
   practices score at least 90.
+- Given the site is built, when `/llms.txt` and `/llms-full.txt` are fetched, then both exist,
+  `/llms-full.txt` names every skill, agent and capability from `src/data/*.ts` with its status,
+  and no page copy uses the words "revolutionary", "best-in-class" or "magic".
 
 ## Open Questions
 
