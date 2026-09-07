@@ -77,9 +77,43 @@ test('body text is set at 17px', () => {
 test('the spacing scale is 4/8/12/20/32/52/84/136 and sections use the last two steps', () => {
   const css = builtCss().replace(/\s+/g, '');
   const steps = ['4px', '8px', '12px', '20px', '32px', '52px', '84px', '136px'];
-  steps.forEach((v, i) => assert.match(css, new RegExp(`--space-${i + 1}:${v}`), `--space-${i + 1} is not ${v}`));
-  assert.match(css, /\.section\{padding-block:var\(--space-7\)/, '.section does not use the 84px step');
-  assert.match(css, /\.section--tentpole\{padding-block:var\(--space-8\)/, '.section--tentpole does not use the 136px step');
+  steps.forEach((v, i) => assert.match(css, new RegExp(`--sp-${i + 1}:${v}`), `--sp-${i + 1} is not ${v}`));
+  assert.match(css, /\.section\{padding-block:var\(--sp-7\)/, '.section does not use the 84px step');
+  assert.match(css, /\.section--tentpole\{padding-block:var\(--sp-8\)/, '.section--tentpole does not use the 136px step');
+});
+
+test('the @sneat/astro chrome keeps the contract spacing, and the site never restyles it', () => {
+  // The shared Header and Footer are styled with Astro-scoped selectors
+  // (`.site-footer[data-astro-cid-...]`), which outrank any plain
+  // `.site-footer { ... }` this site could write. A restatement here is
+  // therefore inert, and the chrome's real rhythm comes from --space-1..6.
+  // So: the contract steps must keep the contract's own values, and the site
+  // must not pretend to override the chrome with an unscoped rule.
+  const css = builtCss().replace(/\s+/g, '');
+  const contract = ['.5rem', '1rem', '1.5rem', '2.5rem', '4rem', '6rem'];
+  contract.forEach((v, i) =>
+    assert.match(css, new RegExp(`--space-${i + 1}:${v.replace('.', '\\.')}`), `--space-${i + 1} is not the contract's ${v}`),
+  );
+  // The scoped chrome rules carry a data-astro-cid attribute; an unscoped one
+  // from this site would not.
+  for (const sel of ['.site-footer', '.site-header']) {
+    const re = new RegExp(`\\${sel}(?![\\w-])(\\[[^\\]]*\\])?`, 'g');
+    for (const m of css.matchAll(re)) {
+      assert.ok(
+        (m[1] || '').includes('data-astro-cid'),
+        `the site restyles the shared chrome with an unscoped ${sel} rule, which the scoped chrome outranks`,
+      );
+    }
+  }
+  // And the footer's own padding still resolves through the contract steps.
+  assert.match(css, /padding-block:var\(--space-4\)var\(--space-2\)/, "the footer's padding no longer resolves through --space-4/--space-2");
+});
+
+test('the image placeholder is a labelled group, so its prompt and alt stay readable to a screen reader', () => {
+  const html = readFileSync(new URL('../src/components/ImagePlaceholder.astro', import.meta.url), 'utf8');
+  assert.match(html, /role="group"/, 'ImagePlaceholder is not role="group"');
+  assert.doesNotMatch(html, /role="img"/, 'role="img" hides the visible prompt and alt text from assistive tech');
+  assert.match(html, /aria-label="Image placeholder"/, 'ImagePlaceholder has no group label');
 });
 
 test('shadows are warm-tinted, never neutral grey', () => {

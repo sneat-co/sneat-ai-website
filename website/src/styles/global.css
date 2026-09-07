@@ -30,20 +30,12 @@ h3 { font-size: var(--fs-22); font-weight: 600; letter-spacing: 0; line-height: 
    three tentpoles, scaled by 0.6 on a phone. */
 .container { width: var(--container); margin-inline: auto; }
 .container-narrow { width: var(--container-narrow); margin-inline: auto; }
-.section { padding-block: var(--space-7); }
-.section--tentpole { padding-block: var(--space-8); }
+.section { padding-block: var(--sp-7); }
+.section--tentpole { padding-block: var(--sp-8); }
 @media (max-width: 720px) {
-  .section { padding-block: calc(var(--space-7) * 0.6); }
-  .section--tentpole { padding-block: calc(var(--space-8) * 0.6); }
+  .section { padding-block: calc(var(--sp-7) * 0.6); }
+  .section--tentpole { padding-block: calc(var(--sp-8) * 0.6); }
 }
-
-/* The shared @sneat/astro chrome sizes itself from --space-1..5, which this
-   site redefines to the review's tighter scale. Give the header and footer
-   the steps that keep their original rhythm on the new scale. */
-.site-footer { padding-block: var(--space-6) var(--space-4); margin-top: var(--space-7); }
-.site-footer .cols { gap: var(--space-6); }
-.site-header .bar { gap: var(--space-4); }
-.site-header .primary ul { gap: var(--space-5); }
 
 /* ------------------------------------------------------------- Colour --
    Warm bands. A dark band is teal-deep, never near-black. */
@@ -59,7 +51,7 @@ h3 { font-size: var(--fs-22); font-weight: 600; letter-spacing: 0; line-height: 
 /* A stand-in for an image or a real screenshot that Tasks 4 and 5 will
    replace. It is a quiet panel, not a drawn window: nothing on this site
    draws fake browser chrome. */
-.plain-example { background: var(--paper-2); border-radius: var(--radius); padding: var(--space-4); font-size: var(--fs-15); }
+.plain-example { background: var(--paper-2); border-radius: var(--radius); padding: var(--sp-4); font-size: var(--fs-15); }
 .plain-example > :first-child { margin-top: 0; }
 .plain-example > :last-child { margin-bottom: 0; }
 

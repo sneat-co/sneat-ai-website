@@ -14,7 +14,7 @@ const image = imageById(id);
 if (!image) throw new Error(`ImagePlaceholder: unknown image id "${id}" — add it to src/data/images.ts`);
 ---
 
-<figure class="placeholder" style={`aspect-ratio: ${image.aspect}`} role="img" aria-label={image.alt}>
+<figure class="placeholder" style={`aspect-ratio: ${image.aspect}`} role="group" aria-label="Image placeholder">
   <p class="label">Image placeholder</p>
   <p class="prompt">{image.prompt}</p>
   <p class="alt"><span class="alt-key">Alt text.</span> {image.alt}</p>
@@ -25,9 +25,9 @@ if (!image) throw new Error(`ImagePlaceholder: unknown image id "${id}" — add 
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--sp-3);
     justify-content: center;
-    padding: var(--space-5);
+    padding: var(--sp-5);
     background: var(--paper-2);
     border: 1px dashed var(--ash);
     border-radius: var(--radius);

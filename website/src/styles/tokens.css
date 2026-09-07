@@ -39,15 +39,35 @@
   --fs-15: 15px;
   --fs-13: 13px;
 
-  /* ---- Spacing: 4 / 8 / 12 / 20 / 32 / 52 / 84 / 136 (roughly x1.6) ---- */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 20px;
-  --space-5: 32px;
-  --space-6: 52px;
-  --space-7: 84px;   /* supporting section padding */
-  --space-8: 136px;  /* tentpole section padding */
+  /* ---- Spacing ----
+     Two scales, deliberately separate.
+
+     `--space-1..6` belongs to the @sneat/astro theming contract: the shared
+     Header and Footer size their padding, margins and nav gaps from it. Those
+     components' rules are Astro-scoped (`[data-astro-cid-…]`), so a consuming
+     site cannot restyle them with a plain `.site-footer { … }` selector — the
+     scoped rule always wins. The only honest way to keep the chrome's rhythm
+     is therefore to leave the contract's own values alone. They are restated
+     here at the contract's defaults so the ownership is explicit rather than
+     implicit in :where(:root)'s zero specificity. Do not retune them; if the
+     chrome's spacing is wrong, fix it upstream in @sneat/astro. */
+  --space-1: 0.5rem;   /* 8px  */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2.5rem;   /* 40px */
+  --space-5: 4rem;     /* 64px */
+  --space-6: 6rem;     /* 96px */
+
+  /* The redesign's own scale: 4 / 8 / 12 / 20 / 32 / 52 / 84 / 136 (~x1.6).
+     Everything this site draws uses these; nothing in the shared chrome does. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 20px;
+  --sp-5: 32px;
+  --sp-6: 52px;
+  --sp-7: 84px;   /* supporting section padding */
+  --sp-8: 136px;  /* tentpole section padding */
 
   /* ---- Geometry and light ---- */
   --radius: 18px;
