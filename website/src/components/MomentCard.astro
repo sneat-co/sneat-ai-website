@@ -1,0 +1,24 @@
+---
+import type { Moment } from '../data/moments.ts';
+import { capabilityById } from '../data/capabilities.ts';
+import StatusPill from './StatusPill.astro';
+interface Props { moment: Moment }
+const { moment } = Astro.props;
+const cap = capabilityById(moment.capability)!;
+---
+<article class="moment" data-reveal>
+  <header><h3>{moment.title}</h3><StatusPill status={cap.status} /></header>
+  <dl>
+    <div><dt>Ask it</dt><dd>{moment.ask}</dd></div>
+    <div><dt>Feed it</dt><dd>{moment.feed}</dd></div>
+    <div><dt>See it</dt><dd>{moment.see}</dd></div>
+  </dl>
+</article>
+<style>
+  .moment { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.25rem; background: var(--color-surface); display: grid; gap: 0.9rem; }
+  header { display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; }
+  h3 { margin: 0; }
+  dl { margin: 0; display: grid; gap: 0.6rem; }
+  dt { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-strong); }
+  dd { margin: 0.15rem 0 0; color: var(--color-text-muted); }
+</style>

@@ -1,0 +1,16 @@
+---
+import type { Status } from '../data/capabilities.ts';
+import { STATUS_LABEL } from '../data/capabilities.ts';
+interface Props { status: Status }
+const { status } = Astro.props;
+---
+<span class:list={['status', `status--${status}`]}><span class="dot" aria-hidden="true"></span>{STATUS_LABEL[status]}</span>
+<style>
+  .status { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; padding: 0.22rem 0.55rem 0.22rem 0.45rem; border-radius: var(--radius-pill); background: var(--pill-bg, var(--color-bg-3)); color: var(--pill-fg, var(--color-text-muted)); white-space: nowrap; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pill-dot, currentColor); }
+  .status--live { --pill-bg: #e5f6ec; --pill-fg: #1c7a45; --pill-dot: #22a35a; }
+  .status--beta { --pill-bg: var(--color-accent-soft); --pill-fg: var(--color-accent-strong); --pill-dot: var(--color-accent); }
+  .status--coming-soon { --pill-bg: var(--warm-soft); --pill-fg: #92400e; --pill-dot: var(--warm); }
+  .status--roadmap { --pill-bg: #eef2ff; --pill-fg: #3730a3; --pill-dot: #6366f1; }
+  .status--vision { --pill-bg: var(--color-bg-3); --pill-fg: var(--color-text-muted); --pill-dot: var(--color-text-faint); }
+</style>

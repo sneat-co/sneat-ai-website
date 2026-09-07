@@ -1,0 +1,11 @@
+---
+import { CHANNELS, type ChannelId } from '../data/channels.ts';
+interface Props { channels: ChannelId[] }
+const { channels } = Astro.props;
+const items = CHANNELS.filter((c) => channels.includes(c.id));
+---
+<ul class="badges">{items.map((c) => <li title={c.blurb}>{c.name}</li>)}</ul>
+<style>
+  .badges { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  li { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: var(--radius-pill); background: var(--color-soft); color: var(--color-text-muted); border: 1px solid var(--color-border); }
+</style>

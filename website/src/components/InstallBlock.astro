@@ -1,0 +1,21 @@
+---
+import { AGENT_LABEL, type InstallSnippet } from '../data/skills.ts';
+interface Props { prerequisite?: string; install: InstallSnippet[] }
+const { prerequisite, install } = Astro.props;
+---
+<div class="install">
+  {prerequisite && <div class="pre"><p class="label">Prerequisite</p><pre><code>{prerequisite}</code></pre></div>}
+  {install.map((i, idx) => (
+    <details open={idx === 0} name="install-agent">
+      <summary>{AGENT_LABEL[i.agent]}</summary>
+      <pre><code>{i.snippet}</code></pre>
+    </details>
+  ))}
+</div>
+<style>
+  .install { display: grid; gap: 0.5rem; }
+  .label { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-faint); margin: 0 0 0.3rem; }
+  details { border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
+  summary { cursor: pointer; padding: 0.6rem 0.9rem; font-weight: 600; }
+  details pre { margin: 0; border-radius: 0 0 var(--radius-sm) var(--radius-sm); border-width: 1px 0 0; }
+</style>
