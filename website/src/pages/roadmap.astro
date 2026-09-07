@@ -8,7 +8,7 @@ import { capabilitiesForApp, STATUSES } from '../data/capabilities.ts';
 ---
 <BaseLayout title="Sneat AI roadmap — every capability and its status" description="Live, beta, coming soon, roadmap and vision: every Sneat AI capability with the status shown everywhere else on this site.">
   <main id="main"><section class="section"><div class="container">
-    <SectionHead eyebrow="Roadmap" title="What is live, what is next, what is a vision." lede="This page is generated from the same data as every badge on the site. If a status changes, it changes everywhere." />
+    <SectionHead level={1} eyebrow="Roadmap" title="What is live, what is next, what is a vision." lede="This page is generated from the same data as every badge on the site. If a status changes, it changes everywhere." />
     <p class="legend">{STATUSES.map((s) => <StatusPill status={s} />)}</p>
     {APPS.map((a) => <section><h2>{a.name}</h2><ul class="rows">{capabilitiesForApp(a.id).map((c) => <CapabilityRow capability={c} />)}</ul></section>)}
   </div></section></main>

@@ -1,10 +1,11 @@
 ---
-interface Props { eyebrow?: string; title: string; lede?: string; center?: boolean }
-const { eyebrow, title, lede, center = false } = Astro.props;
+interface Props { eyebrow?: string; title: string; lede?: string; center?: boolean; level?: 1 | 2 }
+const { eyebrow, title, lede, center = false, level = 2 } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
 ---
 <div class:list={['section-head', { center }]} data-reveal>
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <h2>{title}</h2>
+  <Tag>{title}</Tag>
   {lede && <p>{lede}</p>}
 </div>
 <style>

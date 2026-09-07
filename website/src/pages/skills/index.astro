@@ -9,7 +9,7 @@ import { SKILLS, AGENT_LABEL } from '../../data/skills.ts';
 <BaseLayout title="Sneat AI skills — for Claude Code, Codex, Hermes, Copilot, Cursor and Gemini" description="Agent Skills for the sneat CLI, WB, SpecScore and DataTug. Thin SKILL.md files over CLIs you can read.">
   <main id="main">
     <section class="section"><div class="container">
-      <SectionHead eyebrow="Skills" title="Thin skills over CLIs you can read." lede="A skill is a SKILL.md with instructions and no business logic. Install it in the agent you use; the CLI does the work and the typed-action registry decides what needs a confirmation." />
+      <SectionHead level={1} eyebrow="Skills" title="Thin skills over CLIs you can read." lede="A skill is a SKILL.md with instructions and no business logic. Install it in the agent you use; the CLI does the work and the typed-action registry decides what needs a confirmation." />
       <ul class="grid">{SKILLS.map((s) => <li><a href={`/skills/${s.slug}/`}><h3>{s.name}</h3><p>{s.tagline}</p><p class="agents">{s.install.map((i) => AGENT_LABEL[i.agent]).join(' · ')}</p><StatusPill status={s.status} /></a></li>)}</ul>
     </div></section>
     <section class="section alt"><div class="container"><SectionHead eyebrow="Why thin works" title="Every skill ends at the same registry." /><TrustChain /></div></section>
