@@ -25,7 +25,9 @@ import { GraphCard } from './graph-card';
               @if (m.links?.length) {
                 <div class="links">
                   @for (link of m.links; track link) {
-                    <a [href]="link" target="_blank" rel="noopener">{{ link }}</a>
+                    <a class="link-chip" [href]="link" target="_blank" rel="noopener">
+                      <span class="pi pi-link"></span>{{ link }}
+                    </a>
                   }
                 </div>
               }
@@ -57,41 +59,64 @@ import { GraphCard } from './graph-card';
     }
     .messages {
       display: grid;
-      gap: 0.75rem;
-      padding: 1rem;
+      gap: var(--sneat-space-md, 0.75rem);
+      padding: var(--sneat-space-lg, 1rem);
     }
     .bubble {
-      max-width: 70%;
-      padding: 0.6rem 0.9rem;
-      border-radius: 14px;
-      background: var(--p-surface-100);
+      max-width: min(70%, 70ch);
+      padding: 0.65rem 0.95rem;
+      border-radius: 16px;
+      background: var(--p-surface-0, #fff);
+      border: 1px solid var(--p-content-border-color, #e2e8f0);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       margin: 0;
     }
     .bubble p {
       margin: 0;
+      line-height: 1.45;
     }
     .bubble.you {
       margin-left: auto;
-      background: var(--sneat-accent);
+      background: var(--sneat-accent, #2563eb);
+      border-color: var(--sneat-accent-dark, #1d4ed8);
       color: #fff;
     }
     .bubble.failed {
-      background: var(--p-red-100, #fee2e2);
+      background: var(--p-red-50, #fef2f2);
+      border-color: var(--p-red-200, #fecaca);
       color: var(--p-red-700, #b91c1c);
     }
     .links {
-      margin-top: 0.4rem;
-      display: grid;
-      gap: 0.2rem;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
     }
-    .links a {
-      font-size: 0.85em;
-      word-break: break-all;
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      max-width: 100%;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, currentColor 10%, transparent);
+      font-size: 0.78em;
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .link-chip:hover {
+      text-decoration: underline;
     }
     .answered-by {
-      margin-top: 0.3rem;
-      font-size: 0.75em;
-      opacity: 0.6;
+      margin-top: 0.4rem;
+      font-size: 0.72em;
+      color: var(--p-text-muted-color);
+      opacity: 0.8;
+    }
+    .bubble.you .answered-by {
+      color: rgba(255, 255, 255, 0.75);
     }
     .spinner {
       display: inline-block;

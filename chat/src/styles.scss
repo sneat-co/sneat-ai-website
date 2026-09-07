@@ -1,10 +1,21 @@
 @use 'primeicons/primeicons.css';
 
 :root {
-  --sneat-accent: #0f766e;
+  // White & blue palette — mirrors the primary.500 step in app.config.ts's
+  // PrimeNG preset, so custom chrome (bubbles, strips) matches themed
+  // PrimeNG components exactly instead of drifting.
+  --sneat-accent: #2563eb;
+  --sneat-accent-dark: #1d4ed8;
+  --sneat-surface: #f8fafc;
+  --sneat-space-xs: 0.25rem;
+  --sneat-space-sm: 0.5rem;
+  --sneat-space-md: 0.75rem;
+  --sneat-space-lg: 1rem;
+  --sneat-space-xl: 1.5rem;
 }
 
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
+  background: var(--sneat-surface);
 }
