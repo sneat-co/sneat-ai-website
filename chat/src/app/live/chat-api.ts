@@ -16,6 +16,9 @@ export interface ChatSendResponse {
   actionIDs?: string[];
   links?: string[];
   usage: ChatUsage;
+  /** The provider/model that actually answered this turn, when the host reports it. */
+  provider?: string;
+  model?: string;
 }
 
 export interface ChatMessageDto {
@@ -24,6 +27,25 @@ export interface ChatMessageDto {
   text: string;
   actionIDs?: string[];
   links?: string[];
+  provider?: string;
+  model?: string;
+}
+
+export interface ChatModelOption {
+  id: string;
+  title: string;
+}
+
+export interface ChatProviderOption {
+  id: string;
+  title: string;
+  models: ChatModelOption[];
+  defaultModel: string;
+}
+
+export interface ChatOptionsResponse {
+  providers: ChatProviderOption[];
+  defaultProvider: string;
 }
 
 export interface GetConversationResponse {
@@ -64,12 +86,33 @@ export class ChatApiService {
     return `Bearer ${token}`;
   }
 
-  async sendMessage(spaceID: string, conversationID: string | null, text: string, language?: string): Promise<ChatSendResponse> {
+  async sendMessage(
+    spaceID: string,
+    conversationID: string | null,
+    text: string,
+    language?: string,
+    provider?: string,
+    model?: string,
+  ): Promise<ChatSendResponse> {
     const headers = { Authorization: await this.authHeader() };
     const body: Record<string, unknown> = { spaceID, text };
     if (conversationID) body['conversationID'] = conversationID;
     if (language) body['language'] = language;
-    return firstValueFrom(this.http.post<ChatSendResponse>(`${this.apiBaseUrl}sneatai/chat_send`, body, { headers }));
+    if (provider) body['provider'] = provider;
+    if (model) body['model'] = model;
+    return firstValueFrom(
+      this.http.post<ChatSendResponse>(`${this.apiBaseUrl}sneatai/chat_send`, body, { headers }),
+    );
+  }
+
+  /** The providers/models the host offers to choose from, and their
+   * defaults. `providers` may come back empty when the host offers no
+   * choice — callers should hide the picker in that case. */
+  async getChatOptions(): Promise<ChatOptionsResponse> {
+    const headers = { Authorization: await this.authHeader() };
+    return firstValueFrom(
+      this.http.get<ChatOptionsResponse>(`${this.apiBaseUrl}sneatai/chat_options`, { headers }),
+    );
   }
 
   async getConversation(spaceID: string, conversationID: string): Promise<GetConversationResponse> {
@@ -96,7 +139,11 @@ export class ChatApiService {
       names: { firstName: user?.displayName ?? 'Sneat Chat user' },
     };
     const resp = await firstValueFrom(
-      this.http.post<{ spaces: Record<string, SpaceBrief> }>(`${this.apiBaseUrl}users/init_user_record`, body, { headers }),
+      this.http.post<{ spaces: Record<string, SpaceBrief> }>(
+        `${this.apiBaseUrl}users/init_user_record`,
+        body,
+        { headers },
+      ),
     );
     return resp.spaces ?? {};
   }

@@ -2,11 +2,35 @@ import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { ChatStore } from './chat-store';
 import { AuthService, type AuthUser } from './live/auth';
-import { ChatApiService } from './live/chat-api';
+import { ChatApiService, type ChatOptionsResponse } from './live/chat-api';
 import { appConfig } from './app.config';
 
+const FAKE_OPTIONS: ChatOptionsResponse = {
+  providers: [
+    {
+      id: 'anthropic',
+      title: 'Anthropic',
+      models: [
+        { id: 'haiku', title: 'Haiku' },
+        { id: 'sonnet', title: 'Sonnet' },
+      ],
+      defaultModel: 'haiku',
+    },
+    {
+      id: 'claude-cli',
+      title: 'Claude CLI',
+      models: [{ id: 'default', title: 'Default' }],
+      defaultModel: 'default',
+    },
+  ],
+  defaultProvider: 'anthropic',
+};
+
 describe('ChatStore', () => {
-  afterEach(() => sessionStorage.clear());
+  afterEach(() => {
+    sessionStorage.clear();
+    localStorage.clear();
+  });
 
   it('falls back to the mockup reply when nobody is signed in', () => {
     TestBed.configureTestingModule({ providers: appConfig.providers });
@@ -16,7 +40,9 @@ describe('ChatStore', () => {
     const after = store.messages();
     expect(after.length).toBe(before + 2);
     expect(after.at(-1)).toMatchObject({ from: 'ai' });
-    expect(after.at(-1)!.kind === 'text' && (after.at(-1) as { text: string }).text).toContain('mockup');
+    expect(after.at(-1)!.kind === 'text' && (after.at(-1) as { text: string }).text).toContain(
+      'mockup',
+    );
   });
 
   it('calls the real chat API once signed in, shows a pending bubble, then the reply with links', async () => {
@@ -32,7 +58,10 @@ describe('ChatStore', () => {
       providers: [
         ...appConfig.providers,
         { provide: AuthService, useValue: { user: signal(fakeUser) } },
-        { provide: ChatApiService, useValue: { sendMessage, apiBaseUrl: 'http://localhost:4310/v0/' } },
+        {
+          provide: ChatApiService,
+          useValue: { sendMessage, apiBaseUrl: 'http://localhost:4310/v0/' },
+        },
       ],
     });
     const store = TestBed.inject(ChatStore);
@@ -48,8 +77,19 @@ describe('ChatStore', () => {
 
     const done = store.messages().at(-1);
     expect(done).toMatchObject({ from: 'ai', pending: false, text: 'Added shoes to your list.' });
-    expect((done as { links?: string[] }).links).toEqual(['https://sneat.app/space/fam1/list/buy!groceries']);
-    expect(sendMessage).toHaveBeenCalledWith('family', null, 'Buy shoes');
+    expect((done as { links?: string[] }).links).toEqual([
+      'https://sneat.app/space/fam1/list/buy!groceries',
+    ]);
+    // The mock provider options loaded at construction (before sign-in)
+    // supply the default provider/model sent with the turn.
+    expect(sendMessage).toHaveBeenCalledWith(
+      'family',
+      null,
+      'Buy shoes',
+      undefined,
+      'anthropic',
+      'claude-haiku-4-5-20251001',
+    );
     expect(store.loading()).toBe(false);
   });
 
@@ -61,7 +101,10 @@ describe('ChatStore', () => {
       providers: [
         ...appConfig.providers,
         { provide: AuthService, useValue: { user: signal(fakeUser) } },
-        { provide: ChatApiService, useValue: { sendMessage, apiBaseUrl: 'http://localhost:4310/v0/' } },
+        {
+          provide: ChatApiService,
+          useValue: { sendMessage, apiBaseUrl: 'http://localhost:4310/v0/' },
+        },
       ],
     });
     const store = TestBed.inject(ChatStore);
@@ -74,5 +117,86 @@ describe('ChatStore', () => {
     const done = store.messages().at(-1);
     expect(done).toMatchObject({ from: 'ai', failed: true });
     expect(store.error()).toBe('boom');
+  });
+
+  it('shows the mock provider/model options before sign-in, hides once the host reports none', () => {
+    TestBed.configureTestingModule({ providers: appConfig.providers });
+    const store = TestBed.inject(ChatStore);
+
+    expect(store.providers().length).toBeGreaterThan(0);
+    expect(store.selectedProvider()).toBe('anthropic');
+    expect(store.selectedModel()).toBeTruthy();
+  });
+
+  it('loads chat_options on sign-in and sends the selected provider/model with each turn', async () => {
+    const fakeUser: AuthUser = { uid: 'u1', displayName: 'Test User', email: 'u1@test.dev' };
+    const authService = {
+      user: signal<AuthUser | null>(null),
+      signIn: vi.fn().mockImplementation(async () => authService.user.set(fakeUser)),
+    };
+    const initUserRecord = vi.fn().mockResolvedValue({});
+    const getChatOptions = vi.fn().mockResolvedValue(FAKE_OPTIONS);
+    const sendMessage = vi.fn().mockResolvedValue({
+      conversationID: 'conv1',
+      reply: 'Done.',
+      provider: 'claude-cli',
+      model: 'default',
+      usage: { turns: 1, costMicroUSD: 0, durationMS: 1 },
+    });
+
+    TestBed.configureTestingModule({
+      providers: [
+        ...appConfig.providers,
+        { provide: AuthService, useValue: authService },
+        {
+          provide: ChatApiService,
+          useValue: {
+            initUserRecord,
+            getChatOptions,
+            sendMessage,
+            apiBaseUrl: 'http://localhost:4310/v0/',
+          },
+        },
+      ],
+    });
+    const store = TestBed.inject(ChatStore);
+
+    await store.signIn();
+    expect(getChatOptions).toHaveBeenCalled();
+    expect(store.providers()).toEqual(FAKE_OPTIONS.providers);
+    expect(store.selectedProvider()).toBe('anthropic');
+    expect(store.selectedModel()).toBe('haiku');
+
+    store.setProvider('claude-cli');
+    expect(store.selectedProvider()).toBe('claude-cli');
+    expect(store.selectedModel()).toBe('default');
+    expect(localStorage.getItem('sneatai-chat-provider')).toBe('claude-cli');
+    expect(localStorage.getItem('sneatai-chat-model')).toBe('default');
+
+    store.send('Ping');
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(sendMessage).toHaveBeenCalledWith(
+      'family',
+      null,
+      'Ping',
+      undefined,
+      'claude-cli',
+      'default',
+    );
+    const reply = store.messages().at(-1);
+    expect(reply).toMatchObject({ from: 'ai', provider: 'claude-cli', model: 'default' });
+  });
+
+  it('restores a persisted provider/model selection from localStorage', () => {
+    localStorage.setItem('sneatai-chat-provider', 'claude-cli');
+    localStorage.setItem('sneatai-chat-model', 'default');
+    TestBed.configureTestingModule({ providers: appConfig.providers });
+    const store = TestBed.inject(ChatStore);
+
+    expect(store.selectedProvider()).toBe('claude-cli');
+    expect(store.selectedModel()).toBe('default');
   });
 });
