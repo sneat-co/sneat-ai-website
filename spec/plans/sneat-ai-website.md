@@ -1,10 +1,11 @@
 ---
 format: https://specscore.md/plan-specification
-status: Draft
+status: Implemented
 ---
 # Plan: sneat.ai vision website and Sneat Chat mockup
 
-**Status:** Draft
+**Status:** Implemented
+**Reconciled:** 2026-09-07
 **Source Feature:** sneat-ai-website
 **Date:** 2026-09-07
 **Owner:** alex
@@ -48,7 +49,7 @@ Data first, then pages, then the app, then the edge. The data layer (Task 2) is 
 
 **Verifies:** sneat-ai-website#ac:root-page-order
 **Depends-On:** —
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `package.json`, `pnpm-workspace.yaml`, `.npmrc`, `.nvmrc`
@@ -492,7 +493,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" && git push
 
 **Verifies:** sneat-ai-website#ac:skills-hub-data, sneat-ai-website#ac:roadmap-status-consistency
 **Depends-On:** 1
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `website/src/data/capabilities.ts`, `website/src/data/apps.ts`, `website/src/data/skills.ts`, `website/src/data/agents.ts`, `website/src/data/moments.ts`, `website/src/data/hero.ts`, `website/src/data/channels.ts`
@@ -873,7 +874,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" && git push
 
 **Verifies:** sneat-ai-website#ac:skills-hub-data, sneat-ai-website#ac:root-page-order
 **Depends-On:** 2
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `website/src/components/StatusPill.astro`, `SectionHead.astro`, `CtaBand.astro`, `InstallBlock.astro`, `UiFrame.astro`, `MomentCard.astro`, `CapabilityRow.astro`, `RevealScript.astro`, `ChannelBadges.astro`
@@ -1090,7 +1091,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" && git push
 
 **Verifies:** sneat-ai-website#ac:root-page-order
 **Depends-On:** 3
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `website/src/components/home/Hero.astro`, `WaysIn.astro`, `GraphSection.astro`, `Journey.astro`, `AppsGrid.astro`, `TrustBlock.astro`, `DeveloperBridge.astro`, `AgentsTeaser.astro`
@@ -1436,7 +1437,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" && git push
 
 **Verifies:** sneat-ai-website#ac:tailored-landings
 **Depends-On:** 4
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `website/src/layouts/TailoredLayout.astro`
@@ -1600,7 +1601,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" && git push
 
 **Verifies:** sneat-ai-website#ac:skills-hub-data, sneat-ai-website#ac:roadmap-status-consistency
 **Depends-On:** 5
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `website/src/pages/skills/index.astro`, `website/src/pages/skills/[slug].astro`, `website/src/pages/agents.astro`, `website/src/pages/trust.astro`, `website/src/pages/roadmap.astro`
@@ -1790,7 +1791,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" && git push
 
 **Verifies:** sneat-ai-website#ac:llms-surfaces
 **Depends-On:** 6
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `website/src/lib/llms.ts`, `website/src/pages/llms.txt.ts`, `website/src/pages/llms-full.txt.ts`
@@ -1925,7 +1926,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" && git push
 
 **Verifies:** sneat-ai-website#ac:chat-desktop, sneat-ai-website#ac:chat-mobile
 **Depends-On:** 1
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `chat/` via Angular CLI, then `chat/src/app/app.config.ts`, `chat/src/app/app.ts`, `chat/src/app/chat-store.ts`, `chat/src/app/mock/conversation.ts`, `chat/src/app/shell/shell.ts` (+ `.html`, `.scss`), `chat/src/app/rail/space-rail.ts`, `chat/src/app/context/context-panel.ts`, `chat/src/app/composer/composer.ts`
@@ -2097,7 +2098,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" && git push
 
 **Verifies:** sneat-ai-website#ac:chat-desktop
 **Depends-On:** 8
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `chat/src/app/thread/thread.ts`, `chat/src/app/thread/action-card.ts`, `chat/src/app/thread/data-card.ts`, `chat/src/app/thread/graph-card.ts`
@@ -2198,7 +2199,7 @@ Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>" && git push
 
 **Verifies:** sneat-ai-website#ac:worker-routing, sneat-ai-website#ac:deploy-smoke, sneat-ai-website#ac:lighthouse
 **Depends-On:** 7, 9
-**Status:** planning
+**Status:** complete
 
 **Files:**
 - Create: `website/worker.js`, `website/scripts/assemble-app.mjs`, `website/scripts/post-deploy-smoke.mjs`, `website/wrangler.jsonc`
@@ -2391,4 +2392,12 @@ Report the PR URL, the branch SHA and the two screenshots to the landing owner. 
 - Hero variants B and C ship as data only; traffic splitting is a later Worker change.
 
 ---
+
+## Resolution
+
+**Reconciled Approved → Implemented outside the tracked `change-status` flow** (10 task(s) marked complete; this did not walk the legal-transition matrix).
+
+All ten tasks implemented via subagent-driven development on branch sneat-ai-website-bootstrap; per-task and whole-branch reviews approved
+
+Evidence: ed832c1
 *This document follows the https://specscore.md/plan-specification*
