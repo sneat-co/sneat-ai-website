@@ -9,13 +9,14 @@ import { AGENTS } from '../src/data/agents.ts';
 const dist = new URL('../dist/', import.meta.url);
 const read = (p) => readFileSync(new URL(p, dist), 'utf8');
 
-test('home renders the eight sections in the specified order and the primary CTA goes to /chat', () => {
+test('home renders the eight sections in the specified order and the hero primary CTA goes to Telegram', () => {
   const html = read('index.html');
   const ids = ['hero', 'ways-in', 'graph', 'journey', 'apps', 'trust', 'developers', 'agents'];
   const positions = ids.map((id) => html.indexOf(`id="${id}"`));
   for (const [i, pos] of positions.entries()) assert.ok(pos >= 0, `section ${ids[i]} missing`);
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-  assert.match(html, /href="\/chat\/"[^>]*>Open Sneat Chat/);
+  const heroHtml = html.slice(html.indexOf('id="hero"'), html.indexOf('id="ways-in"'));
+  assert.match(heroHtml, /href="https:\/\/t\.me\/SneatBot"[^>]*>Try it on Telegram/);
   assert.doesNotMatch(html, /revolutionary|best-in-class|magic/i);
 });
 
@@ -119,4 +120,38 @@ test('no built stylesheet hides [data-reveal] content by default', () => {
       assert.ok(!selector.includes('data-reveal'), `${f} hides [data-reveal] by default: ${selector.trim()}`);
     }
   }
+});
+
+test('consumer pages never show the "Source:" attribution — only /roadmap/ and /for-developers/ do', () => {
+  for (const p of ['for-families', 'for-work', 'index']) {
+    const html = read(`${p === 'index' ? 'index' : p + '/index'}.html`);
+    assert.doesNotMatch(html, /Source:/, `${p} leaks the Source: attribution`);
+  }
+  const dev = read('for-developers/index.html');
+  assert.match(dev, /Source:/, 'for-developers should show Source: (showSource=true)');
+  const road = read('roadmap/index.html');
+  assert.match(road, /Source:/, 'roadmap should show Source: (showSource=true)');
+});
+
+function builtCss() {
+  const astroDir = join(distPath, '_astro');
+  const cssFiles = statSync(astroDir).isDirectory() ? walk(astroDir, '.css') : [];
+  return cssFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
+}
+
+test('.eyebrow is never rendered in monospace/uppercase in the built CSS', () => {
+  const css = builtCss();
+  const rules = [...css.matchAll(/\.eyebrow\{([^}]*)\}/g)].map((m) => m[1]);
+  assert.ok(rules.length > 0, 'no .eyebrow rule found in built CSS');
+  for (const rule of rules) {
+    assert.doesNotMatch(rule, /JetBrains/i, `.eyebrow rule is monospace: ${rule}`);
+    assert.doesNotMatch(rule, /monospace/i, `.eyebrow rule is monospace: ${rule}`);
+    assert.doesNotMatch(rule, /uppercase/i, `.eyebrow rule is uppercase: ${rule}`);
+  }
+});
+
+test('built CSS is warmed to the new palette and drops the old indigo accents', () => {
+  const css = builtCss();
+  assert.match(css, /#fffdf9/i, 'built CSS should contain the warm background #FFFDF9');
+  assert.doesNotMatch(css, /#6366f1/i, 'built CSS should not contain the old indigo #6366f1');
 });

@@ -14,7 +14,7 @@ export const SPACES: { id: SpaceId; name: string; icon: string }[] = [
 export const CONVERSATIONS: Record<SpaceId, Message[]> = {
   family: [
     { id: 'f1', kind: 'text', from: 'you', text: 'Who can drive Mia\'s friends to Saturday\'s match?' },
-    { id: 'f2', kind: 'graph', data: { question: 'Parents with a car, free Saturday 10:00', people: [ { name: 'Anna', path: 'Mia → Leo (Class 3B) → Anna, Leo\'s mum' }, { name: 'Tom', path: 'Mia → Sofia (swim team) → Tom, Sofia\'s dad' }, { name: 'Priya', path: 'Mia → Arjun (Class 3B) → Priya, Arjun\'s mum' } ] } },
+    { id: 'f2', kind: 'graph', data: { question: 'Parents with a car, free Saturday 10:00', people: [ { name: 'Anna', path: 'Anna is Leo\'s mum, and Leo is in Mia\'s class 3B.' }, { name: 'Tom', path: 'Tom is Sofia\'s dad, and Sofia is on Mia\'s swim team.' }, { name: 'Priya', path: 'Priya is Arjun\'s mum, and Arjun is in Mia\'s class 3B.' } ] } },
     { id: 'f3', kind: 'action', title: 'Send 3 messages asking for a lift', detail: 'To Anna, Tom and Priya via Telegram. Text: "Could you drive on Saturday at 10? Match at Riverside." Nothing is sent until you confirm.', state: 'proposed' },
     { id: 'f4', kind: 'text', from: 'you', text: 'Forwarded: Electricity bill March.pdf' },
     { id: 'f5', kind: 'action', title: 'Record electricity bill €100 for March', detail: 'Vendor ESB, due 14 Mar. Matches monthly schedule (expected €120). Split 60/40 with Dana.', state: 'proposed' },

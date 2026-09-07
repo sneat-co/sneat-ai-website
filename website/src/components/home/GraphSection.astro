@@ -10,7 +10,7 @@ const shared = capabilityById('graph-shared-by-extensions')!;
     <SectionHead eyebrow="The relationship graph" title="Not a contact list. The parents of your kid's friend." lede="Every Sneat module reads and enriches one graph: who is whose parent, teammate, neighbour, customer. Calendar, lists, events, money, school and club all add edges. The longer you use it, the more questions it can answer." />
     <ul class="points">
       <li><strong>Reused everywhere.</strong> A parent added from a school RSVP shows up when the club needs a driver. <StatusPill status={shared.status} /></li>
-      <li><strong>Answers with a path.</strong> "Mia → Leo → Anna (Leo's mum)" so you can see why. <StatusPill status={q.status} /></li>
+      <li><strong>Answers with a path:</strong> "Anna is Leo's mum, and Leo is in Mia's class." <StatusPill status={q.status} /></li>
       <li><strong>Yours to correct.</strong> The assistant proposes merges and links; owner-entered facts are never overwritten.</li>
     </ul>
   </div>

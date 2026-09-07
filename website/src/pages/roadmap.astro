@@ -10,7 +10,7 @@ import { capabilitiesForApp, STATUSES } from '../data/capabilities.ts';
   <main id="main"><section class="section"><div class="container">
     <SectionHead level={1} eyebrow="Roadmap" title="What is live, what is next, what is a vision." lede="This page is generated from the same data as every badge on the site. If a status changes, it changes everywhere." />
     <p class="legend">{STATUSES.map((s) => <StatusPill status={s} />)}</p>
-    {APPS.map((a) => <section><h2>{a.name}</h2><ul class="rows">{capabilitiesForApp(a.id).map((c) => <CapabilityRow capability={c} />)}</ul></section>)}
+    {APPS.map((a) => <section><h2>{a.name}</h2><ul class="rows">{capabilitiesForApp(a.id).map((c) => <CapabilityRow capability={c} showSource />)}</ul></section>)}
   </div></section></main>
 </BaseLayout>
 <style>.legend { display: flex; gap: 0.5rem; flex-wrap: wrap; } .rows { list-style: none; padding: 0; margin: 0 0 2rem; } h2 { margin-top: 2.5rem; }</style>

@@ -2,17 +2,17 @@
 import type { Capability } from '../data/capabilities.ts';
 import StatusPill from './StatusPill.astro';
 import ChannelBadges from './ChannelBadges.astro';
-interface Props { capability: Capability }
-const { capability: c } = Astro.props;
+interface Props { capability: Capability; showSource?: boolean }
+const { capability: c, showSource = false } = Astro.props;
 ---
 <li class="row" id={c.id}>
   <div class="main"><h3>{c.name}</h3><p>{c.blurb}</p><ChannelBadges channels={c.channels} /></div>
-  <div class="side"><StatusPill status={c.status} />{c.source && <p class="src">Source: {c.source}</p>}</div>
+  <div class="side"><StatusPill status={c.status} />{showSource && c.source && <p class="src">Source: {c.source}</p>}</div>
 </li>
 <style>
   .row { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--color-border); }
   h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
   p { margin: 0 0 0.6rem; color: var(--color-text-muted); }
-  .src { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-faint); margin-top: 0.5rem; }
+  .src { font-family: var(--font-sans); font-size: 0.8rem; color: var(--color-text-faint); margin-top: 0.5rem; }
   @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
 </style>
