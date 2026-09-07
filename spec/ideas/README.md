@@ -10,6 +10,7 @@ Pre-spec one-pagers. Each Idea is a lint-clean problem-direction-MVP one-pager t
 
 | Idea | Status | Date | Owner | Promotes To |
 |------|--------|------|-------|-------------|
+| [Sneat.ai MVP — the Action Protocol](sneat-ai-mvp-action-protocol.md) | Draft | 2026-09-07 | alex | — |
 
 ## Open Questions
 
