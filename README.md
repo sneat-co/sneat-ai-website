@@ -43,7 +43,7 @@ A push to `main` that touches `website/`, `chat/`, or the workspace manifests ru
 
 `website/src/components/RevealScript.astro` mounts once, site-wide, from `BaseLayout.astro`. It picks a mode and stamps it as `document.documentElement.dataset.reveal`:
 
-- `?reveal=script` (the default) — the script hides `[data-reveal]` elements with inline styles right before it reveals them on intersection, so nothing is ever hidden by a stylesheet alone. No-JS and `prefers-reduced-motion: reduce` both fall through to fully visible content; a 2s safety timeout reveals anything still pending.
+- `?reveal=script` or `?reveal=js` (the default) — the script hides `[data-reveal]` elements with inline styles right before it reveals them on intersection, so nothing is ever hidden by a stylesheet alone. No-JS and `prefers-reduced-motion: reduce` both fall through to fully visible content; a 2s safety timeout reveals anything still pending.
 - `?reveal=css` — a pure CSS scroll-driven `animation-timeline: view()` reveal, for comparison.
 - `?reveal=none` — no reveal effect at all.
 

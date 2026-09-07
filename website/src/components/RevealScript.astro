@@ -3,6 +3,7 @@
     var STORAGE_KEY = 'sneat-reveal';
     var params = new URLSearchParams(window.location.search);
     var urlMode = params.has('reveal') ? params.get('reveal') : null;
+    if (urlMode === 'js') urlMode = 'script';
     var mode: string;
     if (urlMode !== null) {
       if (urlMode === '') {
