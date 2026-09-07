@@ -1,0 +1,6 @@
+packages:
+  - website
+  - chat
+allowBuilds:
+  esbuild: true
+  workerd: true

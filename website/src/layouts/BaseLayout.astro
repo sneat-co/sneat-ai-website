@@ -1,0 +1,38 @@
+---
+import '@fontsource-variable/manrope/index.css';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import '../styles/global.css';
+import SneatBaseLayout from '@sneat/astro/layouts/BaseLayout.astro';
+import { i18n } from '../i18n/config';
+import { getSite, getChrome } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  transparentNav?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
+  jsonld?: Record<string, unknown>[];
+}
+const { title, description, transparentNav = false, noindex = false, ogImage, jsonld = [] } = Astro.props;
+const site = getSite();
+---
+
+<SneatBaseLayout
+  i18n={i18n}
+  site={site}
+  chrome={getChrome()}
+  locale="en"
+  title={title}
+  description={description ?? site.description ?? ''}
+  transparentNav={transparentNav}
+  noindex={noindex}
+  ogImage={ogImage}
+  jsonld={jsonld}
+  langSwitcher={false}
+>
+  <slot name="head" slot="head" />
+  <slot />
+  <slot name="scripts" slot="scripts" />
+</SneatBaseLayout>
