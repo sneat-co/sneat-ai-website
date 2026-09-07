@@ -35,10 +35,23 @@ async function waitForStatus(path, code = 200, attempts = 10, delayMs = 3000) {
 }
 
 for (const r of routes) await waitForStatus(r.path);
+await waitForStatus('/definitely-not-a-page/', 404);
 
 for (const r of routes) {
   await s.expectStatus(r.path, 200);
   if (r.contains) await s.expectContains(r.path, r.contains);
+}
+
+// The branded 404 page: not-found routes must return 404, not a blank
+// default page, and must render the app's own copy. expectContains only
+// reads the response body for 2xx statuses, so check the 404 body by hand
+// via the same fetchPath the toolkit exposes for bespoke assertions.
+await s.expectStatus('/definitely-not-a-page/', 404);
+const notFound = await s.fetchPath('/definitely-not-a-page/');
+const notFoundBody = notFound.status === 404 ? await notFound.res.text() : '';
+if (!notFoundBody.includes('That page is not here.')) {
+  console.error('\n❌ GET /definitely-not-a-page/ should contain "That page is not here." (status ' + notFound.status + ')');
+  process.exitCode = 1;
 }
 
 s.done();
