@@ -27,3 +27,15 @@ test('landing routes resolve to landing assets; chat deep links get the app shel
   assert.equal((await worker.fetch(req('/nope/'), env)).status, 404);
   assert.equal((await worker.fetch(req('/chat/x', 'POST'), env)).status, 404);
 });
+
+test('chat responses allow the Google sign-in popup to keep its opener', async () => {
+  for (const p of ['/chat', '/chat/', '/chat/anything']) {
+    const r = await worker.fetch(req(p), env);
+    assert.equal(r.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups', p);
+  }
+  // The landing pages are untouched by the chat-only policy.
+  for (const p of ['/', '/skills/wb/']) {
+    const r = await worker.fetch(req(p), env);
+    assert.equal(r.headers.get('cross-origin-opener-policy'), null, p);
+  }
+});

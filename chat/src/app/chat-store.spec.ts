@@ -235,4 +235,65 @@ describe('ChatStore', () => {
     expect(messages.some((m) => m.id.startsWith('f'))).toBe(false);
     expect(messages.every((m) => m.kind === 'text')).toBe(true);
   });
+
+  it('restores a persisted session on load and bootstraps the real spaces', async () => {
+    const fakeUser: AuthUser = { uid: 'u1', displayName: 'Test User', email: 'u1@test.dev' };
+    const authService = {
+      user: signal<AuthUser | null>(null),
+      // What Firebase does on a reload: reading the persisted session back is
+      // what publishes the user, no interactive sign-in involved.
+      restore: vi.fn().mockImplementation(async () => authService.user.set(fakeUser)),
+      signIn: vi.fn(),
+    };
+    const initUserRecord = vi
+      .fn()
+      .mockResolvedValue({ fam1: { id: 'fam1', type: 'family', title: 'The Family' } });
+    const getChatOptions = vi.fn().mockResolvedValue(FAKE_OPTIONS);
+
+    TestBed.configureTestingModule({
+      providers: [
+        ...appConfig.providers,
+        { provide: AuthService, useValue: authService },
+        {
+          provide: ChatApiService,
+          useValue: { initUserRecord, getChatOptions, apiBaseUrl: 'http://localhost:4310/v0/' },
+        },
+      ],
+    });
+    const store = TestBed.inject(ChatStore);
+
+    await store.restore();
+
+    expect(authService.signIn).not.toHaveBeenCalled();
+    expect(store.user()).toEqual(fakeUser);
+    expect(store.space()).toBe('fam1');
+    expect(store.providers()).toEqual(FAKE_OPTIONS.providers);
+    expect(store.messages().every((m) => m.kind === 'text')).toBe(true);
+  });
+
+  it('stays in the signed-out preview when no session was persisted', async () => {
+    const authService = {
+      user: signal<AuthUser | null>(null),
+      restore: vi.fn().mockResolvedValue(undefined),
+      signIn: vi.fn(),
+    };
+    const initUserRecord = vi.fn();
+
+    TestBed.configureTestingModule({
+      providers: [
+        ...appConfig.providers,
+        { provide: AuthService, useValue: authService },
+        {
+          provide: ChatApiService,
+          useValue: { initUserRecord, apiBaseUrl: 'http://localhost:4310/v0/' },
+        },
+      ],
+    });
+    const store = TestBed.inject(ChatStore);
+
+    await store.restore();
+
+    expect(initUserRecord).not.toHaveBeenCalled();
+    expect(store.user()).toBeNull();
+  });
 });

@@ -171,6 +171,24 @@ export class ChatStore {
     this.error.set(null);
     await this.authService.signIn();
     if (!this.authService.user()) return;
+    await this.bootstrap();
+  }
+
+  /**
+   * Picks up a session persisted from an earlier visit, so a reload lands the
+   * user back in their own spaces instead of the signed-out preview. Silent
+   * when nobody is signed in.
+   */
+  async restore(): Promise<void> {
+    await this.authService.restore();
+    if (!this.authService.user()) return;
+    this.error.set(null);
+    await this.bootstrap();
+  }
+
+  /** Loads the signed-in caller's spaces and provider options. Shared by the
+   * interactive sign-in and the silent restore on page load. */
+  private async bootstrap(): Promise<void> {
     try {
       const spaces = await this.api.initUserRecord();
       const entries = Object.entries(spaces).map(([id, brief]: [string, SpaceBrief]) => ({
