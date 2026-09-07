@@ -13,7 +13,7 @@ import { SKILLS, AGENT_LABEL } from '../../data/skills.ts';
       <ul class="grid">{SKILLS.map((s) => <li><a href={`/skills/${s.slug}/`}><h3>{s.name}</h3><p>{s.tagline}</p><p class="agents">{s.install.map((i) => AGENT_LABEL[i.agent]).join(' · ')}</p><StatusPill status={s.status} /></a></li>)}</ul>
     </div></section>
     <section class="section alt"><div class="container"><SectionHead eyebrow="Why thin works" title="Every skill ends at the same registry." /><TrustChain /></div></section>
-    <CtaBand title="Not a developer?" lede="Sneat Chat on the web and @SneatBot on Telegram reach the same actions without a terminal." primary={{ href: '/chat', label: 'Open Sneat Chat' }} />
+    <CtaBand title="Not a developer?" lede="Sneat Chat on the web and @SneatBot on Telegram reach the same actions without a terminal." primary={{ href: '/chat/', label: 'Open Sneat Chat' }} />
   </main>
 </BaseLayout>
 <style>

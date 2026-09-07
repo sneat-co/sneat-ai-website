@@ -77,7 +77,7 @@ test('moments cover three audiences and the families list starts with the relati
 test('hero variant A is the default and every variant has three CTAs', () => {
   assert.equal(HERO.id, 'a');
   for (const v of HERO_VARIANTS) {
-    assert.equal(v.primary.href, '/chat');
+    assert.equal(v.primary.href, '/chat/');
     assert.ok(v.secondary.href && v.tertiary.href);
     assert.doesNotMatch(v.headline, FORBIDDEN);
   }

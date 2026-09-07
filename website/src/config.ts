@@ -8,7 +8,7 @@ export const SITE = {
   description:
     'Sneat AI connects the AI agent you already use to your family, your work and your code. It acts only through typed, confirmable actions and never touches your data on its own.',
   companyUrl: 'https://sneat.co',
-  chatHref: '/chat',
+  chatHref: '/chat/',
   githubSkills: 'https://github.com/sneat-co/sneat-ai',
   cliRepo: 'https://github.com/sneat-co/sneat-cli',
   cliInstall: 'brew install --cask sneat-co/tap/sneat',
