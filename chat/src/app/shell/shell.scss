@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 260px 1fr 300px;
+  height: 100%;
+
+  &--mobile {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.rail,
+.panel {
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.rail {
+  border-right: 1px solid var(--p-content-border-color, #e2e8f0);
+}
+
+.panel {
+  border-left: 1px solid var(--p-content-border-color, #e2e8f0);
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.topbar {
+  flex: 0 0 auto;
+}
