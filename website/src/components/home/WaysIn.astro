@@ -20,8 +20,9 @@ const pick = (id: string) => CHANNELS.find((c) => c.id === id)!;
 </div></section>
 <style>
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .way { display: block; text-decoration: none; color: inherit; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.5rem; background: var(--color-surface); transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease); }
-  .way:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  .way { display: block; text-decoration: none; color: inherit; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.5rem; background: var(--color-surface); }
+  /* Motion policy: cards and tiles never lift on hover. */
+  .way:hover { border-color: var(--teal); }
   .way p { color: var(--color-text-muted); }
   ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.35rem; font-size: 0.85rem; }
   li { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }

@@ -1,23 +1,22 @@
 ---
 import SectionHead from '../SectionHead.astro';
-import UiFrame from '../UiFrame.astro';
 ---
 <section id="journey" class="section"><div class="container">
   <SectionHead eyebrow="How it works" title="Feed it from anywhere. Explore it in the app. Ask it back." center />
   <div class="panels">
     <div class="panel" data-reveal>
       <p class="step">1 · Feed it</p>
-      <UiFrame title="Any agent" kind="chat"><p class="you">Forward: Electricity bill March.pdf</p><p class="ai">Vendor ESB, €100, due 14 Mar. Matches your monthly schedule (expected €120) and the 60/40 split with Dana. Record it?</p></UiFrame>
+      <div class="plain-example"><p class="you">Forward: Electricity bill March.pdf</p><p class="ai">Vendor ESB, €100, due 14 Mar. Matches your monthly schedule (expected €120) and the 60/40 split with Dana. Record it?</p></div>
       <p>Forward a bill, snap a photo, say "buy milk". The assistant turns it into a typed action and waits for you.</p>
     </div>
     <div class="panel" data-reveal>
       <p class="step">2 · Explore it</p>
-      <UiFrame title="Sneat.app · Budget" kind="app"><ul class="rows"><li><span>Electricity</span><span>€100 <small>exp. €120</small></span></li><li><span>School trip · Leo</span><span>€45</span></li><li><span>Swim club · Mia</span><span>€60</span></li></ul></UiFrame>
+      <div class="plain-example"><ul class="rows"><li><span>Electricity</span><span>€100 <small>exp. €120</small></span></li><li><span>School trip · Leo</span><span>€45</span></li><li><span>Swim club · Mia</span><span>€60</span></li></ul></div>
       <p>The same record in Sneat.app or Sneat.work, beside everything else the household or team keeps.</p>
     </div>
     <div class="panel" data-reveal>
       <p class="step">3 · Ask it back</p>
-      <UiFrame title="Any agent" kind="chat"><p class="you">Why are the kids' costs higher next month?</p><p class="ai">Two things: the school trip (€45, 3 Apr) and swim club renewal (€60, 12 Apr). Both are from your own schedules.</p></UiFrame>
+      <div class="plain-example"><p class="you">Why are the kids' costs higher next month?</p><p class="ai">Two things: the school trip (€45, 3 Apr) and swim club renewal (€60, 12 Apr). Both are from your own schedules.</p></div>
       <p>Your agent reads your data through the same facades, in the scope you allow.</p>
     </div>
   </div>
@@ -27,7 +26,7 @@ import UiFrame from '../UiFrame.astro';
   .step { font-family: var(--font-sans); color: var(--color-accent-strong); font-size: 0.9rem; font-weight: 600; }
   .panel > p:last-child { color: var(--color-text-muted); margin-top: 0.9rem; }
   .you, .ai { padding: 0.5rem 0.8rem; border-radius: 12px; margin: 0 0 0.5rem; font-size: 0.85rem; }
-  .you { background: var(--color-accent); color: #fff; } .ai { background: var(--color-soft); }
+  .you { background: var(--color-accent); color: var(--paper); } .ai { background: var(--color-soft); }
   .rows { list-style: none; padding: 0; margin: 0; } .rows li { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px solid var(--color-border); } small { color: var(--color-text-faint); }
   @media (max-width: 860px) { .panels { grid-template-columns: 1fr; } }
 </style>

@@ -37,7 +37,6 @@
     function reveal(el: HTMLElement) {
       el.style.opacity = '';
       el.style.transform = '';
-      el.style.transitionDelay = '';
       pending.delete(el);
     }
 
@@ -50,14 +49,6 @@
     setTimeout(revealAll, 2000);
 
     try {
-      var groups = new Map<Element | null, HTMLElement[]>();
-      els.forEach(function (el) {
-        var parent = el.parentElement;
-        var list = groups.get(parent);
-        if (!list) { list = []; groups.set(parent, list); }
-        list.push(el);
-      });
-
       function isInViewport(el: HTMLElement) {
         var rect = el.getBoundingClientRect();
         return rect.top < (window.innerHeight || document.documentElement.clientHeight) && rect.bottom > 0;
@@ -70,16 +61,6 @@
         el.style.transform = 'translateY(12px)';
         pending.add(el);
         toObserve.push(el);
-      });
-
-      groups.forEach(function (list) {
-        var delayIndex = 0;
-        list.forEach(function (el) {
-          if (!pending.has(el)) return;
-          var delay = Math.min(delayIndex * 80, 400);
-          el.style.transitionDelay = delay + 'ms';
-          delayIndex++;
-        });
       });
 
       if (!toObserve.length) return;

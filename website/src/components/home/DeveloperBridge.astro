@@ -15,8 +15,8 @@ import { SITE } from '../../config.ts';
   <ul class="tiles">{SKILLS.map((s) => <li data-reveal><a href={`/skills/${s.slug}/`}><strong>{s.name}</strong><span>{s.tagline}</span><StatusPill status={s.status} /></a></li>)}</ul>
 </div></section>
 <style>
-  .dark { background: var(--ink-950); color: #fff; }
-  .dark :global(.section-head p) { color: rgba(255,255,255,0.75); } .dark :global(.eyebrow) { color: #8ee3d6; }
+  .dark { background: var(--teal-deep); color: var(--paper); }
+  .dark :global(.section-head p) { color: rgba(255,255,255,0.75); } .dark :global(.eyebrow) { color: var(--teal-wash); }
   .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
   .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
   .tiles a { display: grid; gap: 0.35rem; text-decoration: none; color: inherit; border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-sm); padding: 1rem; background: rgba(255,255,255,0.04); }

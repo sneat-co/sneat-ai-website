@@ -1,6 +1,5 @@
 ---
 import TailoredLayout from '../layouts/TailoredLayout.astro';
-import UiFrame from '../components/UiFrame.astro';
 import TrustChain from '../components/TrustChain.astro';
 import InstallBlock from '../components/InstallBlock.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -8,10 +7,10 @@ import { SKILLS } from '../data/skills.ts';
 const sneat = SKILLS.find((s) => s.slug === 'sneat')!;
 ---
 <TailoredLayout audience="developers" title="Sneat AI for developers — skills over CLIs you can read" description="Agent skills for WB, SpecScore, DataTug and the sneat CLI. Typed actions, propose-then-confirm, and a CLI you can audit." eyebrow="For developers" headline="Skills over CLIs you can read. The same skill runs your life." sub="WB, SpecScore and DataTug ship Agent Skills today. The sneat skill uses the same shape to reach your contacts, lists and calendar, through typed actions you confirm." primary={{ href: '/skills/', label: 'All skills' }} secondary={{ href: 'https://sneat.dev', label: 'Sneat.dev' }} appIds={['sneat-dev']} showSource momentsTitle="Skills your agent can run today" modulesTitle="Every capability behind the skills">
-  <UiFrame slot="hero-visual" title="sneat convo actions --json" kind="terminal"><pre style="margin:0;border:0;padding:0;background:transparent;white-space:pre-wrap;overflow-wrap:anywhere">{`[{"id":"contacts.add","confirm":false},
+  <div class="plain-example" slot="hero-visual"><pre style="margin:0;border:0;padding:0;background:transparent;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere">{`[{"id":"contacts.add","confirm":false},
  {"id":"contacts.delete","confirm":true},
  {"id":"lists.item.add","confirm":false},
- {"id":"calendar.add","confirm":false}]`}</pre></UiFrame>
+ {"id":"calendar.add","confirm":false}]`}</pre></div>
   <section class="section"><div class="container">
     <SectionHead eyebrow="The chain" title="Typed actions, not prompts with permissions." lede="Every surface, from Telegram to your terminal, goes through the same registry. That is why a skill can stay thin." />
     <TrustChain />

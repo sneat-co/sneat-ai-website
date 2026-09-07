@@ -6,11 +6,13 @@ const { status } = Astro.props;
 ---
 <span class:list={['status', `status--${status}`]}><span class="dot" aria-hidden="true"></span>{STATUS_LABEL[status]}</span>
 <style>
-  .status { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; padding: 0.22rem 0.55rem 0.22rem 0.45rem; border-radius: var(--radius-pill); background: var(--pill-bg, var(--color-bg-3)); color: var(--pill-fg, var(--color-text-muted)); white-space: nowrap; }
+  /* Body font, never monospace: mono belongs to code and terminal output. */
+  .status { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-sans); font-size: var(--fs-13); font-weight: 600; letter-spacing: 0; padding: 0.2rem 0.6rem 0.2rem 0.45rem; border-radius: var(--radius-pill); background: var(--pill-bg, var(--paper-2)); color: var(--pill-fg, var(--ink-muted)); white-space: nowrap; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pill-dot, currentColor); }
-  .status--live { --pill-bg: #e5f6ec; --pill-fg: #1c7a45; --pill-dot: #22a35a; }
-  .status--beta { --pill-bg: var(--color-accent-soft); --pill-fg: var(--color-accent-strong); --pill-dot: var(--color-accent); }
-  .status--coming-soon { --pill-bg: var(--warm-soft); --pill-fg: #92400e; --pill-dot: var(--warm); }
-  .status--roadmap { --pill-bg: #F6F1E8; --pill-fg: #6B5A3E; --pill-dot: #C7A46A; }
-  .status--vision { --pill-bg: var(--color-bg-3); --pill-fg: var(--color-text-muted); --pill-dot: var(--color-text-faint); }
+  /* Five statuses, three hues: teal, sun and ash. No indigo, no five-colour zoo. */
+  .status--live { --pill-bg: var(--teal-wash); --pill-fg: var(--teal-deep); --pill-dot: var(--teal); }
+  .status--beta { --pill-bg: var(--sun-wash); --pill-fg: color-mix(in srgb, var(--sun) 45%, var(--ink)); --pill-dot: var(--sun); }
+  .status--coming-soon { --pill-bg: var(--paper-2); --pill-fg: var(--ink-muted); --pill-dot: var(--sun); }
+  .status--roadmap { --pill-bg: var(--paper-2); --pill-fg: var(--color-text-faint); --pill-dot: var(--ash); }
+  .status--vision { --pill-bg: var(--ash); --pill-fg: var(--ink-muted); --pill-dot: var(--color-text-faint); }
 </style>

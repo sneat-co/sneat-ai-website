@@ -1,7 +1,6 @@
 ---
 import TailoredLayout from '../layouts/TailoredLayout.astro';
-import UiFrame from '../components/UiFrame.astro';
 ---
 <TailoredLayout audience="families" title="Sneat AI for families — an assistant that knows who is who" description="Sneat AI for families: the relationship graph, bills that file themselves, your things on camera, lists by voice. Every change is confirmed by you." eyebrow="For families" headline="It knows the parents of your kid's friend. It still asks before it acts." sub="Sneat.app keeps people, things, money and plans in one private Space. Sneat AI works over that Space from the web, Telegram, or the assistant you already use." primary={{ href: 'https://t.me/SneatBot', label: 'Try @SneatBot' }} secondary={{ href: '/chat/', label: 'Preview Sneat Chat' }} appIds={['sneat-app', 'sneat-money']} statuses={['live', 'beta']} momentsTitle="What it looks like on a normal day" modulesTitle="What works today for families">
-  <UiFrame slot="hero-visual" title="Sneat Chat · Family" kind="chat"><p>Which parents from the class trip have I never met?</p><p><em>Four. Two of them are also on Mia's swim team: Priya (Arjun) and Dan (Ella).</em></p></UiFrame>
+  <div class="plain-example" slot="hero-visual"><p>Which parents from the class trip have I never met?</p><p><em>Four. Two of them are also on Mia's swim team: Priya (Arjun) and Dan (Ella).</em></p></div>
 </TailoredLayout>
