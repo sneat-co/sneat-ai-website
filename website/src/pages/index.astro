@@ -9,7 +9,6 @@ import TrustBlock from '../components/home/TrustBlock.astro';
 import DeveloperBridge from '../components/home/DeveloperBridge.astro';
 import AgentsTeaser from '../components/home/AgentsTeaser.astro';
 import CtaBand from '../components/CtaBand.astro';
-import RevealScript from '../components/RevealScript.astro';
 import { SITE } from '../config';
 import { HERO } from '../data/hero.ts';
 ---
@@ -18,5 +17,4 @@ import { HERO } from '../data/hero.ts';
     <Hero /><WaysIn /><GraphSection /><Journey /><AppsGrid /><TrustBlock /><DeveloperBridge /><AgentsTeaser />
     <CtaBand title="Start with the door that suits you." lede="Sneat Chat on the web, @SneatBot on Telegram, or a skill in your own agent." primary={{ href: '/chat', label: 'Open Sneat Chat' }} secondary={{ href: '/skills/', label: 'See the skills' }} />
   </main>
-  <RevealScript slot="scripts" />
 </BaseLayout>

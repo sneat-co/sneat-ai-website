@@ -1,6 +1,6 @@
 @import './tokens.css';
 
-html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); }
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.1; }
 h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
@@ -19,6 +19,10 @@ h3 { font-size: 1.2rem; }
 .btn-ghost { color: var(--color-text-muted); }
 code, pre { font-family: var(--font-mono); }
 pre { background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--code-border); border-radius: var(--radius-sm); padding: 1rem 1.2rem; overflow-x: auto; }
-[data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
-[data-reveal].is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
+[data-reveal] { transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+@keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-reveal="css"] [data-reveal] { animation: reveal 0.6s var(--ease) both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}

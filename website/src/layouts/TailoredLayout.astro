@@ -4,7 +4,6 @@ import MomentCard from '../components/MomentCard.astro';
 import CapabilityRow from '../components/CapabilityRow.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
-import RevealScript from '../components/RevealScript.astro';
 import { momentsFor, type Audience } from '../data/moments.ts';
 import { capabilitiesForApp } from '../data/capabilities.ts';
 import { appById, type AppId } from '../data/apps.ts';
@@ -30,7 +29,6 @@ const moments = momentsFor(audience);
     </div></section>
     <CtaBand title="Try it the way that suits you." primary={primary} secondary={secondary} />
   </main>
-  <RevealScript slot="scripts" />
 </BaseLayout>
 <style>
   .hero { padding-block: clamp(4rem, 9vw, 6rem) 2rem; }

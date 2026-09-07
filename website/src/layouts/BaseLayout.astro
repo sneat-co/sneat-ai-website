@@ -6,6 +6,7 @@ import '../styles/global.css';
 import SneatBaseLayout from '@sneat/astro/layouts/BaseLayout.astro';
 import { i18n } from '../i18n/config';
 import { getSite, getChrome } from '../data/site';
+import RevealScript from '../components/RevealScript.astro';
 
 interface Props {
   title: string;
@@ -37,5 +38,5 @@ const siteJsonld = [
 >
   <slot name="head" slot="head" />
   <slot />
-  <slot name="scripts" slot="scripts" />
+  <Fragment slot="scripts"><RevealScript /><slot name="scripts" /></Fragment>
 </SneatBaseLayout>

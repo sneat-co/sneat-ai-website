@@ -39,6 +39,16 @@ pnpm start   # ng serve
 
 A push to `main` that touches `website/`, `chat/`, or the workspace manifests runs `.github/workflows/deploy.yml`, which calls the shared `sneat-co/cicd` Cloudflare deploy workflow: it builds `website/` (which builds `chat/` first), publishes `website/dist/` and `website/worker.js` via Wrangler, then runs `website/scripts/post-deploy-smoke.mjs` against the live site. `.github/workflows/build.yml` runs the same build and full test suite on every pull request and on pushes to any branch other than `main`.
 
+## Reveal animation A/B
+
+`website/src/components/RevealScript.astro` mounts once, site-wide, from `BaseLayout.astro`. It picks a mode and stamps it as `document.documentElement.dataset.reveal`:
+
+- `?reveal=script` (the default) — the script hides `[data-reveal]` elements with inline styles right before it reveals them on intersection, so nothing is ever hidden by a stylesheet alone. No-JS and `prefers-reduced-motion: reduce` both fall through to fully visible content; a 2s safety timeout reveals anything still pending.
+- `?reveal=css` — a pure CSS scroll-driven `animation-timeline: view()` reveal, for comparison.
+- `?reveal=none` — no reveal effect at all.
+
+The chosen mode is remembered in `localStorage['sneat-reveal']` per browser; visit `?reveal=` (empty value) to clear it and fall back to the default.
+
 ## Out-of-band steps
 
 These are founder or Cloudflare-dashboard actions, not part of CI:

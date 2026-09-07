@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { MOMENTS } from '../src/data/moments.ts';
 import { SKILLS } from '../src/data/skills.ts';
 import { CAPABILITIES, STATUS_LABEL } from '../src/data/capabilities.ts';
@@ -59,4 +60,63 @@ test('agents page names every agent and its never-alone rule', () => {
 
 test('trust page exists and states the storage isolation fact', () => {
   assert.match(read('trust/index.html'), /never (reads or writes|touches) the datastore/);
+});
+
+const distPath = new URL('../dist/', import.meta.url).pathname;
+const walk = (d, suffix) => readdirSync(d).flatMap((f) => {
+  const p = join(d, f);
+  return statSync(p).isDirectory() ? walk(p, suffix) : p.endsWith(suffix) ? [p] : [];
+});
+
+test('every built page with a reveal-marked element also loads the reveal script', () => {
+  const htmlFiles = walk(distPath, '.html');
+  assert.ok(htmlFiles.length > 0);
+  let sawDataReveal = false;
+  for (const f of htmlFiles) {
+    const html = readFileSync(f, 'utf8');
+    if (html.includes('data-reveal')) {
+      sawDataReveal = true;
+      assert.match(html, /IntersectionObserver/, `${f} has data-reveal but no reveal script`);
+    }
+  }
+  assert.ok(sawDataReveal, 'expected at least one built page to use data-reveal');
+});
+
+test('no built stylesheet hides [data-reveal] content by default', () => {
+  const astroDir = join(distPath, '_astro');
+  const cssFiles = statSync(astroDir).isDirectory() ? walk(astroDir, '.css') : [];
+  assert.ok(cssFiles.length > 0, 'expected built CSS under dist/_astro');
+  for (const f of cssFiles) {
+    const css = readFileSync(f, 'utf8');
+    let stripped = '';
+    let depth = 0;
+    let i = 0;
+    while (i < css.length) {
+      const at = css.indexOf('@keyframes', i);
+      if (at === -1) { stripped += css.slice(i); break; }
+      stripped += css.slice(i, at);
+      let j = css.indexOf('{', at);
+      depth = 1;
+      j++;
+      while (depth > 0 && j < css.length) {
+        if (css[j] === '{') depth++;
+        else if (css[j] === '}') depth--;
+        j++;
+      }
+      i = j;
+    }
+    // The blunt check `/opacity\s*:\s*0/` also matches unrelated third-party
+    // rules bundled into the same chunk (e.g. a menu/dropdown popover that is
+    // legitimately opacity:0 until toggled). Scope the assertion to rules
+    // whose selector actually targets [data-reveal] — the only content this
+    // fix must never let a stylesheet hide.
+    const opacityZero = /opacity\s*:\s*0(?![.\d])/g;
+    let m;
+    while ((m = opacityZero.exec(stripped))) {
+      const openBrace = stripped.lastIndexOf('{', m.index);
+      const prevClose = stripped.lastIndexOf('}', openBrace);
+      const selector = stripped.slice(prevClose + 1, openBrace);
+      assert.ok(!selector.includes('data-reveal'), `${f} hides [data-reveal] by default: ${selector.trim()}`);
+    }
+  }
 });
