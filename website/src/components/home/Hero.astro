@@ -14,12 +14,12 @@ const stem = jpg.replace(/\.jpg$/, '');       // /img/hero-desk
       <source
         type="image/webp"
         srcset={`${stem}@800.webp 800w, ${stem}.webp 1600w`}
-        sizes="(max-width: 900px) 100vw, 54vw"
+        sizes="(max-width: 1120px) 100vw, 54vw"
       />
       <img
         src={jpg}
         srcset={`${stem}@800.jpg 800w, ${jpg} 1600w`}
-        sizes="(max-width: 900px) 100vw, 54vw"
+        sizes="(max-width: 1120px) 100vw, 54vw"
         width="1600"
         height="1067"
         alt={hero.alt}
@@ -73,7 +73,7 @@ const stem = jpg.replace(/\.jpg$/, '');       // /img/hero-desk
       linear-gradient(to bottom, rgb(var(--paper-rgb) / .92) 0%, rgb(var(--paper-rgb) / 0) 22%);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1120px) {
     .hero { display: flex; flex-direction: column; }
     .photo { position: static; inset: auto; order: -1; aspect-ratio: 3 / 2; }
     .photo img { border-radius: 0; }

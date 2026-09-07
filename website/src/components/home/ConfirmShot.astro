@@ -6,6 +6,7 @@ import { imageById } from '../../data/images.ts';
 const shot = imageById('home-confirm')!;
 ---
 <section id="confirm" class="section"><div class="container">
+  <h2 class="sr-only">How a change happens</h2>
   <figure data-reveal>
     <img src={shot.real} width="1736" height="373" alt={shot.alt} loading="lazy" decoding="async" />
     <figcaption>Every change is a card like this. Nothing is sent, spent or changed until you tap Confirm.</figcaption>

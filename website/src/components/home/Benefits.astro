@@ -9,6 +9,7 @@ const tiles = [
 ] as const;
 ---
 <section id="benefits" class="section"><div class="container">
+  <h2 class="sr-only">What it does</h2>
   <div class="tiles">{tiles.map((t) => (
     <div class="tile" data-reveal>
       <Icon name={t.icon} />

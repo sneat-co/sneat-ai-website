@@ -1,17 +1,15 @@
 ---
-import { APPS } from '../../data/apps.ts';
-
-// One low-contrast row, as in the reference. A name links only where this
-// site already knows a destination for it; the rest are plain labels, because
-// inventing a URL here would be the kind of claim the rest of the page refuses
-// to make.
+// One low-contrast row, as in the reference. None of these names has a
+// confirmed .app domain in src/data/apps.ts yet, so every name is a plain
+// label rather than a link — inventing a URL here would be the kind of claim
+// the rest of the page refuses to make.
 const names = ['Calendarius', 'Contactius', 'Budgetus', 'Splitus', 'Debtus', 'Assetus', 'Eventius'];
-const href = (name: string) => APPS.find((a) => a.name.toLowerCase() === `${name.toLowerCase()}.app`)?.url;
 ---
 <section id="ecosystem" class="section"><div class="container row" data-reveal>
+  <h2 class="sr-only">Works with your Sneat apps</h2>
   <p class="intro">Works with the Sneat apps that keep life together:</p>
   <ul>
-    {names.map((n) => <li>{href(n) ? <a href={href(n)}>{n}</a> : <span>{n}</span>}</li>)}
+    {names.map((n) => <li><span>{n}</span></li>)}
     <li class="more"><span>and more</span></li>
   </ul>
 </div></section>

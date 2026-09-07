@@ -1,23 +1,37 @@
 ---
 import ImagePlaceholder from '../ImagePlaceholder.astro';
+import { imageById } from '../../data/images.ts';
+
+const image = imageById('home-cta')!;
 ---
 <section id="cta" class="section"><div class="container band">
-  <div class="bg"><ImagePlaceholder id="home-cta" /></div>
+  <div class="bg" aria-hidden="true"><ImagePlaceholder id="home-cta" /></div>
   <div class="fg">
     <h2>Start where you already are.</h2>
     <p class="ctas"><a class="btn btn-primary" href="https://t.me/SneatBot">Try it on Telegram</a></p>
     <p class="alt"><a href="/chat/">Or preview Sneat Chat</a></p>
+    <details class="prompt-details">
+      <summary>Image prompt for this band</summary>
+      <p>{image.prompt}</p>
+    </details>
   </div>
 </div></section>
 <style>
   /* Photo-backed, one button. Until the frame is shot, the placeholder itself
      is the background layer: the prompt stays legible enough to review through
-     a paper scrim, which is the honest version of a photograph we do not have. */
+     a paper scrim, which is the honest version of a photograph we do not have.
+     The placeholder is aria-hidden and its prompt is duplicated, visibly, in
+     the <details> below — so a screen reader never has to read art-direction
+     copy through a scrim to reach the actual call to action. */
   /* One grid cell, two layers: whichever is taller sets the band's height, and
-     the background stretches to match rather than leaving a gap on a phone. */
-  .band { display: grid; border-radius: var(--radius); overflow: hidden; }
+     the background stretches to match rather than leaving a gap on a phone.
+     The track is `minmax(0, 1fr)`, not the grid default `auto`, so the
+     background figure's own aspect-ratio-derived intrinsic width can never
+     become the band's minimum width and push the foreground off-centre. */
+  .band { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; }
   .bg, .fg { grid-area: 1 / 1; }
-  .bg > :global(figure) { height: 100%; }
+  .bg { min-width: 0; min-height: 0; }
+  .bg :global(figure) { width: 100%; height: 100%; aspect-ratio: auto; }
   .fg {
     display: grid;
     align-content: center;
@@ -29,4 +43,7 @@ import ImagePlaceholder from '../ImagePlaceholder.astro';
   .fg h2 { margin: 0; max-width: 24ch; }
   .ctas { margin: var(--sp-5) 0 0; }
   .alt { margin: var(--sp-4) 0 0; font-size: var(--fs-15); }
+  .prompt-details { margin: var(--sp-4) 0 0; font-size: var(--fs-13); color: var(--color-text-faint); max-width: 44ch; }
+  .prompt-details summary { cursor: pointer; }
+  .prompt-details p { margin: var(--sp-2) 0 0; }
 </style>

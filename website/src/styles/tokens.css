@@ -95,7 +95,9 @@
 
   --color-text: var(--ink);
   --color-text-muted: var(--ink-muted);
-  --color-text-faint: color-mix(in srgb, var(--ink-muted) 78%, var(--paper));
+  /* #5F6D69 measures 5.33:1 against --paper (#FFFDF9), clearing WCAG AA's
+     4.5:1 body-text floor; the prior color-mix landed under 4:1. */
+  --color-text-faint: #5F6D69;
 
   --color-accent: var(--teal);
   --color-accent-strong: var(--teal-deep);
