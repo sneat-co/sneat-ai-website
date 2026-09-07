@@ -1,0 +1,7 @@
+---
+import TailoredLayout from '../layouts/TailoredLayout.astro';
+import UiFrame from '../components/UiFrame.astro';
+---
+<TailoredLayout audience="work" title="Sneat AI for work — rituals and data from inside your agent" description="Sneat AI for teams: standups and retros from your coding agent, specs an agent can execute, data questions shown before they run." eyebrow="For work" headline="Standups, retros and data, from wherever you already are." sub="Sneat.work runs the rituals and the flow. Sneat AI drafts and proposes from inside your coding agent; the same typed action posts it." primary={{ href: '/skills/', label: 'Install the skills' }} secondary={{ href: 'https://sneat.work', label: 'See Sneat.work' }} appIds={['sneat-work']}>
+  <UiFrame slot="hero-visual" title="Claude Code" kind="terminal"><p>&gt; write my standup</p><p>Done: merged bills-inbox PR, fixed flaky e2e. Today: retro skill. Blockers: none. Post to #team? [y/N]</p></UiFrame>
+</TailoredLayout>
