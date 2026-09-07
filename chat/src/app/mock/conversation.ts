@@ -1,6 +1,20 @@
-export type SpaceId = 'family' | 'private' | 'work';
+// SpaceId is a plain string so a real, server-assigned space id (e.g.
+// "fam_7f3k9m2x") fits the same signal as the mock's 'family' | 'private' |
+// 'work' literals once the user signs in — see live/chat-api.ts.
+export type SpaceId = string;
 export type ScopeId = 'contacts' | 'calendar' | 'lists' | 'budget' | 'assets';
-export interface TextMessage { id: string; kind: 'text'; from: 'you' | 'ai'; text: string }
+export interface TextMessage {
+  id: string;
+  kind: 'text';
+  from: 'you' | 'ai';
+  text: string;
+  /** Sneat UI deep links returned alongside a real reply, rendered as anchors. */
+  links?: string[];
+  /** True while a real reply is still in flight for this message's turn. */
+  pending?: boolean;
+  /** True when a real turn failed; text carries the error message. */
+  failed?: boolean;
+}
 export interface ActionMessage { id: string; kind: 'action'; title: string; detail: string; state: 'proposed' | 'confirmed' | 'cancelled' }
 export interface EventCard { id: string; kind: 'event'; data: { title: string; when: string; who: string[] } }
 export interface ListCard { id: string; kind: 'list'; data: { name: string; items: { text: string; done: boolean }[] } }
