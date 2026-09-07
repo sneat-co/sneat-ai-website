@@ -90,7 +90,7 @@ const ecosystem = [
       </div>
     </header>
     <section class="hero" id="hero">
-      <div class="hero-inner">
+      <div class="hero-inner container">
         <div class="hero-copy">
           <p class="eyebrow">AI THAT UNDERSTANDS YOUR CONTEXT</p>
           <h1>
@@ -263,8 +263,14 @@ const ecosystem = [
   }
 
   .v2 .container {
-    width: min(1180px, calc(100vw - 48px));
+    width: min(1240px, calc(100vw - 128px));
     margin: 0 auto;
+  }
+
+  @media (max-width: 720px) {
+    .v2 .container {
+      width: calc(100vw - 40px);
+    }
   }
 
   /* ---- Header ---- */
@@ -342,7 +348,7 @@ const ecosystem = [
   /* ---- Hero ---- */
   .v2 .hero {
     position: relative;
-    padding: 0 20px 96px;
+    padding: 0 0 96px;
     background: linear-gradient(160deg, #f6f5fc 0%, #ffffff 46%);
     overflow: hidden;
   }
