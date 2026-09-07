@@ -1,13 +1,15 @@
 ---
 format: https://specscore.md/idea-specification
-status: Implementing
+status: Draft
 ---
 
 # Idea: Sneat.ai MVP — the Action Protocol
 
-**Status:** Implementing
-**Owner:** alex
+**Status:** Draft
 **Date:** 2026-09-07
+**Owner:** alex
+**Promotes To:** —
+**Supersedes:** —
 **Related Ideas:** —
 
 ## Problem Statement
@@ -71,6 +73,12 @@ evidence: `sneat-ai-backend/docs/mvp-status.md`; deferred items:
 | Must-be-true | A small model can drive the protocol reliably when the schema and validator carry the rules | Haiku matrix in `docs/mvp-status.md` (9/9 after the skill fix) |
 | Should-be-true | Families accept "for Vasilisa" rendered into item titles until linkage lands | Part-2 feedback |
 | Might-be-true | The channel-based Claude Code harness becomes usable once allowlisted | `chatwright/runtime-go` `claudechannel` retry |
+
+## SpecScore Integration
+
+The implementation specification lives in the backend repository
+(`sneat-co/sneat-ai-backend/spec/features/action-protocol`); this Idea is the
+product-level pointer and is not promoted inside this repository.
 
 ## Open Questions
 
