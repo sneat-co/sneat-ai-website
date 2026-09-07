@@ -184,32 +184,45 @@ house UX rule allows on landings.
 
 ## Acceptance Criteria
 
-- Given a visitor opens `/`, when the page renders, then the hero, the three ways in, the
-  relationship graph section, the three-panel journey, the app cards, the trust block, the
-  developer bridge and the agents teaser appear in that order, and the primary CTA links to `/chat`.
-- Given a visitor opens `/for-families/`, `/for-work/` or `/for-developers/`, when the page renders,
-  then it uses the shared tailored-landing structure and the families page's first moment is the
-  relationship graph.
-- Given a visitor opens `/skills/` or any per-skill page, when the page renders, then every skill
-  listed in `src/data/skills.ts` appears with at least one install snippet and a status pill.
-- Given a visitor opens `/roadmap/`, when the page renders, then every capability in
-  `src/data/capabilities.ts` appears with the same status shown on any other page that references it.
-- Given a visitor opens `/chat` on a desktop viewport, when the app loads, then three columns render
-  with at least one propose-then-confirm card, one inline data card and one graph answer card, and
-  Confirm changes the card state without any network call.
-- Given a visitor opens `/chat` on a 375px viewport, when the app loads, then the layout is one
-  column with the rail and panel reachable as drawers.
-- Given the site is built, when the worker unit test runs, then `/`, `/for-families/`, `/skills/wb/`
-  and `/robots.txt` resolve to landing assets and `/chat` and `/chat/anything` resolve to
-  `index.app.html`.
-- Given a push to `main`, when the deploy workflow runs, then `https://sneat.ai/` returns 200 for
-  `/`, `/for-families/`, `/for-work/`, `/for-developers/`, `/skills/`, `/trust/`, `/roadmap/` and
-  `/chat`.
-- Given any page, when checked with Lighthouse in mobile mode, then accessibility and best
-  practices score at least 90.
-- Given the site is built, when `/llms.txt` and `/llms-full.txt` are fetched, then both exist,
-  `/llms-full.txt` names every skill, agent and capability from `src/data/*.ts` with its status,
-  and no page copy uses the words "revolutionary", "best-in-class" or "magic".
+### AC: root-page-order
+
+Given a visitor opens `/`, when the page renders, then the hero, the three ways in, the relationship graph section, the three-panel journey, the app cards, the trust block, the developer bridge and the agents teaser appear in that order, and the primary CTA links to `/chat`.
+
+### AC: tailored-landings
+
+Given a visitor opens `/for-families/`, `/for-work/` or `/for-developers/`, when the page renders, then it uses the shared tailored-landing structure and the families page's first moment is the relationship graph.
+
+### AC: skills-hub-data
+
+Given a visitor opens `/skills/` or any per-skill page, when the page renders, then every skill listed in `src/data/skills.ts` appears with at least one install snippet and a status pill.
+
+### AC: roadmap-status-consistency
+
+Given a visitor opens `/roadmap/`, when the page renders, then every capability in `src/data/capabilities.ts` appears with the same status shown on any other page that references it.
+
+### AC: chat-desktop
+
+Given a visitor opens `/chat` on a desktop viewport, when the app loads, then three columns render with at least one propose-then-confirm card, one inline data card and one graph answer card, and Confirm changes the card state without any network call.
+
+### AC: chat-mobile
+
+Given a visitor opens `/chat` on a 375px viewport, when the app loads, then the layout is one column with the rail and panel reachable as drawers.
+
+### AC: worker-routing
+
+Given the site is built, when the worker unit test runs, then `/`, `/for-families/`, `/skills/wb/` and `/robots.txt` resolve to landing assets and `/chat` and `/chat/anything` resolve to the chat app shell at `/chat/index.html`.
+
+### AC: deploy-smoke
+
+Given a push to `main`, when the deploy workflow runs, then `https://sneat.ai/` returns 200 for `/`, `/for-families/`, `/for-work/`, `/for-developers/`, `/skills/`, `/trust/`, `/roadmap/` and `/chat`.
+
+### AC: lighthouse
+
+Given any page, when checked with Lighthouse in mobile mode, then accessibility and best practices score at least 90.
+
+### AC: llms-surfaces
+
+Given the site is built, when `/llms.txt` and `/llms-full.txt` are fetched, then both exist, `/llms-full.txt` names every skill, agent and capability from `src/data/*.ts` with its status, and no page copy uses the words "revolutionary", "best-in-class" or "magic".
 
 ## Open Questions
 
