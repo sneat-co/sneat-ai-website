@@ -2,6 +2,7 @@
 import SectionHead from '../SectionHead.astro';
 import { capabilityById } from '../../data/capabilities.ts';
 import StatusPill from '../StatusPill.astro';
+import RelationshipGraph from '../RelationshipGraph.astro';
 const q = capabilityById('graph-relationship-queries')!;
 const shared = capabilityById('graph-shared-by-extensions')!;
 ---
@@ -15,28 +16,14 @@ const shared = capabilityById('graph-shared-by-extensions')!;
     </ul>
   </div>
   <figure class="graph" data-reveal>
-    <svg viewBox="0 0 420 300" role="img" aria-labelledby="graph-title"><title id="graph-title">A small relationship graph: Mia is in Class 3B with Leo and Sofia; Anna is Leo's mum; Tom is Sofia's dad; both are linked to Saturday's match.</title>
-      <g stroke="var(--color-border)" stroke-width="2">
-        <line x1="210" y1="60" x2="120" y2="140"/><line x1="210" y1="60" x2="300" y2="140"/><line x1="210" y1="60" x2="210" y2="150"/>
-        <line x1="120" y1="140" x2="80" y2="230"/><line x1="300" y1="140" x2="340" y2="230"/><line x1="80" y1="230" x2="210" y2="260"/><line x1="340" y1="230" x2="210" y2="260"/>
-      </g>
-      <g font-family="var(--font-sans)" font-size="13" text-anchor="middle">
-        <circle cx="210" cy="60" r="26" fill="var(--color-accent-soft)"/><text x="210" y="64">Class 3B</text>
-        <circle cx="210" cy="150" r="24" fill="var(--color-accent)"/><text x="210" y="154" fill="var(--paper)">Mia</text>
-        <circle cx="120" cy="140" r="22" fill="var(--color-soft)"/><text x="120" y="144">Leo</text>
-        <circle cx="300" cy="140" r="22" fill="var(--color-soft)"/><text x="300" y="144">Sofia</text>
-        <circle cx="80" cy="230" r="24" fill="var(--sun-wash)"/><text x="80" y="234">Anna</text>
-        <circle cx="340" cy="230" r="24" fill="var(--sun-wash)"/><text x="340" y="234">Tom</text>
-        <rect x="150" y="242" width="120" height="34" rx="17" fill="var(--teal-deep)"/><text x="210" y="264" fill="var(--paper)">Sat match</text>
-      </g>
-    </svg>
+    <RelationshipGraph />
   </figure>
 </div></section>
 <style>
   .alt { background: var(--color-bg-2); }
   .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
   .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; color: var(--color-text-muted); }
-  .graph { margin: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1rem; }
-  svg { width: 100%; height: auto; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  /* A sheet of paper the drawing sits on — no border, no frame chrome. */
+  .graph { margin: 0; background: var(--paper); border-radius: var(--radius); padding: 1.25rem 1rem; box-shadow: var(--shadow-sm); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .graph { padding: 1rem 0.4rem; } }
 </style>

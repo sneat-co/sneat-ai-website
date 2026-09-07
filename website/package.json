@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
+    "img:hero": "node scripts/make-hero.mjs",
     "build:site": "astro check && astro build",
     "build": "pnpm --dir ../chat build && astro check && astro build && node scripts/assemble-app.mjs",
     "preview": "astro preview",

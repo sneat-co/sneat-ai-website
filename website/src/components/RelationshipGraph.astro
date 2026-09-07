@@ -1,0 +1,267 @@
+---
+/**
+ * The relationship graph, drawn by hand.
+ *
+ * This is the site's second signature image (the hero photograph is the
+ * first), so it is a real drawing rather than a diagram: every circle, pill
+ * and edge is a path with a small irregularity, and each one is stroked
+ * TWICE — a firm pass and a lighter, differently-wobbled ghost pass on top.
+ * That overlap is what reads as pen pressure; a single even stroke reads as
+ * a chart.
+ *
+ * The wobble comes from a seeded LCG, not Math.random, so the built SVG is
+ * byte-identical between builds and a diff means someone changed the drawing.
+ */
+
+// ---------------------------------------------------------------- randomness
+let seed = 20260907;
+const rnd = () => {
+  seed = (seed * 1664525 + 1013904223) % 4294967296;
+  return seed / 4294967296;
+};
+const jit = (amp: number) => (rnd() - 0.5) * 2 * amp;
+const f = (n: number) => Math.round(n * 100) / 100;
+
+// ------------------------------------------------------------------ geometry
+type Pt = [number, number];
+
+/** Catmull-Rom through the points, closed, emitted as cubic Béziers. */
+function closedSpline(p: Pt[]): string {
+  const n = p.length;
+  let d = `M ${f(p[0][0])} ${f(p[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = p[(i - 1 + n) % n];
+    const p1 = p[i];
+    const p2 = p[(i + 1) % n];
+    const p3 = p[(i + 2) % n];
+    const c1: Pt = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2: Pt = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C ${f(c1[0])} ${f(c1[1])}, ${f(c2[0])} ${f(c2[1])}, ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return `${d} Z`;
+}
+
+/** A circle that was not drawn with a compass. */
+function blob(cx: number, cy: number, r: number): string {
+  const n = 9;
+  const pts: Pt[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + jit(0.09);
+    const rr = r * (1 + jit(0.05));
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+  }
+  return closedSpline(pts);
+}
+
+/** A stadium/pill outline, same treatment, for the group nodes. */
+function pill(cx: number, cy: number, w: number, h: number): string {
+  const r = h / 2;
+  const lx = cx - w / 2 + r;
+  const rx = cx + w / 2 - r;
+  const pts: Pt[] = [];
+  const cap = (ox: number, from: number, to: number) => {
+    for (let i = 0; i <= 4; i++) {
+      const a = from + ((to - from) * i) / 4;
+      pts.push([ox + Math.cos(a) * (r + jit(1.2)), cy + Math.sin(a) * (r + jit(1.2))]);
+    }
+  };
+  cap(rx, -Math.PI / 2, Math.PI / 2);
+  pts.push([cx + jit(2), cy + r + jit(1.4)]);
+  cap(lx, Math.PI / 2, (3 * Math.PI) / 2);
+  pts.push([cx + jit(2), cy - r + jit(1.4)]);
+  return closedSpline(pts);
+}
+
+/** A pen line that bows a little and never lands quite where a ruler would. */
+function line(a: Pt, b: Pt, bow = 0): string {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  const off = bow + jit(2.2);
+  const c1: Pt = [a[0] + dx * 0.3 + nx * off, a[1] + dy * 0.3 + ny * off];
+  const c2: Pt = [a[0] + dx * 0.72 + nx * off * 0.75, a[1] + dy * 0.72 + ny * off * 0.75];
+  return `M ${f(a[0])} ${f(a[1])} C ${f(c1[0])} ${f(c1[1])}, ${f(c2[0])} ${f(c2[1])}, ${f(b[0])} ${f(b[1])}`;
+}
+
+/** Move `from` towards `to` by `pad`, so an edge stops at the node's skin. */
+const trim = (from: Pt, to: Pt, pad: number): Pt => {
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const len = Math.hypot(dx, dy) || 1;
+  return [from[0] + (dx / len) * pad, from[1] + (dy / len) * pad];
+};
+
+/** Two short strokes, the way a person draws an arrowhead. */
+function head(at: Pt, from: Pt): string {
+  const a = Math.atan2(at[1] - from[1], at[0] - from[0]);
+  const barb = (sign: number) => {
+    const t = a + Math.PI + sign * (0.42 + jit(0.06));
+    const l = 12 + jit(1.5);
+    return `M ${f(at[0])} ${f(at[1])} L ${f(at[0] + Math.cos(t) * l)} ${f(at[1] + Math.sin(t) * l)}`;
+  };
+  return `${barb(1)} ${barb(-1)}`;
+}
+
+/** Draw it twice: a firm pass, then a lighter pass with its own wobble. */
+const twice = (make: () => string): [string, string] => [make(), make()];
+
+// --------------------------------------------------------------------- nodes
+const N = {
+  class3b: { c: [150, 72] as Pt, pad: 46 },
+  swim: { c: [492, 72] as Pt, pad: 48 },
+  leo: { c: [78, 214] as Pt, pad: 36 },
+  sofia: { c: [566, 214] as Pt, pad: 36 },
+  mia: { c: [322, 196] as Pt, pad: 47 },
+  anna: { c: [112, 348] as Pt, pad: 38 },
+  tom: { c: [534, 348] as Pt, pad: 38 },
+  // The Sat-match pill is 178 wide, so the pad must clear its half-width
+  // (89) or the incoming arrowheads land underneath it.
+  match: { c: [322, 372] as Pt, pad: 98 },
+};
+
+const edge = (a: keyof typeof N, b: keyof typeof N, bow = 0) => {
+  const from = trim(N[a].c, N[b].c, N[a].pad);
+  const to = trim(N[b].c, N[a].c, N[b].pad);
+  return { from, to, paths: twice(() => line(from, to, bow)) };
+};
+
+// Quiet membership edges: Mia and Leo share Class 3B; Mia and Sofia swim.
+const memberships = [edge('leo', 'class3b', 3), edge('mia', 'class3b', -4), edge('sofia', 'swim', -3), edge('mia', 'swim', 4)];
+
+// Directed family edges.
+const family = [
+  { ...edge('anna', 'leo', 2), label: 'mum of', at: [150, 288] as Pt, anchor: 'start' },
+  { ...edge('tom', 'sofia', -2), label: 'dad of', at: [494, 288] as Pt, anchor: 'end' },
+];
+const familyHeads = family.map((e) => twice(() => head(e.to, e.from)));
+
+// The proposal: nothing has been sent, so it is dashed and drawn in Sun.
+const proposal = [edge('anna', 'match', -6), edge('tom', 'match', 6)];
+const proposalHeads = proposal.map((e) => twice(() => head(e.to, e.from)));
+
+// Node shapes, in draw order (fills first pass only, so ink does not double up).
+const shapes = [
+  { paths: twice(() => pill(N.class3b.c[0], N.class3b.c[1], 168, 44)), fill: 'var(--teal-wash)', label: 'Class 3B', dy: 8, ink: 'var(--ink)' },
+  { paths: twice(() => pill(N.swim.c[0], N.swim.c[1], 172, 44)), fill: 'var(--teal-wash)', label: 'Swim team', dy: 8, ink: 'var(--ink)' },
+  { paths: twice(() => blob(N.leo.c[0], N.leo.c[1], 34)), fill: 'var(--paper-2)', label: 'Leo', dy: 8, ink: 'var(--ink)' },
+  { paths: twice(() => blob(N.sofia.c[0], N.sofia.c[1], 34)), fill: 'var(--paper-2)', label: 'Sofia', dy: 8, ink: 'var(--ink)' },
+  { paths: twice(() => blob(N.anna.c[0], N.anna.c[1], 36)), fill: 'var(--sun-wash)', label: 'Anna', dy: 8, ink: 'var(--ink)' },
+  { paths: twice(() => blob(N.tom.c[0], N.tom.c[1], 36)), fill: 'var(--sun-wash)', label: 'Tom', dy: 8, ink: 'var(--ink)' },
+  { paths: twice(() => pill(N.match.c[0], N.match.c[1], 178, 46)), fill: 'var(--sun-wash)', label: 'Sat match', dy: 8, ink: 'var(--ink)' },
+  // Mia last so she sits on top of everything, and in solid teal: she is the
+  // one person the whole graph is about.
+  { paths: twice(() => blob(N.mia.c[0], N.mia.c[1], 44)), fill: 'var(--teal)', label: 'Mia', dy: 9, ink: 'var(--paper)' },
+];
+---
+
+<svg
+  class="rgraph"
+  viewBox="0 0 640 420"
+  role="img"
+  aria-labelledby="rgraph-title rgraph-desc"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="rgraph-title">Mia's relationship graph, drawn by hand</title>
+  <desc id="rgraph-desc">
+    Mia is in Class 3B with Leo and on the swim team with Sofia. Anna is Leo's mum and Tom is Sofia's dad.
+    Saturday's match needs a lift, so the graph proposes Anna and Tom — the two parents it already knows have a car.
+    The proposal is drawn as a dashed line because nothing has been sent yet.
+  </desc>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Membership edges -->
+    {memberships.map((e) => (
+      <>
+        <path class="ln" d={e.paths[0]} />
+        <path class="ln ghost" d={e.paths[1]} />
+      </>
+    ))}
+
+    <!-- Family edges, with hand-drawn arrowheads -->
+    {family.map((e, i) => (
+      <>
+        <path class="ln" d={e.paths[0]} />
+        <path class="ln ghost" d={e.paths[1]} />
+        <path class="ln" d={familyHeads[i][0]} />
+        <path class="ln ghost" d={familyHeads[i][1]} />
+      </>
+    ))}
+
+    <!-- The proposal, in Sun and dashed: nothing sent yet -->
+    {proposal.map((e, i) => (
+      <>
+        <path class="ln sun dash" d={e.paths[0]} />
+        <path class="ln sun dash ghost" d={e.paths[1]} />
+        <path class="ln sun" d={proposalHeads[i][0]} />
+        <path class="ln sun ghost" d={proposalHeads[i][1]} />
+      </>
+    ))}
+
+    <!-- Nodes -->
+    {shapes.map((s) => (
+      <>
+        <path class="ln" d={s.paths[0]} fill={s.fill} />
+        <path class="ln ghost" d={s.paths[1]} />
+      </>
+    ))}
+  </g>
+
+  <g class="names" text-anchor="middle">
+    <text x={N.class3b.c[0]} y={N.class3b.c[1] + 8}>Class 3B</text>
+    <text x={N.swim.c[0]} y={N.swim.c[1] + 8}>Swim team</text>
+    <text x={N.leo.c[0]} y={N.leo.c[1] + 8}>Leo</text>
+    <text x={N.sofia.c[0]} y={N.sofia.c[1] + 8}>Sofia</text>
+    <text x={N.anna.c[0]} y={N.anna.c[1] + 8}>Anna</text>
+    <text x={N.tom.c[0]} y={N.tom.c[1] + 8}>Tom</text>
+    <text x={N.match.c[0]} y={N.match.c[1] + 8}>Sat match</text>
+    <text class="on-teal" x={N.mia.c[0]} y={N.mia.c[1] + 9}>Mia</text>
+  </g>
+
+  <g class="edge-labels">
+    <text x="128" y="290" text-anchor="start" transform="rotate(-4 128 290)">mum of</text>
+    <text x="516" y="290" text-anchor="end" transform="rotate(4 516 290)">dad of</text>
+    <!-- The two membership labels run ALONG their edge, offset to the outside
+         of it, rather than across it. -->
+    <text x="250" y="116" text-anchor="middle" transform="rotate(36 250 116)">class 3B</text>
+    <text x="386" y="124" text-anchor="middle" transform="rotate(-36 386 124)">swim team</text>
+    <text class="sun-label" x="322" y="322" text-anchor="middle">needs a lift</text>
+  </g>
+</svg>
+
+<style>
+  .rgraph { width: 100%; height: auto; display: block; }
+
+  /* One weight of ink, two passes. The ghost pass carries the same path with
+     a different wobble at lower opacity, which is what makes a stroke look
+     pressed rather than plotted. */
+  .rgraph .ln { stroke: var(--ink); stroke-width: 1.75; }
+  .rgraph .ghost { stroke-width: 1.1; opacity: 0.42; fill: none; }
+  .rgraph .sun { stroke: var(--sun); stroke-width: 2; }
+  .rgraph .dash { stroke-dasharray: 9 7; }
+
+  /* Caveat is set here rather than as an SVG presentation attribute so the
+     webfont actually applies (a `font-family="var(--font-hand)"` attribute
+     does not resolve the custom property in every engine). */
+  .rgraph .names,
+  .rgraph .edge-labels {
+    font-family: var(--font-hand);
+    fill: var(--ink);
+  }
+  .rgraph .names { font-size: 22px; font-weight: 600; }
+  .rgraph .edge-labels { font-size: 17px; font-weight: 400; fill: var(--ink-muted); }
+  /* Caveat is light; on the solid teal node the label is paper, everywhere
+     else it is full ink on a wash so the contrast holds. */
+  .rgraph .names .on-teal { fill: var(--paper); }
+  .rgraph .edge-labels .sun-label { fill: var(--ink); font-weight: 600; }
+
+  /* On a phone the drawing renders about 300px wide, so 22px in a 640-unit
+     viewBox lands at ~10px on screen — unreadable in a handwriting face.
+     Scale the labels up inside the viewBox rather than shrinking the drawing.
+     Task 4's asymmetric layout gives the graph more column and is the real fix. */
+  @media (max-width: 860px) {
+    .rgraph .names { font-size: 31px; }
+    .rgraph .edge-labels { font-size: 24px; }
+  }
+</style>

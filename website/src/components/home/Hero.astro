@@ -1,5 +1,12 @@
 ---
 import { HERO } from '../../data/hero.ts';
+import { imageById } from '../../data/images.ts';
+
+// The hero photograph is the page's LCP element and its whole first
+// impression, so it is eager and high-priority rather than lazy.
+const hero = imageById('home-hero')!;
+const jpg = hero.real!;                       // /img/hero-desk.jpg
+const stem = jpg.replace(/\.jpg$/, '');       // /img/hero-desk
 ---
 <section id="hero" class="hero"><div class="container grid">
   <div class="copy" data-reveal>
@@ -12,11 +19,24 @@ import { HERO } from '../../data/hero.ts';
     <p class="tertiary"><a href={HERO.tertiary.href}>{HERO.tertiary.label} →</a></p>
   </div>
   <div class="visual" data-reveal>
-    <div class="plain-example">
-      <p class="you">Who can drive Mia's friends to Saturday's match?</p>
-      <p class="ai">Three parents have a car and are free: Anna (Leo's mum), Tom (Sofia's dad), Priya (Arjun's mum). Want me to ask them?</p>
-      <div class="card"><strong>Send 3 messages</strong><span>Proposed · nothing sent yet</span><span class="actions"><b>Confirm</b><i>Edit</i><i>Cancel</i></span></div>
-    </div>
+    <picture>
+      <source
+        type="image/webp"
+        srcset={`${stem}@800.webp 800w, ${stem}.webp 1600w`}
+        sizes="(max-width: 860px) 100vw, 46vw"
+      />
+      <img
+        src={jpg}
+        srcset={`${stem}@800.jpg 800w, ${jpg} 1600w`}
+        sizes="(max-width: 860px) 100vw, 46vw"
+        width="1600"
+        height="1067"
+        alt={hero.alt}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
   </div>
 </div></section>
 <style>
@@ -25,12 +45,16 @@ import { HERO } from '../../data/hero.ts';
   .sub { font-size: 1.15rem; color: var(--color-text-muted); max-width: 52ch; }
   .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
   .tertiary a { color: var(--color-text-muted); }
-  .you, .ai { padding: 0.6rem 0.9rem; border-radius: 14px; margin: 0 0 0.6rem; max-width: 90%; }
-  .you { background: var(--color-accent); color: var(--paper); margin-left: auto; }
-  .ai { background: var(--color-soft); }
-  .card { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; display: grid; gap: 0.25rem; font-size: 0.85rem; }
-  .card span { color: var(--color-text-muted); }
-  .actions { display: flex; gap: 0.6rem; margin-top: 0.3rem; }
-  .actions b { color: var(--color-accent-strong); } .actions i { font-style: normal; }
+  /* No frame chrome: the photograph is the object. Radius and the warm-tinted
+     shadow come straight from the tokens, so the light in the shadow agrees
+     with the light in the picture. */
+  .visual picture { display: block; }
+  .visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 </style>
