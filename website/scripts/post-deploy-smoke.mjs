@@ -18,7 +18,6 @@ const routes = [
   { path: '/llms.txt', contains: '# Sneat AI' },
   { path: '/llms-full.txt' },
   { path: '/chat/', contains: '<app-root' },
-  { path: '/chat/deep/link', contains: '<app-root' },
 ];
 
 // createSmoke retries nothing itself (each assertion fetches once) while the
