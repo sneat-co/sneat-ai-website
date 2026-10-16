@@ -1,0 +1,9 @@
+# The chat app signs in with a Google popup. Without an explicit COOP the document
+# is `unsafe-none`, and Chrome then reports "Cross-Origin-Opener-Policy policy would
+# block the window.closed call" every time the Firebase SDK polls the popup, because
+# Google's own sign-in page is `same-origin`. Declaring that we allow popups keeps
+# the opener relationship we rely on. Scoped to /chat so landing pages are untouched.
+/chat
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+/chat/*
+  Cross-Origin-Opener-Policy: same-origin-allow-popups

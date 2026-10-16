@@ -2,13 +2,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sneat-ai-website",
   "compatibility_date": "2026-09-01",
-  "main": "worker.js",
+  // Assets-only: NO Worker script. Every request is answered by Cloudflare static assets
+  // (free, never billed against the Workers request quota). Headers: public/_headers.
+  // Landing + Angular chat app (dist/chat/) are plain files; any other miss serves the
+  // branded dist/404.html (404-page). The chat app has no client-side router, so no
+  // /chat/* SPA fallback is needed (a `/chat/* ... 200` rewrite would shadow its assets).
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page",
-    "run_worker_first": true
+    "not_found_handling": "404-page"
   },
   "observability": { "enabled": true, "head_sampling_rate": 0.1 },
   // Apex only, per the house rule; www.sneat.ai gets a zone Redirect Rule → apex (301).

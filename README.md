@@ -1,10 +1,10 @@
 # sneat-ai-website
 
-Marketing and vision website for [sneat.ai](https://sneat.ai) — the AI front door of the Sneat ecosystem — plus the Sneat Chat mockup served at `sneat.ai/chat`. Both are served from one Cloudflare Worker on one origin.
+Marketing and vision website for [sneat.ai](https://sneat.ai) — the AI front door of the Sneat ecosystem — plus the Sneat Chat mockup served at `sneat.ai/chat`. Both are served as Cloudflare static assets (no Worker script) on one origin.
 
 ## Layout
 
-- `website/` — Astro 7 landing on `@sneat/astro`, plus the root-mount edge `worker.js` that serves the landing's static assets and falls back to the Sneat Chat app shell under `/chat`.
+- `website/` — Astro 7 landing on `@sneat/astro`, plus `public/_headers` (COOP for `/chat`). The site is assets-only: `wrangler.jsonc` has no `main`, so requests never invoke a Worker.
 - `chat/` — Angular 22 + PrimeNG mockup of Sneat Chat, built with a `/chat/` base href and assembled into `website/dist/chat/` at build time.
 - `spec/` — SpecScore specs and plans.
 
@@ -26,7 +26,7 @@ From `website/`:
 
 ```bash
 pnpm dev              # astro dev
-pnpm exec wrangler dev  # local edge simulation of worker.js + dist/ (after pnpm build)
+pnpm exec wrangler dev  # local assets-only simulation of dist/ (after pnpm build)
 ```
 
 From `chat/`:
@@ -37,7 +37,7 @@ pnpm start   # ng serve
 
 ## Deploy model
 
-A push to `main` that touches `website/`, `chat/`, or the workspace manifests runs `.github/workflows/deploy.yml`, which calls the shared `sneat-co/cicd` Cloudflare deploy workflow: it builds `website/` (which builds `chat/` first), publishes `website/dist/` and `website/worker.js` via Wrangler, then runs `website/scripts/post-deploy-smoke.mjs` against the live site. `.github/workflows/build.yml` runs the same build and full test suite on every pull request and on pushes to any branch other than `main`.
+A push to `main` that touches `website/`, `chat/`, or the workspace manifests runs `.github/workflows/deploy.yml`, which calls the shared `sneat-co/cicd` Cloudflare deploy workflow: it builds `website/` (which builds `chat/` first), publishes `website/dist/` (assets-only, no Worker script) via Wrangler, then runs `website/scripts/post-deploy-smoke.mjs` against the live site. `.github/workflows/build.yml` runs the same build and full test suite on every pull request and on pushes to any branch other than `main`.
 
 ## Reveal animation A/B
 
