@@ -61,7 +61,7 @@ importers:
         version: 28.1.0(supports-color@10.2.2)
       prettier:
         specifier: ^3.8.1
-        version: 3.9.6
+        version: 3.9.10
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -3973,11 +3973,6 @@ packages:
 
   prettier@3.9.10:
     resolution: {integrity: sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==}
-    engines: {node: '>=14'}
-    hasBin: true
-
-  prettier@3.9.6:
-    resolution: {integrity: sha512-OpN0zzVdiaiAhxpuuj5efpIS4sY9j7bY6uR5mnj5yPzGkdkjNKSJeUThPb60Jw29QuAZgA4o+/iB49kFiaBX6g==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -8462,8 +8457,6 @@ snapshots:
       source-map-js: 1.2.2
 
   prettier@3.9.10: {}
-
-  prettier@3.9.6: {}
 
   primeicons@8.0.0: {}
 
