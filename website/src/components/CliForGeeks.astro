@@ -1,0 +1,139 @@
+---
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
+}
+
+const {
+  eyebrow = 'CLI for geeks & developers',
+  title = 'Sneat.app CLI in your terminal',
+  lede = 'No Go toolchain required. Direct checksum-verified installers for macOS, Linux, and Windows, or Homebrew.',
+} = Astro.props;
+
+const unixCommand = '(p=$(mktemp) && trap \'rm -f "$p"\' EXIT && curl -fsSL https://sneat.ai/install/get-cli -o "$p" && sh "$p")';
+const homebrewCommand = 'brew install --cask sneat-co/tap/sneat';
+const windowsCommand = '$p=Join-Path $env:TEMP ("sneat-"+[guid]::NewGuid()+".ps1"); try { irm https://sneat.ai/install/get-cli.ps1 -OutFile $p -EA Stop; & $p } finally { Remove-Item $p -EA SilentlyContinue }';
+const quickCommands = `# Interactive terminal chat
+sneat chat
+
+# Inspect Space context
+sneat context --space family
+
+# Propose a typed action from natural text
+sneat convo say "Call Jane tomorrow at 10" --json
+
+# List pending local drafts
+sneat action list`;
+---
+
+<div class="cli-geek" data-reveal>
+  <SectionHead eyebrow={eyebrow} title={title} lede={lede} />
+
+  <div class="cli-grid">
+    <article class="cli-card">
+      <div class="card-head">
+        <h4>macOS / Linux (curl + sh)</h4>
+        <button type="button" class="copy-btn" data-copy={unixCommand}>Copy</button>
+      </div>
+      <pre><code>{unixCommand}</code></pre>
+      <p class="card-hint">
+        Direct installer served from <a href="/install/get-cli">/install/get-cli</a> (also at <a href="/install.sh">/install.sh</a>). Verified with SHA-256.
+      </p>
+    </article>
+
+    <article class="cli-card">
+      <div class="card-head">
+        <h4>Homebrew (macOS)</h4>
+        <button type="button" class="copy-btn" data-copy={homebrewCommand}>Copy</button>
+      </div>
+      <pre><code>{homebrewCommand}</code></pre>
+      <p class="card-hint">
+        Official cask from the <code>sneat-co/tap</code> repository.
+      </p>
+    </article>
+
+    <article class="cli-card">
+      <div class="card-head">
+        <h4>Windows PowerShell (amd64)</h4>
+        <button type="button" class="copy-btn" data-copy={windowsCommand}>Copy</button>
+      </div>
+      <pre><code>{windowsCommand}</code></pre>
+      <p class="card-hint">
+        Official script from <a href="/install/get-cli.ps1">/install/get-cli.ps1</a> (also at <a href="/install.ps1">/install.ps1</a>).
+      </p>
+    </article>
+
+    <article class="cli-card cli-card-featured">
+      <div class="card-head">
+        <h4>Geek quickstart</h4>
+        <button type="button" class="copy-btn" data-copy={quickCommands}>Copy</button>
+      </div>
+      <pre><code>{quickCommands}</code></pre>
+      <p class="card-hint">
+        Every sneat CLI command supports <code>--format json|yaml|csv</code> and audits changes before commit.
+      </p>
+    </article>
+  </div>
+
+  <p class="cli-trust">
+    Release archives are checked against official <a href="https://github.com/sneat-co/sneat-cli/releases">GitHub release checksums</a>.
+    You can also read the <a href="https://sneat.app/en/agent-instructions/install/">AI agent installation instructions</a>.
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.cli-geek button[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy');
+      if (!text) return;
+      await navigator.clipboard.writeText(text);
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    });
+  });
+</script>
+
+<style>
+  .cli-geek { margin-block: 1rem; }
+  .cli-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .cli-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cli-card-featured { border-color: var(--color-accent); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .card-head h4 { margin: 0; font-family: var(--font-display); font-size: 1rem; }
+  .copy-btn {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-soft);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .copy-btn:hover { background: var(--color-accent-soft); border-color: var(--color-accent); }
+  .cli-card pre { margin: 0.5rem 0; font-size: 0.8rem; line-height: 1.45; }
+  .card-hint { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--color-text-muted); }
+  .card-hint code { font-size: 0.75rem; background: var(--color-soft); padding: 0.1rem 0.3rem; border-radius: 4px; }
+  .cli-trust {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+  @media (max-width: 860px) {
+    .cli-grid { grid-template-columns: 1fr; }
+  }
+</style>

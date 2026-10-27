@@ -22,3 +22,9 @@ test('the default OG image is built and is 1200x630', () => {
   assert.equal(width, 1200);
   assert.equal(height, 630);
 });
+
+test('CLI direct installers are published in static output', () => {
+  for (const script of ['install.sh', 'install.ps1', 'install/get-cli', 'install/get-cli.ps1']) {
+    assert.ok(existsSync(new URL(script, dist)), `dist/${script} missing`);
+  }
+});

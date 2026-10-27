@@ -24,4 +24,18 @@ describe('Shell', () => {
     expect(el.querySelector('.panel')).toBeNull();
     expect(el.querySelector('p-drawer')).toBeTruthy();
   });
+  it('renders preview strip when in preview mode', () => {
+    window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })) as any;
+    const f = TestBed.createComponent(Shell);
+    f.componentRef.setInput('preview', true);
+    f.detectChanges();
+    expect(f.nativeElement.querySelector('.preview-strip')).toBeTruthy();
+  });
+  it('hides preview strip when on live /chat/', () => {
+    window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })) as any;
+    const f = TestBed.createComponent(Shell);
+    f.componentRef.setInput('preview', false);
+    f.detectChanges();
+    expect(f.nativeElement.querySelector('.preview-strip')).toBeNull();
+  });
 });

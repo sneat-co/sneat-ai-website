@@ -18,11 +18,15 @@ import { SPACES } from '../mock/conversation';
     />
     <section class="rail-section">
       <h3>Conversations</h3>
-      <ul>
-        <li>Saturday match</li>
-        <li>March bills</li>
-        <li>Leo's dentist</li>
-      </ul>
+      @if (store.isPreview()) {
+        <ul>
+          <li>Saturday match</li>
+          <li>March bills</li>
+          <li>Leo's dentist</li>
+        </ul>
+      } @else {
+        <p class="rail-empty">No conversations yet</p>
+      }
     </section>
     <section class="rail-section">
       <h3>Agents</h3>

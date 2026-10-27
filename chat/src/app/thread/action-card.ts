@@ -26,10 +26,14 @@ export class ActionCard {
   readonly store = inject(ChatStore);
   readonly message = input.required<ActionMessage>();
   readonly current = computed(
-    () => (this.store.messages().find((m) => m.id === this.message().id) as ActionMessage | undefined) ?? this.message(),
+    () => {
+      const msg = this.message();
+      if (!msg) return { id: '', kind: 'action', title: '', detail: '', state: 'proposed' } as ActionMessage;
+      return (this.store.messages()?.find((m) => m?.id === msg.id) as ActionMessage | undefined) ?? msg;
+    },
   );
   label() {
-    const s = this.current().state;
+    const s = this.current()?.state;
     return s === 'proposed' ? 'Proposed · nothing changed yet' : s === 'confirmed' ? 'Confirmed' : 'Cancelled';
   }
 }

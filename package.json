@@ -3,9 +3,16 @@
   "private": true,
   "version": "0.1.0",
   "packageManager": "pnpm@11.20.0",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "pnpm --filter sneat-ai-landing build",
     "test": "pnpm -r test"
+  },
+  "pnpm": {
+    "overrides": {
+      "js-yaml": ">=4.3.2"
+    }
   }
 }

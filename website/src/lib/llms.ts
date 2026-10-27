@@ -32,7 +32,10 @@ export function buildLlmsIndex(): string {
     ``,
     `## Install`,
     '```',
-    SITE.cliInstall, SITE.pluginMarketplace, SITE.pluginInstall,
+    SITE.cliDirectInstall,
+    SITE.cliInstall,
+    SITE.pluginMarketplace,
+    SITE.pluginInstall,
     '```',
   ].join('\n');
 }

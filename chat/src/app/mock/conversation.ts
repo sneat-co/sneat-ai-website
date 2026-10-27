@@ -6,7 +6,26 @@ export interface EventCard { id: string; kind: 'event'; data: { title: string; w
 export interface ListCard { id: string; kind: 'list'; data: { name: string; items: { text: string; done: boolean }[] } }
 export interface AssetCard { id: string; kind: 'asset'; data: { name: string; model: string; value: string; nextService: string } }
 export interface GraphCard { id: string; kind: 'graph'; data: { question: string; people: { name: string; path: string }[] } }
-export type Message = TextMessage | ActionMessage | EventCard | ListCard | AssetCard | GraphCard;
+export interface SignInOption { id: string; label: string; icon: string }
+export interface AuthMessage { id: string; kind: 'auth'; from: 'ai'; text: string; options: SignInOption[] }
+export type Message = TextMessage | ActionMessage | EventCard | ListCard | AssetCard | GraphCard | AuthMessage;
+
+export const SIGN_IN_OPTIONS: SignInOption[] = [
+  { id: 'google', label: 'Google', icon: 'pi pi-google' },
+  { id: 'apple', label: 'Apple', icon: 'pi pi-apple' },
+  { id: 'microsoft', label: 'Microsoft', icon: 'pi pi-microsoft' },
+  { id: 'github', label: 'GitHub', icon: 'pi pi-github' },
+  { id: 'telegram', label: 'Telegram', icon: 'pi pi-telegram' },
+  { id: 'email', label: 'Email', icon: 'pi pi-envelope' },
+];
+
+export const INITIAL_AUTH_MESSAGE: AuthMessage = {
+  id: 'auth-msg',
+  kind: 'auth',
+  from: 'ai',
+  text: 'Welcome to Sneat Chat! Please sign in to connect your Spaces and start chatting.',
+  options: SIGN_IN_OPTIONS,
+};
 
 export const SPACES: { id: SpaceId; name: string; icon: string }[] = [
   { id: 'family', name: 'Family', icon: 'pi pi-home' }, { id: 'private', name: 'Private', icon: 'pi pi-lock' }, { id: 'work', name: 'Work', icon: 'pi pi-briefcase' },

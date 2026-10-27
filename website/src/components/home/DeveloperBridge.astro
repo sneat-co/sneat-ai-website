@@ -7,10 +7,16 @@ import { SITE } from '../../config.ts';
 <section id="developers" class="section dark"><div class="container grid">
   <div data-reveal>
     <SectionHead eyebrow="Already inside an AI agent?" title="Install the skills. Your agent does the rest." lede="Each skill is a SKILL.md over a CLI you can read. Claude Code, Codex, Hermes, Copilot CLI, Cursor and Gemini CLI." />
-    <pre><code>{SITE.cliInstall}
+    <pre><code># Direct curl install for geeks:
+curl -fsSL https://sneat.ai/install/get-cli | sh
+
+# Or Homebrew:
+{SITE.cliInstall}
+
+# Or inside your AI agent:
 {SITE.pluginMarketplace}
 {SITE.pluginInstall}</code></pre>
-    <p><a class="btn btn-primary" href="/for-developers/">For developers →</a></p>
+    <p><a class="btn btn-primary" href="/for-developers/">For geeks & developers →</a></p>
   </div>
   <ul class="tiles">{SKILLS.map((s) => <li data-reveal><a href={`/skills/${s.slug}/`}><strong>{s.name}</strong><span>{s.tagline}</span><StatusPill status={s.status} /></a></li>)}</ul>
 </div></section>

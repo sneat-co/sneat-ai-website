@@ -12,7 +12,8 @@ export const SITE = {
   githubSkills: 'https://github.com/sneat-co/sneat-ai',
   cliRepo: 'https://github.com/sneat-co/sneat-cli',
   cliInstall: 'brew install --cask sneat-co/tap/sneat',
+  cliDirectInstall: 'curl -fsSL https://sneat.ai/install/get-cli | sh',
   pluginMarketplace: '/plugin marketplace add sneat-co/sneat-ai',
   pluginInstall: '/plugin install sneat@sneat-ai',
-  gaId: null as string | null,
+  gaId: 'G-P7E1GEVRVG' as string | null,
 } as const;

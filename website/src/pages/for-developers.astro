@@ -3,6 +3,7 @@ import TailoredLayout from '../layouts/TailoredLayout.astro';
 import UiFrame from '../components/UiFrame.astro';
 import TrustChain from '../components/TrustChain.astro';
 import InstallBlock from '../components/InstallBlock.astro';
+import CliForGeeks from '../components/CliForGeeks.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { SKILLS } from '../data/skills.ts';
 const sneat = SKILLS.find((s) => s.slug === 'sneat')!;
@@ -19,6 +20,9 @@ const sneat = SKILLS.find((s) => s.slug === 'sneat')!;
   <section class="section alt"><div class="container">
     <SectionHead eyebrow="Start here" title="Install the sneat skill." />
     <InstallBlock prerequisite={sneat.prerequisite} install={sneat.install} />
+  </div></section>
+  <section class="section"><div class="container">
+    <CliForGeeks />
   </div></section>
 </TailoredLayout>
 <style>.alt { background: var(--color-bg-2); }</style>

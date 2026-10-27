@@ -7,6 +7,7 @@ describe('ActionCard', () => {
   beforeEach(() => TestBed.configureTestingModule({ imports: [ActionCard], providers: appConfig.providers }));
   it('flips to confirmed locally when Confirm is clicked and performs no network call', async () => {
     const store = TestBed.inject(ChatStore);
+    store.setPreview(true);
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const f = TestBed.createComponent(ActionCard);
     f.componentRef.setInput('message', store.messages().find((m) => m.id === 'f3'));
