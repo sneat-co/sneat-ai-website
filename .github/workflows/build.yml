@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: "24" }
       - run: corepack enable
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --config.minimumReleaseAge=0 --frozen-lockfile
       - run: pnpm --filter sneat-ai-landing build
         env:
           PRIMEUI_LICENSE: ${{ secrets.PRIMEUI_LICENSE }}
