@@ -9,3 +9,8 @@ allowBuilds:
   msgpackr-extract: false
   '@firebase/util': true
   protobufjs: true
+minimumReleaseAgeExclude:
+  - astro
+  - '@astrojs/markdown-satteri'
+  - '@astrojs/prism'
+  - '@astrojs/telemetry'
