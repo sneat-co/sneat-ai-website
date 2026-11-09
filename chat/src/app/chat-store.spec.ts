@@ -26,10 +26,38 @@ const FAKE_OPTIONS: ChatOptionsResponse = {
   defaultProvider: 'anthropic',
 };
 
+const installMemoryStorage = (name: 'localStorage' | 'sessionStorage'): (() => void) => {
+  if (globalThis[name]) return () => {};
+  const data = new Map<string, string>();
+  const storage: Storage = {
+    get length() {
+      return data.size;
+    },
+    clear: () => data.clear(),
+    getItem: (key) => data.get(key) ?? null,
+    key: (index) => Array.from(data.keys())[index] ?? null,
+    removeItem: (key) => data.delete(key),
+    setItem: (key, value) => data.set(key, String(value)),
+  };
+  Object.defineProperty(globalThis, name, { configurable: true, value: storage });
+  return () => {
+    delete (globalThis as Record<string, unknown>)[name];
+  };
+};
+
 describe('ChatStore', () => {
+  const restoreLocalStorage = installMemoryStorage('localStorage');
+  const restoreSessionStorage = installMemoryStorage('sessionStorage');
+
+  afterAll(() => {
+    restoreSessionStorage();
+    restoreLocalStorage();
+  });
+
   afterEach(() => {
-    sessionStorage.clear();
-    localStorage.clear();
+    TestBed.resetTestingModule();
+    globalThis.sessionStorage?.clear();
+    globalThis.localStorage?.clear();
   });
 
   it('falls back to the mockup reply when nobody is signed in', () => {
