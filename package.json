@@ -6,6 +6,6 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "pnpm --filter sneat-ai-landing build",
-    "test": "pnpm -r test"
+    "test": "pnpm --filter sneat-ai-landing build:site && pnpm -r test"
   }
 }
