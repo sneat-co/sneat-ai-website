@@ -55,6 +55,7 @@ export function getChrome(): SiteChrome {
           title: 'Trust',
           links: [
             { href: '/trust/', label: 'How it stays safe' },
+            { href: '/about/tech-stack/', label: 'Tech stack' },
             { href: '/llms.txt', label: 'llms.txt' },
             { href: 'https://sneat.dev', label: 'Sneat.dev', external: true },
             { href: 'https://sneat.app', label: 'Sneat.app', external: true },

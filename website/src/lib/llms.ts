@@ -24,6 +24,7 @@ export function buildLlmsIndex(): string {
     ...SKILLS.map((s) => `- [${s.name} skill](${U(`/skills/${s.slug}/`)}): ${s.tagline} Source: ${s.skillSource}`),
     `- [Agents](${U('/agents/')}): named agents with limits`,
     `- [Trust](${U('/trust/')}): typed actions, propose-then-confirm, storage isolation`,
+    `- [Tech stack](${U('/about/tech-stack/')}): website, chat preview and tools`,
     `- [Roadmap](${U('/roadmap/')}): every capability with status`,
     `- [Sneat Chat](${U('/chat')}): web chat (mockup)`,
     ``,
