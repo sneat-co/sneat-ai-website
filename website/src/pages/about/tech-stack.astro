@@ -11,12 +11,12 @@ const jsonld = [
 ];
 ---
 
-<BaseLayout title="How Sneat AI is built — tech stack" description="Astro, Angular, Cloudflare and the Sneat platform tools behind the Sneat AI website and chat preview." jsonld={jsonld}>
+<BaseLayout title="How Sneat AI is built — tech stack" description="Astro, Angular, Cloudflare and the Sneat Co. platform tools behind the Sneat AI website and chat preview." jsonld={jsonld}>
   <main id="main">
     <section class="section"><div class="container-narrow">
       <p class="eyebrow"><a href="/">Home</a> / Tech stack</p>
       <h1>How Sneat AI is built</h1>
-      <p class="lede">A tech stack is the set of tools used to build and serve a product. Sneat AI is the AI front door to the Sneat ecosystem: its site explains the action rules, while its chat preview shows how those rules can appear in a conversation.</p>
+      <p class="lede">A tech stack is the set of tools used to build and serve a product. Sneat AI is the AI front door to the Sneat Co. ecosystem: its site explains the action rules, while its chat preview shows how those rules can appear in a conversation.</p>
 
       <h2>This website</h2>
       <p>Astro and <a href="https://sneat.co/">@sneat/astro</a> generate the public pages. The build also places an Angular chat preview under <a href="/chat/">/chat/</a>. Cloudflare Workers serves both as static assets, so the explanatory pages and preview share one address.</p>
@@ -25,7 +25,7 @@ const jsonld = [
       <p>The chat preview uses Angular, PrimeNG and Firebase client libraries. The broader Sneat AI design uses typed actions: the model proposes an action, and the runtime validates its scope and confirmation requirements before execution. The <a href="/trust/">trust page</a> describes those boundaries in detail.</p>
 
       <h2>Our tools used here</h2>
-      <p>This site's Astro layout comes from a Sneat platform package. Its repository keeps product specifications in <a href="https://specscore.md/">SpecScore</a>, while the skills pages connect developers to Sneat platform, WB, SpecScore and DataTug tools they can use from an agent.</p>
+      <p>This site's Astro layout comes from a Sneat Co. platform package. Its repository keeps product specifications in <a href="https://specscore.md/">SpecScore</a>, while the skills pages connect developers to Sneat Co. platform, WB, SpecScore and DataTug tools they can use from an agent.</p>
 
       <p><strong>Related projects:</strong> <a href="https://sneat.app/">Sneat.app</a> serves family workflows; <a href="https://sneat.work/">Sneat.work</a> serves teams; <a href="https://datatug.app/">DataTug</a> explores data.</p>
       <p class="back"><a href="/">← Back to Sneat AI</a></p>

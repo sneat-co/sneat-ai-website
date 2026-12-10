@@ -64,7 +64,7 @@ export function getChrome(): SiteChrome {
         },
       ],
       owner: 'Sneat Co.',
-      ecosystemLabel: 'Part of the Sneat ecosystem',
+      ecosystemLabel: 'Part of the Sneat Co. ecosystem',
     },
     a11y: { skipToContent: 'Skip to content', brandHome: 'Sneat AI home', primaryNav: 'Primary' },
   };
