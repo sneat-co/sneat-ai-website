@@ -85,7 +85,7 @@ test('hero variant A is the default and every variant leads with Telegram', () =
   }
 });
 
-const BARE_SNEAT = /\bSneat\b(?![.\s]*(?:Co\.|ai\b|app\b|apps\b|work\b|club\b|money\b|dev\b|AI\b|Chat\b|ecosystem\b|platform\b|product\b|products\b|module\b|modules\b|MCP\b|skill\b|skills\b))(?!Bot)/;
+const BARE_SNEAT = /\bSneat\b(?![.\s]*(?:Co\.|App\b|Work\b|Club\b|ai\b|apps\b|money\b|dev\b|AI\b|Chat\b|ecosystem\b|platform\b|product\b|products\b|module\b|modules\b|MCP\b|skill\b|skills\b))(?!Bot)/;
 
 test('every string field in src/data/*.ts avoids a bare "Sneat" outside the allowed compound forms', () => {
   const namespaces = { capabilitiesNs, appsNs, skillsNs, agentsNs, momentsNs, heroNs, channelsNs, imagesNs };

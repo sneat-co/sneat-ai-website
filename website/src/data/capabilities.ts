@@ -20,7 +20,7 @@ export interface Capability {
 }
 
 export const CAPABILITIES: Capability[] = [
-  // Sneat.app — the relationship graph
+  // Sneat App — the relationship graph
   { id: 'graph-relationship-queries', app: 'sneat-app', name: 'Ask the relationship graph', blurb: 'Ask "who can drive Mia\'s friends to Saturday\'s match?" and get people, not rows: the graph knows which parent belongs to which child, class and team. Answers cite the relationship path.', status: 'roadmap', channels: ['web-chat', 'agent-skill', 'telegram'], source: 'backstage/spec/ideas/contactius.md' },
   { id: 'graph-shared-by-extensions', app: 'sneat-app', name: 'One graph, every module', blurb: 'Contacts, calendar, lists, events, money, school and club modules read and enrich the same graph. Nothing is re-entered.', status: 'live', channels: ['app-ui'] },
   { id: 'graph-dedup-enrich', app: 'sneat-app', name: 'Merge and enrich, with your say', blurb: 'The assistant proposes duplicate merges, household and organisation inference and business-card capture. You confirm each one; owner-entered truth is never overwritten.', status: 'roadmap', channels: ['web-chat', 'agent-skill'], source: 'backstage/spec/ideas/contactius.md' },
@@ -35,7 +35,7 @@ export const CAPABILITIES: Capability[] = [
   { id: 'school-club-projection', app: 'sneat-app', name: 'School and club events land on the family calendar', blurb: 'A child\'s class or team schedule projects onto the family calendar with no setup. Built once for every kind of Space that schedules other people\'s people.', status: 'coming-soon', channels: ['app-ui'], source: 'backstage/ECOSYSTEM-FUNNEL.md' },
   { id: 'private-storage', app: 'sneat-app', name: 'Private storage you control', blurb: 'Keep your Space\'s records in an OpenVaultDB store you own. Sneat AI reads through the same facades; it does not get a copy.', status: 'coming-soon', channels: ['app-ui'], source: 'backstage/spec/ideas/openvaultdb.md' },
 
-  // Sneat.work
+  // Sneat Work
   { id: 'standup-from-agent', app: 'sneat-work', name: '"Write my standup" from inside your coding agent', blurb: 'Your agent drafts done, today and blockers from the commits and tasks it already holds, shows it for a one-tap confirm, and posts it through the same action the web board uses.', status: 'coming-soon', channels: ['agent-skill', 'cli'], source: 'backstage/spec/ideas/standup-ai-skill.md' },
   { id: 'retro-from-agent', app: 'sneat-work', name: 'Retro cards without leaving the terminal', blurb: '"That flaky deploy wasted an hour" lands on the team retro board as a card with your vote. Vote budgets are enforced by the action, not the prompt.', status: 'coming-soon', channels: ['agent-skill', 'telegram'], source: 'backstage/spec/ideas/retro-ai-skill.md' },
   { id: 'mood-pulse', app: 'sneat-work', name: 'A mood pulse in every ritual', blurb: 'An optional one-tap mood step defined once and rendered the same on the web board, in the bot and in your agent.', status: 'roadmap', channels: ['agent-skill', 'telegram', 'app-ui'], source: 'backstage/spec/ideas/moodometer-ritual-step.md' },
@@ -43,7 +43,7 @@ export const CAPABILITIES: Capability[] = [
   { id: 'work-data-questions', app: 'sneat-work', name: 'Ask your team\'s data', blurb: 'DataTug turns a question into a query your agent can show you before it runs. The MCP query builder is planned, not built.', status: 'roadmap', channels: ['agent-skill'], source: 'backstage/spec/ideas/datatug.md' },
   { id: 'customer-graph', app: 'sneat-work', name: 'Customers on the same graph', blurb: 'The people you work with are the same graph as the people you live with, in a separate Space you control.', status: 'live', channels: ['app-ui'] },
 
-  // Sneat.club
+  // Sneat Club
   { id: 'club-roster-questions', app: 'sneat-club', name: 'Roster and availability in plain words', blurb: '"Who from U12 has not confirmed for Saturday?" reads the team, the RSVPs and the parents behind each player.', status: 'vision', channels: ['web-chat', 'telegram', 'whatsapp'] },
   { id: 'club-live-score', app: 'sneat-club', name: 'A live scoreboard nobody has to log in to', blurb: 'GameBoard.live lets a volunteer score a game; following it builds a team profile the first time it is used.', status: 'live', channels: ['app-ui'] },
 

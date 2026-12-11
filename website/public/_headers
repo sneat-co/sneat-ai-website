@@ -13,3 +13,13 @@
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
+
+# sneat CLI installer scripts, linked from sneat.app/install.sh and
+# /install.ps1 (301s in sneat-co/sneat-apps landings/public/_redirects).
+/install/get-cli
+  Content-Type: text/x-shellscript; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/install/get-cli.ps1
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300
