@@ -159,28 +159,17 @@ case ":$PATH:" in
 esac
 
 # --- Shadow check ----------------------------------------------------------
-# If another ${BIN_NAME} appears earlier on PATH (commonly a stale
-# `go install` build in $GOPATH/bin), it shadows the binary we just
-# installed. Rename it to .backup so the released version takes effect.
+# If another ${BIN_NAME} appears earlier on PATH (a Homebrew install, a stale
+# `go install` build in $GOPATH/bin), it shadows the binary we just installed.
+# Report it and leave it alone: it may belong to a package manager.
 if [ "$IN_PATH" = "1" ]; then
   SHADOW="$(command -v "$BIN_NAME" 2>/dev/null || true)"
-  if [ -n "$SHADOW" ] && [ "$SHADOW" != "$DST" ]; then
-    BACKUP="${SHADOW}.backup"
-    # If a prior .backup already exists (e.g. user reinstalled via `go install`
-    # after a previous curl-install), suffix with a timestamp so we never
-    # clobber the earlier preserved binary.
-    if [ -e "$BACKUP" ]; then
-      BACKUP="${SHADOW}.backup.$(date +%Y%m%d%H%M%S)"
-    fi
+  if [ -n "$SHADOW" ] && ! [ "$SHADOW" -ef "$DST" ]; then
     log ""
     log "note: another ${BIN_NAME} is earlier on PATH at ${SHADOW}"
-    log "  it would shadow the version just installed at ${DST}"
-    if mv "$SHADOW" "$BACKUP" 2>/dev/null; then
-      log "  renamed to ${BACKUP}"
-    else
-      log "  unable to rename (insufficient permissions); remove or rename it manually:"
-      log "    mv ${SHADOW} ${BACKUP}"
-    fi
+    log "  it shadows the version just installed at ${DST}."
+    log "  Remove it with the tool that installed it (e.g. brew uninstall --cask ${BIN_NAME}),"
+    log "  or put ${INSTALL_DIR} earlier on PATH."
   else
     # PATH resolution is fine, but a behind-PATH ${BIN_NAME} elsewhere (e.g.
     # a stale `go install` binary in $GOPATH/bin that appears after
@@ -192,7 +181,7 @@ if [ "$IN_PATH" = "1" ]; then
     IFS=":"
     for d in $PATH; do
       [ -n "$d" ] || continue
-      [ "$d/$BIN_NAME" = "$DST" ] && continue
+      [ "$d/$BIN_NAME" -ef "$DST" ] && continue
       if [ -x "$d/$BIN_NAME" ]; then
         OTHER="$d/$BIN_NAME"
         break
