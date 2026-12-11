@@ -7,5 +7,5 @@ export const CHANNELS: Channel[] = [
   { id: 'cli', name: 'Terminal', blurb: 'The sneat CLI: `sneat convo say "buy milk"` and authenticated commands.', status: 'beta' },
   { id: 'agent-skill', name: 'Agent skills', blurb: 'Claude Code, Codex, Hermes, Copilot CLI, Cursor and Gemini CLI call the CLI through a thin SKILL.md.', status: 'beta' },
   { id: 'connector', name: 'ChatGPT and Claude connectors', blurb: 'Add Sneat AI to a consumer assistant without a terminal.', status: 'roadmap' },
-  { id: 'app-ui', name: 'Sneat Co. apps', blurb: 'Sneat.app, Sneat.work and Sneat.club show the same data with AI proposals inline.', status: 'live' },
+  { id: 'app-ui', name: 'Sneat Co. apps', blurb: 'Sneat App, Sneat Work and Sneat Club show the same data with AI proposals inline.', status: 'live' },
 ];

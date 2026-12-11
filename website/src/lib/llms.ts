@@ -13,7 +13,7 @@ export function buildLlmsIndex(): string {
     ``,
     `> ${SITE.description}`,
     ``,
-    `Sneat AI is the AI layer of the Sneat Co. ecosystem (Sneat.app for families, Sneat.work for teams, Sneat.club for clubs, Sneat.money brands, Sneat.dev tools). It acts only through typed actions validated by a runtime; the model never accesses storage. Statuses on this site are honest: live, beta, coming soon, roadmap, vision.`,
+    `Sneat AI is the AI layer of the Sneat Co. ecosystem (Sneat App for families, Sneat Work for teams, Sneat Club for clubs, Sneat.money brands, Sneat.dev tools). It acts only through typed actions validated by a runtime; the model never accesses storage. Statuses on this site are honest: live, beta, coming soon, roadmap, vision.`,
     ``,
     `## Pages`,
     `- [Home](${U('/')}): consumer-first overview`,

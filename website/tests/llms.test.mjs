@@ -35,7 +35,7 @@ test('no page uses the forbidden words', () => {
 // character, so a following \b (which needs a \w/\W transition) never holds
 // when "Co." is itself followed by whitespace or end-of-string — that would
 // make "Sneat Co." (an explicitly allowed form) look like a violation.
-const BARE_SNEAT = /\bSneat\b(?![.\s]*(?:Co\.|ai\b|app\b|apps\b|work\b|club\b|money\b|dev\b|AI\b|Chat\b|ecosystem\b|platform\b|product\b|products\b|module\b|modules\b|MCP\b|skill\b|skills\b))(?!Bot)/;
+const BARE_SNEAT = /\bSneat\b(?![.\s]*(?:Co\.|App\b|Work\b|Club\b|ai\b|app\b|apps\b|work\b|club\b|money\b|dev\b|AI\b|Chat\b|ecosystem\b|platform\b|product\b|products\b|module\b|modules\b|MCP\b|skill\b|skills\b))(?!Bot)/;
 
 test('no built page uses a bare "Sneat" outside the allowed compound forms', () => {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : []; });
