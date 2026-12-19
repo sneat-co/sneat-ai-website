@@ -10,7 +10,7 @@ name: Renovate Copilot fix
 
 on:
   workflow_run:
-    workflows: ["Build"]
+    workflows: ["Build", "Deploy to Cloudflare"]
     types: [completed]
   workflow_dispatch:
     inputs:
