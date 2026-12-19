@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 # Plan: sneat.ai vision website and Sneat Chat mockup
@@ -759,7 +759,7 @@ export const SKILLS: Skill[] = [
   {
     slug: 'specscore', name: 'SpecScore', tagline: 'Specs your agent can read, plan and verify against.',
     blurb: 'SpecStudio ships sixteen skills to ideate, specify, plan, implement and verify with SpecScore artifacts, so a coding agent works from acceptance criteria instead of chat history.',
-    status: 'live', repo: 'https://github.com/specscore/specstudio-skills', docs: 'https://specscore.md',
+    status: 'live', repo: 'https://github.com/specscore/specstudio-skills', docs: 'https://specscore.org',
     skillSource: 'https://github.com/specscore/specstudio-skills/tree/main/skills',
     prerequisite: 'brew install --cask specscore/tap/specscore',
     install: [
@@ -2400,4 +2400,7 @@ Report the PR URL, the branch SHA and the two screenshots to the landing owner. 
 All ten tasks implemented via subagent-driven development on branch sneat-ai-website-bootstrap; per-task and whole-branch reviews approved
 
 Evidence: ed832c1
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*
+
+---
+*This document follows the https://specscore.org/plan-specification*
