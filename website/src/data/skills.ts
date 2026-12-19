@@ -65,7 +65,7 @@ export const SKILLS: Skill[] = [
   {
     slug: 'specscore', name: 'SpecScore', tagline: 'Specs your agent can read, plan and verify against.',
     blurb: 'SpecStudio ships sixteen skills to ideate, specify, plan, implement and verify with SpecScore artifacts, so a coding agent works from acceptance criteria instead of chat history.',
-    status: 'live', repo: 'https://github.com/specscore/specstudio-skills', docs: 'https://specscore.md',
+    status: 'live', repo: 'https://github.com/specscore/specstudio-skills', docs: 'https://specscore.org',
     skillSource: 'https://github.com/specscore/specstudio-skills/tree/main/skills',
     prerequisite: 'brew install --cask specscore/tap/specscore',
     install: [

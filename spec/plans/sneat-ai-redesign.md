@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 # Plan: sneat.ai redesign
@@ -100,4 +100,4 @@ Dispatch a fresh reviewer (most capable model) acting as creative director: scor
 - The `@sneat/astro` mobile nav fix is upstream; until it ships, the footer carries the section links on phones.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*
