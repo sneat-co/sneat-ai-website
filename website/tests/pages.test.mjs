@@ -278,5 +278,6 @@ test('ChatGPT setup is reachable and includes connection and revocation details'
   for (const url of ['https://mcp.sneat.app/mcp', 'https://chatgpt.com/plugins', 'https://auth.sneat.co/mcp/connections']) {
     assert.ok(guide.includes(url), url);
   }
+  assert.match(pageText(guide), /Business, Enterprise and Edu.*preview.*haven’t verified ChatGPT sign-in/);
   assert.match(pageText(guide), /Add custom MCP server.*OAuth.*Read only.*Allow access/);
 });

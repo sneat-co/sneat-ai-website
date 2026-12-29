@@ -17,24 +17,24 @@ const t = {
   "name": "Plugin name",
   "plugins": "Open ChatGPT Plugins",
   "access": "Who can add a plugin?",
-  "plans": "On Business, you must be an owner or admin. On Enterprise or Edu, an admin can also grant you permission.",
+  "plans": "On Business, you must be an owner or admin. On Enterprise or Edu, an admin can also grant you permission. If the option is missing, ask your admin. Check your organization’s policy before sharing family or personal data.",
   "help": "Check OpenAI’s requirements",
   "add": "Create a plugin",
   "start": "In ChatGPT Plugins, select + and choose Add custom MCP server. Name it Sneat App. Under Connection, paste the server URL, including /mcp, and choose OAuth.",
   "confirm": "Read the risk warning. If you agree, tick the box and select Create as a plugin. Review the tools and install the plugin.",
   "connect": "Choose what to share",
-  "account": "When prompted, choose the Google account you use for Sneat App. Start with Read only for your Family Space, or choose Personal for your own calendar. ChatGPT can read lists, events and assets in each connected Space, including their notes. Leave other Spaces on No access.",
+  "account": "When Sneat App opens auth.sneat.co, choose the Google account you use for Sneat App. Choose Read only for your Family Space, or for Personal if you want your own calendar. ChatGPT can read lists, events and assets in each connected Space, including their notes. Use No access for other Spaces.",
   "write": "Choose Read & write only if you want ChatGPT to make changes. Other members can see them.",
   "try": "Ask about your week",
   "chat": "Start a new chat, type @ and select Sneat App. If you connected Family, try this question.",
   "prompt": "What’s on our family calendar this week?",
-  "personal": "With one Family Space connected, it’s the default. For a Personal Space, ask “What’s on my Personal calendar tomorrow?”",
+  "personal": "With one Family Space connected, it’s the default. If you connected several, name the Space in your question. For a Personal Space, ask “What’s on my Personal calendar tomorrow?”",
   "stop": "Disconnect at any time",
   "manage": "Connected assistants",
   "disconnect": "Choose Disconnect to stop future access. Information already shared in chats stays there."
 };
 ---
-<BaseLayout title={t.title} description={t.description}>
+<BaseLayout title={t.title} description={t.preview}>
 <main id="main">
 <article class="guide container">
   <header>
@@ -97,6 +97,7 @@ const t = {
     field.addEventListener('click', () => field.select());
     copy.hidden = false;
     copy.addEventListener('click', async () => {
+      feedback.textContent = '';
       try {
         await navigator.clipboard.writeText(field.value);
         feedback.textContent = copy.dataset.success ?? '';
