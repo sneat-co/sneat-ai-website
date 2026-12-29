@@ -20,6 +20,7 @@ export function buildLlmsIndex(): string {
     `- [For families](${U('/for-families/')}): relationship graph, bills, assets, lists, calendar`,
     `- [For work](${U('/for-work/')}): standups, retros, specs, data`,
     `- [For developers](${U('/for-developers/')}): agent skills over CLIs`,
+    `- [Add Sneat App to ChatGPT](${U('/chatgpt/')}): hosted MCP setup, permissions and examples`,
     `- [Skills](${U('/skills/')}): install for Claude Code, Codex, Hermes, Copilot CLI, Cursor, Gemini CLI`,
     ...SKILLS.map((s) => `- [${s.name} skill](${U(`/skills/${s.slug}/`)}): ${s.tagline} Source: ${s.skillSource}`),
     `- [Agents](${U('/agents/')}): named agents with limits`,

@@ -1,0 +1,142 @@
+---
+// Keep control names easy to spot when switching between tabs.
+const labels = (text: string) =>
+  text.split(/(Add custom MCP server|Create as a plugin|Read only|Read & write|Allow access|No access|OAuth|@)/g);
+import BaseLayout from '../layouts/BaseLayout.astro';
+const t = {
+  "title": "Add Sneat App to ChatGPT",
+  "description": "Ask what’s on the family calendar, check a shopping list or look up a car’s insurance date. You choose which Spaces ChatGPT can use.",
+  "details": "Connection details",
+  "server": "MCP server URL",
+  "copy": "Copy URL",
+  "copied": "Copied",
+  "manual": "Select the URL above and copy it manually.",
+  "auth": "Authentication",
+  "name": "Plugin name",
+  "plugins": "Open ChatGPT Plugins",
+  "access": "Who can add a plugin?",
+  "plans": "Use ChatGPT on the web with a Business, Enterprise or Edu workspace. On Business, you must be an owner or admin. On Enterprise or Edu, an admin can also grant you permission.",
+  "help": "Check OpenAI’s requirements",
+  "add": "Create a plugin",
+  "start": "In ChatGPT Plugins, select + and choose Add custom MCP server. Name it Sneat App. Under Connection, paste the server URL, including /mcp, and choose OAuth.",
+  "confirm": "Read the risk warning. If you agree, tick the box and select Create as a plugin. Review the tools and install the plugin.",
+  "connect": "Choose what to share",
+  "account": "When prompted, choose the Google account you use for Sneat App. Start with Read only for your Family Space. This includes notes. Leave any other Space on No access, or give your Personal Space its own permission.",
+  "write": "Choose Read & write only if you want ChatGPT to make changes. Other members can see them. Select Allow access.",
+  "try": "Ask about your week",
+  "chat": "Start a new chat, type @ and select Sneat App. Send this question to check the connection.",
+  "prompt": "What’s on our family calendar this week?",
+  "personal": "With one Family Space connected, it’s the default. If you also connected Personal, try “What’s on my Personal calendar tomorrow?”",
+  "stop": "Disconnect at any time",
+  "manage": "Connected assistants",
+  "disconnect": "Choose Disconnect to stop future access. Information already shared in chats stays there."
+};
+---
+<BaseLayout title={t.title} description={t.description}>
+<main id="main">
+<article class="guide container">
+  <header>
+    <h1>{t.title}</h1>
+    <p>{t.description}</p>
+  </header>
+  <div class="columns">
+    <aside aria-labelledby="settings">
+      <h2 id="settings">{t.details}</h2>
+      <dl>
+        <div><dt>{t.name}</dt><dd>Sneat App</dd></div>
+        <div><dt>{t.auth}</dt><dd>OAuth</dd></div>
+      </dl>
+      <label for="mcp-url">{t.server}</label>
+      <div class="address">
+        <input id="mcp-url" readonly value="https://mcp.sneat.app/mcp" spellcheck="false" />
+        <button type="button" data-copy-url data-success={t.copied} data-failure={t.manual} hidden>{t.copy}</button>
+      </div>
+      <p class="feedback" role="status"></p>
+      <a class="btn btn-primary" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">
+        {t.plugins} <span aria-hidden="true">↗</span>
+      </a>
+    </aside>
+    <div class="steps">
+      <h2>{t.access}</h2>
+      <p>{t.plans} <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">{t.help}</a></p>
+      <ol>
+        <li>
+          <h2>{t.add}</h2>
+          <p>{labels(t.start).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+          <p>{labels(t.confirm).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+        </li>
+        <li>
+          <h2>{t.connect}</h2>
+          <p>{labels(t.account).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+          <p>{labels(t.write).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+        </li>
+        <li>
+          <h2>{t.try}</h2>
+          <p>{labels(t.chat).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+          <blockquote>{t.prompt}</blockquote>
+          <p>{t.personal}</p>
+        </li>
+      </ol>
+      <h2>{t.stop}</h2>
+      <p><a href="https://auth.sneat.co/mcp/connections">{t.manage}</a> → {t.disconnect}</p>
+    </div>
+  </div>
+</article>
+
+</main>
+</BaseLayout>
+<script>
+  const field = document.querySelector<HTMLInputElement>('#mcp-url');
+  const copy = document.querySelector<HTMLButtonElement>('[data-copy-url]');
+  const feedback = document.querySelector<HTMLElement>('.guide .feedback');
+  if (field && copy && feedback) {
+    field.addEventListener('click', () => field.select());
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        feedback.textContent = copy.dataset.success ?? '';
+      } catch {
+        field.focus();
+        field.select();
+        feedback.textContent = copy.dataset.failure ?? '';
+      }
+    });
+  }
+</script>
+
+<style>
+  .guide { max-width: 1080px; padding-block: clamp(2.5rem, 6vw, 5rem); }
+  header { margin-bottom: 2.5rem; }
+  header p { font-size: 1.18rem; max-width: 65ch; color: var(--color-text-muted); }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(22rem, 40%); align-items: start; gap: clamp(2rem, 5vw, 5rem); }
+  aside { grid-column: 2; grid-row: 1; background: var(--color-bg-2); padding: clamp(1.2rem, 3vw, 2rem); border-radius: 1.5rem; }
+  @media (min-width: 901px) and (min-height: 640px) { aside { position: sticky; top: 6rem; } }
+  h2 { font-size: 1.55rem; margin: 0; line-height: 1.22; }
+  p { margin: 0.6rem 0 0; }
+  .steps strong { font-weight: 700; }
+  .steps a { color: var(--color-accent-strong); text-underline-offset: 3px; text-decoration: underline; }
+  dl { margin: 1.25rem 0; }
+  dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; border-bottom: 1px solid var(--color-border); padding: 0.6rem 0; }
+  dd { margin: 0; font-weight: 600; }
+  dt, label { font-size: 0.96rem; color: var(--color-text-muted); }
+  .address { margin-top: 0.4rem; display: flex; gap: 0.25rem; align-items: center; flex-wrap: wrap; padding: 0.3rem; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 0.8rem; }
+  input, button { font: inherit; background: transparent; color: inherit; border: 0; }
+  input { flex: 1 1 13.5rem; min-width: 0; padding: 0.45rem; font-size: 1rem; }
+  button { flex: 1 0 auto; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--color-accent-strong); padding: 0.65rem; border-radius: 0.55rem; background: var(--color-accent-soft); }
+  .feedback { font-size: 0.94rem; margin: 0; color: var(--color-accent-strong); }
+  .btn { margin-top: 1.3rem; box-sizing: border-box; max-width: 100%; justify-content: center; }
+  ol { padding: 0; margin: 1.6rem 0; list-style: none; counter-reset: stage; }
+  li { border-top: 1px solid var(--color-border); padding: 1.5rem 0 1.5rem 3rem; counter-increment: stage; position: relative; }
+  li::before { content: counter(stage); position: absolute; left: 0; top: 1.45rem; background: var(--color-accent-soft); color: var(--color-accent-strong); border-radius: 50%; width: 2rem; height: 2rem; display: grid; place-items: center; font-weight: 700; }
+  li:last-child { border-bottom: 1px solid var(--color-border); }
+  blockquote { margin: 1rem 0; padding: 0.8rem 1rem; border-left: 3px solid var(--color-accent); background: var(--color-bg-2); font-weight: 600; }
+  @media (max-width: 900px) {
+    .guide { max-width: 42rem; }
+    .columns { grid-template-columns: minmax(0, 1fr); }
+    aside { grid-column: 1; }
+    li { padding-left: 0; }
+    li h2 { padding-left: 2.8rem; min-height: 2rem; }
+    h1 { font-size: clamp(2rem, 7vw, 3rem); }
+  }
+</style>

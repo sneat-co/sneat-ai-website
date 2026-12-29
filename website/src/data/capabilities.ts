@@ -57,7 +57,7 @@ export const CAPABILITIES: Capability[] = [
   { id: 'skill-wb', app: 'sneat-dev', name: 'WB skills', blurb: 'Fifteen skills for worktrees, merges, dependency campaigns, hooks and fleet operations across many repositories.', status: 'live', channels: ['agent-skill', 'cli'], source: 'github.com/sneat-dev/wb' },
   { id: 'skill-specscore', app: 'sneat-dev', name: 'SpecStudio skills', blurb: 'Sixteen skills to ideate, specify, plan, implement and verify against SpecScore artifacts.', status: 'live', channels: ['agent-skill', 'cli'], source: 'github.com/specscore/specstudio-skills' },
   { id: 'skill-datatug', app: 'sneat-dev', name: 'DataTug skill', blurb: 'Teach your agent to drive the DataTug CLI over schemas, saved queries and dashboards.', status: 'beta', channels: ['agent-skill', 'cli'], source: 'github.com/datatug/datatug' },
-  { id: 'mcp-server', app: 'sneat-dev', name: 'Sneat MCP server', blurb: 'The typed-action registry exposed as MCP tools behind the same permission engine. Tool annotations describe; the runtime enforces.', status: 'roadmap', channels: ['connector'] },
+  { id: 'mcp-server', app: 'sneat-dev', name: 'Sneat MCP server', blurb: 'Connect ChatGPT to selected Spaces for lists, calendar events and assets. Choose read-only or read and write access for each Space.', status: 'beta', channels: ['connector'] },
 
   // Sneat Chat
   { id: 'chat-confirm-cards', app: 'sneat-chat', name: 'Confirm cards for every change', blurb: 'Every proposed change is a card with Confirm, Edit and Cancel. Nothing writes until you tap.', status: 'coming-soon', channels: ['web-chat'] },

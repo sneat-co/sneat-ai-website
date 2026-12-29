@@ -266,3 +266,14 @@ test('v2 landing page renders the reference-mock content and leaves the home pag
   const home = read('index.html');
   assert.match(home, /id="hero"/);
 });
+
+test('ChatGPT setup is reachable and includes connection and revocation details', () => {
+  for (const path of ['index.html', 'roadmap/index.html']) {
+    assert.ok(read(path).includes('href="/chatgpt/"'));
+  }
+  const guide = read('chatgpt/index.html');
+  for (const url of ['https://mcp.sneat.app/mcp', 'https://chatgpt.com/plugins', 'https://auth.sneat.co/mcp/connections']) {
+    assert.ok(guide.includes(url), url);
+  }
+  assert.match(pageText(guide), /Add custom MCP server.*OAuth.*Read only.*Allow access/);
+});

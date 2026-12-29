@@ -37,6 +37,7 @@ export function getChrome(): SiteChrome {
             { href: '/for-families/', label: 'For families' },
             { href: '/for-work/', label: 'For work' },
             { href: '/for-developers/', label: 'For developers' },
+            { href: '/chatgpt/', label: 'Add to ChatGPT' },
             { href: '/agents/', label: 'Agents' },
             { href: '/roadmap/', label: 'Roadmap' },
           ],

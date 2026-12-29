@@ -6,7 +6,7 @@ interface Props { capability: Capability; showSource?: boolean }
 const { capability: c, showSource = false } = Astro.props;
 ---
 <li class="row" id={c.id}>
-  <div class="main"><h3>{c.name}</h3><p>{c.blurb}</p><ChannelBadges channels={c.channels} /></div>
+  <div class="main"><h3>{c.name}</h3><p>{c.blurb}</p>{c.id === 'mcp-server' && <p><a href="/chatgpt/">Add to ChatGPT →</a></p>}<ChannelBadges channels={c.channels} /></div>
   <div class="side"><StatusPill status={c.status} />{showSource && c.source && <p class="src">Source: {c.source}</p>}</div>
 </li>
 <style>
