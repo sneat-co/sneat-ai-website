@@ -268,9 +268,12 @@ test('v2 landing page renders the reference-mock content and leaves the home pag
 });
 
 test('ChatGPT setup is reachable and includes connection and revocation details', () => {
-  for (const path of ['index.html', 'roadmap/index.html']) {
-    assert.ok(read(path).includes('href="/chatgpt/"'));
-  }
+  const home = read('index.html');
+  const roadmap = read('roadmap/index.html');
+  const entry = roadmap.indexOf('Sneat MCP server</h3>');
+  assert.ok(entry >= 0);
+  assert.match(home.slice(home.indexOf('id="hero"'), home.indexOf('id="benefits"')), /href="\/chatgpt\/"/);
+  assert.match(roadmap.slice(entry, roadmap.indexOf('</div>', entry)), /href="\/chatgpt\/"/);
   const guide = read('chatgpt/index.html');
   for (const url of ['https://mcp.sneat.app/mcp', 'https://chatgpt.com/plugins', 'https://auth.sneat.co/mcp/connections']) {
     assert.ok(guide.includes(url), url);
