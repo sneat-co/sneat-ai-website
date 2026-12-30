@@ -1,15 +1,16 @@
 ---
 // Keep control names easy to spot when switching between tabs.
 const labels = (text: string) =>
-  text.split(/(ChatGPT Plugins|Add custom MCP server|Create as a plugin|Read only|Read & write|Allow access|No access|Connection|OAuth|@|\{pluginName\}|\{serverUrl\})/g);
+  text.split(/(ChatGPT Plugins|Add custom MCP server|Create as a plugin|General access|Read only|Read & write|Default Space|Read names|Read & edit|Save changes|Allow access|No access|Refresh|Connection|OAuth|@|\{pluginName\}|\{serverUrl\})/g);
 import BaseLayout from '../layouts/BaseLayout.astro';
 const pluginName = 'Sneat App';
 const serverUrl = 'https://mcp.sneat.app/mcp';
 const pluginsUrl = 'https://chatgpt.com/plugins';
+const connectionsUrl = 'https://auth.sneat.co/mcp/connections';
 const t = {
   "title": "Add Sneat App to ChatGPT",
   "description": "Ask what’s on the family calendar, check a shopping list or look up a car’s insurance date. You choose which Spaces ChatGPT can use.",
-  "preview": "For ChatGPT Business, Enterprise and Edu on the web. This setup is in preview. We haven’t verified ChatGPT sign-in end to end yet.",
+  "availability": "For ChatGPT Business, Enterprise and Edu on the web.",
   "allow": "Review your choices and select Allow access.",
   "details": "Connection details",
   "server": "MCP server URL",
@@ -26,12 +27,17 @@ const t = {
   "start": "In ChatGPT Plugins, select + and choose Add custom MCP server. Name it {pluginName}. Under Connection, paste the server URL {serverUrl} and choose OAuth.",
   "confirm": "Read the risk warning. If you agree, tick the box and select Create as a plugin. Review the tools and install the plugin.",
   "connect": "Choose what to share",
-  "account": "When Sneat App opens auth.sneat.co, choose the Google account you use for Sneat App. Choose Read only for your Family Space, or for Personal if you want your own calendar. ChatGPT can read lists, events and assets in each connected Space, including their notes. Use No access for other Spaces.",
-  "write": "Choose Read & write only if you want ChatGPT to make changes. Other members can see them.",
-  "try": "Ask about your week",
-  "chat": "Start a new chat, type @ and select Sneat App. If you connected Family, try this question.",
+  "account": "When prompted, sign in with the account you use in Sneat App. Use your usual sign-in provider or your verified email address and password.",
+  "general": "General access covers lists, calendar and assets, including notes. Sneat App may preselect Read & write for your Family or Personal Space when you have just one of that type. Review each Space and choose Read only or No access if needed. Other members can see changes.",
+  "defaultSpace": "Check the Default Space for requests that don’t name a Space. Sneat App preselects the only Family Space with General access, or the only Personal Space with General access if there’s no eligible Family Space.",
+  "contacts": "Contacts starts at No access in each Space. Choose Read names to share contact names or Read & edit to also allow updates to first names, last names and nicknames. Review edits in the ChatGPT card and select Save changes.",
+  "try": "Try it in ChatGPT",
+  "chat": "Start a new chat, type @ and select Sneat App. If you gave General access to your Family Space, try this question.",
   "prompt": "What’s on our family calendar this week?",
-  "personal": "With one Family Space connected, it’s the default. If you connected several, name the Space in your question. For a Personal Space, ask “What’s on my Personal calendar tomorrow?”",
+  "tryContacts": "If you enabled Contacts in your Family Space, ask “Show my Family contacts”.",
+  "reconnect": "Add Contacts to an existing connection",
+  "refresh": "If Contacts tools are missing, open the custom connection in ChatGPT Plugins and select Refresh. Then start a new chat, select Sneat App with @ and ask “Show my Family contacts”.",
+  "refreshHelp": "OpenAI’s guide to refreshing a connection",
   "stop": "Disconnect at any time",
   "manage": "Connected assistants",
   "disconnect": "Choose Disconnect to stop future access. Information already shared in chats stays there."
@@ -41,13 +47,13 @@ const inlineValues = new Map([
   ['{serverUrl}', { id: 'mcp-server-url', value: serverUrl, label: 'Copy server URL', copied: 'Server URL copied.' }],
 ]);
 ---
-<BaseLayout title={t.title} description={t.preview}>
+<BaseLayout title={t.title} description={t.description}>
 <main id="main">
 <article class="guide container">
   <header>
     <h1>{t.title}</h1>
     <p>{t.description}</p>
-    <p class="preview">{t.preview}</p>
+    <p class="availability">{t.availability}</p>
   </header>
   <div class="columns">
     <aside aria-labelledby="settings" data-copy-group>
@@ -99,19 +105,24 @@ const inlineValues = new Map([
         </li>
         <li>
           <h2>{t.connect}</h2>
-          <p>{labels(t.account).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
-          <p>{labels(t.write).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+          <p>{t.account}</p>
+          <p>{labels(t.general).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+          <p>{labels(t.defaultSpace).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+          <p>{labels(t.contacts).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
           <p>{labels(t.allow).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
         </li>
         <li>
           <h2>{t.try}</h2>
           <p>{labels(t.chat).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
           <blockquote>{t.prompt}</blockquote>
-          <p>{t.personal}</p>
+          <p>{t.tryContacts}</p>
         </li>
       </ol>
+      <h2>{t.reconnect}</h2>
+      <p>Disconnect the old connection under <a href={connectionsUrl}>{t.manage}</a>. Reconnect Sneat App from <a href={pluginsUrl}>ChatGPT Plugins</a> and choose <strong>Read names</strong> or <strong>Read &amp; edit</strong> for Contacts in your Family Space.</p>
+      <p>{labels(t.refresh).map((part, i) => part === 'ChatGPT Plugins' ? <a href={pluginsUrl}>{part}</a> : i % 2 ? <strong>{part}</strong> : part)} <a href="https://developers.openai.com/plugins/deploy/connect-chatgpt#refresh-metadata">{t.refreshHelp}</a></p>
       <h2>{t.stop}</h2>
-      <p><a href="https://auth.sneat.co/mcp/connections">{t.manage}</a> → {t.disconnect}</p>
+      <p><a href={connectionsUrl}>{t.manage}</a> → {t.disconnect}</p>
     </div>
   </div>
 </article>
@@ -166,7 +177,7 @@ const inlineValues = new Map([
   .guide { max-width: 1080px; padding-block: clamp(2.5rem, 6vw, 5rem); }
   header { margin-bottom: 2.5rem; }
   header p { font-size: 1.18rem; max-width: 65ch; color: var(--color-text-muted); }
-  header .preview { font-size: 1rem; }
+  header .availability { font-size: 1rem; }
   .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(22rem, 40%); align-items: start; gap: clamp(2rem, 5vw, 5rem); }
   aside { grid-column: 2; grid-row: 1; background: var(--color-bg-2); padding: clamp(1.2rem, 3vw, 2rem); border-radius: 1.5rem; }
   @media (min-width: 901px) and (min-height: 640px) { aside { position: sticky; top: 6rem; } }
@@ -174,6 +185,7 @@ const inlineValues = new Map([
   p { margin: 0.6rem 0 0; }
   .steps strong { font-weight: 700; }
   .steps a { color: var(--color-accent-strong); text-underline-offset: 3px; text-decoration: underline; }
+  .steps > p + h2 { margin-top: 1.6rem; }
   dl { margin: 1.25rem 0; }
   dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; border-bottom: 1px solid var(--color-border); padding: 0.6rem 0; }
   dd { margin: 0; font-weight: 600; }
