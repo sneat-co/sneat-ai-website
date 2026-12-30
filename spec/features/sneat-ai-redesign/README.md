@@ -37,6 +37,13 @@ Founder decisions (2026-09-07, verbatim):
 4. Typeface: "Free."
 5. Quick wins first: "Ok."
 
+Founder decision, 2026-12-30, replacing decisions 1, 3 and 4 above for the website (the chat is
+unchanged): "current feels like corporate boring website. It has no soul in it" and "chat on the
+go". sneat.ai takes sneat.family's look: white pages, soft lilac bands, a rose accent, Young Serif
+over Instrument Sans, and a full-width illustration with the headline over it. The home page shows
+people saying things in the middle of a day. Illustrations are generated; no page may show an image
+placeholder or prompt.
+
 Earlier decisions still bind: consumers first, three ways in, the relationship graph is core,
 trust is architectural, copy builds trust with AI-agent readers without arrogance, never a bare
 "Sneat", statuses honest, and the reveal effect stays a fail-safe script switchable with
@@ -122,19 +129,19 @@ reference mock and the review's scorecard before deploy; Important findings are 
 
 ### AC: quick-wins-live
 
-Given the current site, when Phase 1 lands, then the nav, hero and CTA bands link primarily to `https://t.me/SneatBot`, `/for-families/` and `/for-work/` list only Live and Beta capabilities without `Source:` text, no `.eyebrow` is monospace or uppercase, and the page ground is `#FFFDF9`.
+Given the current site, when Phase 1 lands, then the nav, hero and CTA bands link primarily to `https://t.me/SneatBot`, `/for-families/` and `/for-work/` list only Live and Beta capabilities without `Source:` text, no `.eyebrow` is monospace or uppercase, and the page ground is white.
 
 ### AC: design-system-tokens
 
-Given the built CSS, when inspected, then it contains the ten palette values from the review's table, references Bricolage Grotesque as `--font-display`, sets consumer body text to 17px, uses monospace only inside `pre`, `code` and terminal captures, and contains no `#6366f1` and no `#5b53f0`.
+Given the built CSS, when inspected, then it contains the sneat.family palette values in `tokens.css`, references Young Serif as `--font-display` and Instrument Sans as `--font-sans`, sets consumer body text to 17px, uses monospace only inside `pre`, `code` and terminal captures, and contains no `#6366f1` and no `#5b53f0`.
 
-### AC: hero-photo-and-placeholders
+### AC: home-illustrations
 
-Given the home page, when it renders, then the hero shows `/img/hero-desk.jpg` (or `.webp`) with a non-empty alt, every other image slot renders `ImagePlaceholder` with its prompt text visible, and every prompt in `src/data/images.ts` appears on exactly one page.
+Given the built site, when it renders, then every home illustration is a `<picture>` with a non-empty alt, both formats at both widths and each file under 350 KB, only the first loads eagerly, and no page contains an image placeholder or an image-generation prompt.
 
 ### AC: home-section-sequence
 
-Given the home page, when it renders, then its `<main>` contains, in order, sections with ids `hero`, `benefits`, `graph`, `confirm`, `use-cases`, `trust`, `ecosystem`, `cta`, no `UiFrame` markup, at most two `.cards`-style grids, and one dark band.
+Given the home page, when it renders, then its `<main>` contains, in order, sections with ids `hero`, `say`, `where`, `next`, `trust`, `cta`; every item in `say` is a `live` Telegram capability, and no item in `next` is `live`.
 
 ### AC: consumer-copy-vocabulary
 

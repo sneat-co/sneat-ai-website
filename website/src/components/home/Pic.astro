@@ -1,0 +1,24 @@
+---
+/** An illustration from public/img/home, in both formats and both widths. */
+interface Props { name: string; alt: string; sizes?: string; eager?: boolean }
+const { name, alt, sizes = '(max-width: 860px) 100vw, 560px', eager = false } = Astro.props;
+const set = (ext: string) => `/img/home/${name}@800.${ext} 800w, /img/home/${name}.${ext} 1344w`;
+---
+<picture>
+  <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+  <img
+    src={`/img/home/${name}.jpg`}
+    srcset={set('jpg')}
+    sizes={sizes}
+    width="1344"
+    height="756"
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+  />
+</picture>
+<style>
+  picture, img { display: block; width: 100%; }
+  img { height: auto; }
+</style>

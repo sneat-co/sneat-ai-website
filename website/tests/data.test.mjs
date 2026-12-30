@@ -5,17 +5,15 @@ import { APPS, appById } from '../src/data/apps.ts';
 import { SKILLS } from '../src/data/skills.ts';
 import { AGENTS } from '../src/data/agents.ts';
 import { MOMENTS } from '../src/data/moments.ts';
-import { HERO_VARIANTS, HERO } from '../src/data/hero.ts';
+import { HOME, TELEGRAM } from '../src/data/home.ts';
 import { CHANNELS } from '../src/data/channels.ts';
-import { IMAGES, PROMPT_SPINE, imageById } from '../src/data/images.ts';
 import * as capabilitiesNs from '../src/data/capabilities.ts';
 import * as appsNs from '../src/data/apps.ts';
 import * as skillsNs from '../src/data/skills.ts';
 import * as agentsNs from '../src/data/agents.ts';
 import * as momentsNs from '../src/data/moments.ts';
-import * as heroNs from '../src/data/hero.ts';
+import * as homeNs from '../src/data/home.ts';
 import * as channelsNs from '../src/data/channels.ts';
-import * as imagesNs from '../src/data/images.ts';
 // site.ts is deliberately excluded: it exports functions (getSite/getChrome),
 // not arrays, and getChrome().brand + .tld are an intentional split — the
 // shared @sneat/astro Header/Footer renders them as one "Sneat.ai" brand
@@ -76,19 +74,24 @@ test('moments cover three audiences and the families list starts with the relati
   }
 });
 
-test('hero variant A is the default and every variant leads with Telegram', () => {
-  assert.equal(HERO.id, 'a');
-  for (const v of HERO_VARIANTS) {
-    assert.equal(v.primary.href, 'https://t.me/SneatBot');
-    assert.ok(v.secondary.href && v.tertiary.href);
-    assert.doesNotMatch(v.headline, FORBIDDEN);
+test('the home page only offers what works, and only promises what does not', () => {
+  assert.equal(TELEGRAM, 'https://t.me/SneatBot');
+  for (const s of HOME.say) {
+    const c = capabilityById(s.capability);
+    assert.equal(c?.status, 'live', `${s.capability} is offered as working`);
+    assert.ok(c.channels.includes('telegram'), `${s.capability} is offered on Telegram`);
+  }
+  for (const n of HOME.next) {
+    const c = capabilityById(n.capability);
+    assert.ok(c, n.capability);
+    assert.notEqual(c.status, 'live', `${n.capability} works now, so it is no longer "yet"`);
   }
 });
 
 const BARE_SNEAT = /\bSneat\b(?![.\s]*(?:Co\.|App\b|Work\b|Club\b|ai\b|apps\b|money\b|dev\b|AI\b|Chat\b|ecosystem\b|platform\b|product\b|products\b|module\b|modules\b|MCP\b|skill\b|skills\b))(?!Bot)/;
 
 test('every string field in src/data/*.ts avoids a bare "Sneat" outside the allowed compound forms', () => {
-  const namespaces = { capabilitiesNs, appsNs, skillsNs, agentsNs, momentsNs, heroNs, channelsNs, imagesNs };
+  const namespaces = { capabilitiesNs, appsNs, skillsNs, agentsNs, momentsNs, homeNs, channelsNs };
   const seen = new Set();
   const walk = (value, path) => {
     if (typeof value === 'string') {
@@ -115,35 +118,4 @@ test('every string field in src/data/*.ts avoids a bare "Sneat" outside the allo
   for (const [nsName, ns] of Object.entries(namespaces)) {
     for (const [exportName, value] of Object.entries(ns)) walk(value, `${nsName}.${exportName}`);
   }
-});
-
-const IMAGE_PAGES = ['/', '/for-families/', '/for-work/', '/for-developers/'];
-
-test('every image slot has a unique id, a known page, an aspect ratio and an alt', () => {
-  assert.ok(IMAGES.length >= 6);
-  assert.ok(unique(IMAGES.map((i) => i.id)));
-  for (const img of IMAGES) {
-    assert.ok(IMAGE_PAGES.includes(img.page), `${img.id} sits on an unknown page: ${img.page}`);
-    assert.match(img.aspect, /^\d+\s*\/\s*\d+$/, `${img.id} has no usable aspect ratio`);
-    assert.ok(img.alt.trim().length > 20, `${img.id} needs a real alt text`);
-    assert.equal(imageById(img.id).id, img.id);
-  }
-});
-
-test('every prompt reuses the locked spine verbatim, so a generated set reads as one shoot', () => {
-  const spineHead = PROMPT_SPINE.split(/\s+/).slice(0, 6).join(' ');
-  for (const img of IMAGES) {
-    assert.ok(img.prompt.trim().length > 0, `${img.id} has an empty prompt`);
-    assert.ok(img.prompt.includes(spineHead), `${img.id} does not open with the prompt spine`);
-    assert.ok(img.prompt.includes(PROMPT_SPINE), `${img.id} varies the spine instead of only the subject clause`);
-    assert.ok(img.prompt.length > PROMPT_SPINE.length + 20, `${img.id} has no subject clause`);
-  }
-});
-
-test('the hero is the only real photograph; the two capture slots forbid generated imagery', () => {
-  const real = IMAGES.filter((i) => i.real).map((i) => i.id);
-  assert.deepEqual(real.sort(), ['home-confirm', 'home-hero']);
-  assert.equal(imageById('home-hero').real, '/img/hero-desk.jpg');
-  assert.match(imageById('developers-terminal').prompt, /never generate code/);
-  assert.match(imageById('home-confirm').prompt, /never draw a user interface/);
 });

@@ -9,7 +9,7 @@ export function getSite(): SiteMeta {
     companyUrl: SITE.companyUrl,
     gaMeasurementId: SITE.gaId,
     favicon: '/favicon.svg',
-    themeColor: '#0f766e',
+    themeColor: '#ffffff',
     ogImageDefault: '/og/default.png',
     appRoutes: ['/chat'],
   };
@@ -19,6 +19,7 @@ export function getChrome(): SiteChrome {
   return {
     brand: SITE.brand,
     tld: SITE.tld,
+    brandHtml: '<img src="/img/sneat-mark.svg" width="28" height="28" alt="" style="vertical-align:-7px;margin-right:10px">sneat<span style="color:var(--color-text-faint)">.ai</span>',
     nav: [
       { href: '/for-families/', label: 'Families' },
       { href: '/for-work/', label: 'Work' },
