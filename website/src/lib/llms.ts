@@ -15,6 +15,8 @@ export function buildLlmsIndex(): string {
     ``,
     `Sneat AI is the AI layer of the Sneat Co. ecosystem (Sneat App for families, Sneat Work for teams, Sneat Club for clubs, Sneat.money brands, Sneat.dev tools). It acts only through typed actions validated by a runtime; the model never accesses storage. Statuses on this site are honest: live, beta, coming soon, roadmap, vision.`,
     ``,
+    `Two ways to use it. Inside an AI you already use: ChatGPT on the web through the hosted MCP server (preview), Claude Desktop and Claude Code through the sneat CLI's local MCP connection (beta), or other coding agents through the sneat skill (beta). Or on its own: @SneatBot on Telegram (live) and Sneat Chat on the web (coming soon).`,
+    ``,
     `## Pages`,
     `- [Home](${U('/')}): consumer-first overview`,
     `- [For families](${U('/for-families/')}): relationship graph, bills, assets, lists, calendar`,

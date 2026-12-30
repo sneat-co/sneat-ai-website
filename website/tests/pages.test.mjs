@@ -197,7 +197,7 @@ test('every home illustration has alt text and both formats at both widths; only
   const home = read('index.html');
   const main = home.slice(home.indexOf('<main'), home.indexOf('</main>'));
   const pictures = [...main.matchAll(/<picture[\s\S]*?<\/picture>/g)].map((m) => m[0]);
-  assert.equal(pictures.length, 8);
+  assert.equal(pictures.length, 9);
   pictures.forEach((p, i) => {
     assert.match(p, /alt="[^"]{30,}"/);
     assert.match(p, i === 0 ? /loading="eager"/ : /loading="lazy"/);
@@ -294,4 +294,11 @@ test('every page follows the device theme and offers the button, except the ligh
   const v2 = read('v2/index.html');
   assert.doesNotMatch(v2, /id="theme-toggle"/);
   assert.match(v2, /dataset\.theme='light'/);
+});
+
+test('home explains both ways to use it, and links each one', () => {
+  const home = read('index.html');
+  const where = home.slice(home.indexOf('id="where"'), home.indexOf('id="next"'));
+  assert.match(where, /Inside the AI you already use[\s\S]*href="\/chatgpt\/"[\s\S]*MCP server[\s\S]*Or on its own[\s\S]*href="https:\/\/t\.me\/SneatBot"/);
+  assert.match(home.slice(home.indexOf('id="hero"'), home.indexOf('id="say"')), /href="#where"/);
 });

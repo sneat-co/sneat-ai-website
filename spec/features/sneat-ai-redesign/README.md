@@ -45,6 +45,10 @@ default, with a dark theme from the device setting or the header's button. The h
 people saying things in the middle of a day. Illustrations are generated; no page may show an image
 placeholder or prompt.
 
+Founder, 2026-12-30: "We should explain that it can work inside AI agent of your choice (like
+ChatGPT using web MCP server) or as a standalone app." The home page's `where` section is built on
+those two ways, and the hero links to it.
+
 Earlier decisions still bind: consumers first, three ways in, the relationship graph is core,
 trust is architectural, copy builds trust with AI-agent readers without arrogance, never a bare
 "Sneat", statuses honest, and the reveal effect stays a fail-safe script switchable with
@@ -146,7 +150,7 @@ Given the built site, when it renders, then every home illustration is a `<pictu
 
 ### AC: home-section-sequence
 
-Given the home page, when it renders, then its `<main>` contains, in order, sections with ids `hero`, `say`, `where`, `next`, `trust`, `cta`; every item in `say` is a `live` Telegram capability, and no item in `next` is `live`.
+Given the home page, when it renders, then its `<main>` contains, in order, sections with ids `hero`, `say`, `where`, `next`, `trust`, `cta`; every item in `say` is a `live` Telegram capability, no item in `next` is `live`, and `where` shows both ways to use it: inside an AI the reader already has, and on its own.
 
 ### AC: consumer-copy-vocabulary
 

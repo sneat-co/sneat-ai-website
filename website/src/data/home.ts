@@ -24,10 +24,27 @@ export const HOME = {
     { capability: 'convo-typed-actions', pic: 'gate', alt: 'Two parents laugh as they swap numbers at a green school gate, one with a toddler in a pushchair', ask: 'Add Jane +353 85 555 0142 to contacts', reply: 'Jane is in your contacts.', title: 'The people you meet don’t get lost', text: 'A friend’s mum, the plumber who actually turned up. Add them at the gate, before the scrap of paper goes through the wash.' },
   ],
   where: [
-    { name: 'Telegram', status: 'live', label: 'Open now', text: 'Message it like anyone else.', href: TELEGRAM },
-    { name: 'ChatGPT', status: 'beta', label: 'Preview', text: 'For Business, Enterprise and Edu. You choose what it may read and what it may change.', href: '/chatgpt/' },
-    { name: 'Your coding agent', status: 'beta', label: 'Beta', text: 'Through the sneat skill. It asks before anything destructive.', href: '/skills/sneat/' },
-    { name: 'Sneat Chat', status: 'soon', label: 'Coming soon', text: 'Every change shown as a card first. Nothing happens until you confirm.', href: '/chat/' },
+    {
+      pic: 'laptop',
+      alt: 'A grandfather chuckles at his laptop by a sunny window while his granddaughter leans on his chair and a cat sleeps on the sill',
+      title: 'Inside the AI you already use',
+      text: 'Keep the AI you like. Connect it once, and it can check your family’s lists and calendar and add to them, right in the same chat.',
+      ways: [
+        { name: 'ChatGPT', status: 'beta', label: 'Preview', text: 'Connects on the web through our MCP server, a standard way to plug tools into an AI. For Business, Enterprise and Edu. You choose what it may read and what it may change.', href: '/chatgpt/' },
+        { name: 'Claude', status: 'beta', label: 'Beta', text: 'In Claude Desktop and Claude Code, through the sneat tool on your computer.', href: 'https://github.com/sneat-co/sneat-cli#connect-an-ai-assistant' },
+        { name: 'Coding agents', status: 'beta', label: 'Beta', text: 'Codex, Cursor, Gemini CLI and others, through the sneat skill. It asks before anything destructive.', href: '/skills/sneat/' },
+      ],
+    },
+    {
+      pic: 'kitchen',
+      alt: 'In a kitchen at dusk, a dad holding a baby packs a lunch box and talks to a phone propped against the fruit bowl while his daughter laughs beside him',
+      title: 'Or on its own',
+      text: 'No other AI needed. Open a chat with Sneat AI and start talking.',
+      ways: [
+        { name: 'Telegram', status: 'live', label: 'Open now', text: 'Message it like anyone else.', href: TELEGRAM },
+        { name: 'Sneat Chat', status: 'soon', label: 'Coming soon', text: 'Our own chat on the web. Every change is shown as a card first, and nothing happens until you confirm.', href: '/chat/' },
+      ],
+    },
   ],
   next: [
     { capability: 'graph-relationship-queries', ask: 'Who can drive Mia’s friends to Saturday’s match?' },

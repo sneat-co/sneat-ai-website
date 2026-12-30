@@ -9,7 +9,7 @@ import Pic from '../components/home/Pic.astro';
 import { SITE } from '../config';
 import { HOME, TELEGRAM } from '../data/home.ts';
 ---
-<BaseLayout title={`${SITE.name} — ${HOME.headline}`} description="Tell Sneat AI the way you would tell a person: milk, a dentist on Tuesday, a new number. It puts each thing where your family will find it.">
+<BaseLayout title={`${SITE.name} — ${HOME.headline}`} description="Tell Sneat AI the way you would tell a person: milk, a dentist on Tuesday, a new number. It puts each thing where your family will find it. Use it on its own, or inside ChatGPT, Claude and other AIs.">
   <main id="main">
     <section id="hero">
       <div class="hero-art"><Pic name="walk" alt="A mum walks her son to school, holding his hand and talking happily into her phone" sizes="100vw" eager /></div>
@@ -22,6 +22,7 @@ import { HOME, TELEGRAM } from '../data/home.ts';
             <a class="btn btn-primary" href={TELEGRAM}>Try it on Telegram</a>
             <a class="btn quiet" href="#say">See what to say</a>
           </p>
+          <p class="hero-ways">Chat with it on its own, or <a class="link" href="#where">use it inside ChatGPT, Claude and other AIs</a>.</p>
         </div>
         <div class="chat" role="group" aria-label="Example conversation">
           {HOME.chat.map((m) => <p class={m.from}><span class="sr-only">{m.from === 'you' ? 'You: ' : 'Sneat AI: '}</span>{m.text}</p>)}
@@ -55,19 +56,26 @@ import { HOME, TELEGRAM } from '../data/home.ts';
     </section>
 
     <section id="where" class="section">
-      <div class="container split">
-        <div>
-          <h2>It comes to where you already are</h2>
-          <dl class="where">
-            {HOME.where.map((w) => (
-              <div>
-                <dt><a href={w.href}>{w.name}</a> <span class={`st ${w.status}`}>{w.label}</span></dt>
-                <dd>{w.text}</dd>
-              </div>
-            ))}
-          </dl>
+      <div class="container">
+        <h2>In your own AI, or on its own</h2>
+        <p class="lead">The same lists and the same calendar either way. Use one, or both.</p>
+        <div class="two-ways">
+          {HOME.where.map((g) => (
+            <div class="way">
+              <div class="art"><Pic name={g.pic} alt={g.alt} /></div>
+              <h3>{g.title}</h3>
+              <p>{g.text}</p>
+              <dl class="where">
+                {g.ways.map((w) => (
+                  <div>
+                    <dt><a href={w.href}>{w.name}</a> <span class={`st ${w.status}`}>{w.label}</span></dt>
+                    <dd>{w.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </div>
-        <div class="art"><Pic name="kitchen" alt="In a kitchen at dusk, a dad holding a baby packs a lunch box and talks to a phone propped against the fruit bowl while his daughter laughs beside him" /></div>
       </div>
     </section>
 
@@ -120,6 +128,7 @@ import { HOME, TELEGRAM } from '../data/home.ts';
   .hero-page { position: relative; margin-top: clamp(-180px, -14vw, -60px); padding: clamp(24px, 4vw, 44px); background: var(--paper); border-radius: 4px 4px 24px 4px; box-shadow: var(--shadow); }
   .time { margin: 0; font-weight: 600; color: var(--rose-deep); }
   .hero-page h1 { margin: 6px 0 0; }
+  .hero-ways { margin: 18px 0 0; font-size: var(--fs-15); }
   .hero-lede { margin: 16px 0 0; font-size: clamp(17px, 1.5vw, 19px); }
 
   .chat { display: flex; flex-direction: column; gap: 10px; padding-top: 36px; }
@@ -147,7 +156,12 @@ import { HOME, TELEGRAM } from '../data/home.ts';
     .talk .talk-art { order: -1; }
   }
 
-  .where { margin: 28px 0 0; }
+  .two-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(28px, 5vw, 64px); margin-top: 40px; }
+  .way h3 { margin: 28px 0 0; font-size: clamp(22px, 2.4vw, 29px); line-height: 1.15; }
+  .way > p { margin: 12px 0 0; }
+  @media (max-width: 860px) { .two-ways { grid-template-columns: minmax(0, 1fr); } }
+
+  .where { margin: 24px 0 0; }
   .where > div { padding: 18px 0; border-top: 1px solid var(--ash); }
   .where dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-family: var(--font-display); font-size: 21px; }
   .where dt a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--ash); }
