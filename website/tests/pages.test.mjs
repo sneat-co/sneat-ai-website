@@ -278,8 +278,22 @@ test('ChatGPT setup is reachable and includes connection and revocation details'
   for (const url of ['https://mcp.sneat.app/mcp', 'https://chatgpt.com/plugins', 'https://auth.sneat.co/mcp/connections']) {
     assert.ok(guide.includes(url), url);
   }
-  assert.match(pageText(guide), /Business, Enterprise and Edu.*preview.*haven’t verified ChatGPT sign-in/);
+  assert.match(pageText(guide), /Business, Enterprise and Edu on the web/);
   assert.match(pageText(guide), /Add custom MCP server.*OAuth.*Read only.*Allow access/);
+});
+
+test('ChatGPT setup describes per-Space permissions and how to enable Contacts on an existing connection', () => {
+  const guide = read('chatgpt/index.html');
+  const text = pageText(guide);
+  assert.match(text, /sign in with the account you use in Sneat App.*sign-in provider or your verified email address and password/);
+  assert.match(text, /General access covers lists, calendar and assets, including notes/);
+  assert.match(text, /preselect Read & write for your Family or Personal Space/);
+  assert.match(text, /Check the Default Space for requests that don’t name a Space/);
+  assert.match(text, /Contacts starts at No access in each Space/);
+  assert.match(text, /Read names to share contact names or Read & edit to also allow updates to first names, last names and nicknames/);
+  assert.match(text, /Disconnect the old connection under Connected assistants\s*\. Reconnect Sneat App from ChatGPT Plugins and choose Read names or Read & edit for Contacts in your Family Space/);
+  assert.match(text, /open the custom connection in ChatGPT Plugins and select Refresh\s*\. Then start a new chat.*“Show my Family contacts”/);
+  assert.match(guide, /href="https:\/\/developers\.openai\.com\/plugins\/deploy\/connect-chatgpt#refresh-metadata"/);
 });
 
 test('ChatGPT step one renders exact copyable values in the instructions', () => {
