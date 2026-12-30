@@ -9,8 +9,7 @@ export function getSite(): SiteMeta {
     companyUrl: SITE.companyUrl,
     gaMeasurementId: SITE.gaId,
     favicon: '/favicon.svg',
-    themeColor: '#ffffff',
-    ogImageDefault: '/og/default.png',
+    ogImageDefault: '/og/default.jpg',
     appRoutes: ['/chat'],
   };
 }

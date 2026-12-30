@@ -49,7 +49,7 @@ Apply review section 8 "Quick wins" items 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 1
 
 ### Task 2: Design system
 
-**Verifies:** sneat-ai-redesign#ac:design-system-tokens
+**Verifies:** sneat-ai-redesign#ac:design-system-tokens, sneat-ai-redesign#ac:dark-theme
 **Depends-On:** 1
 **Status:** planning
 

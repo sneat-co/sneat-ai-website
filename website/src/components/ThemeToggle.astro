@@ -1,0 +1,46 @@
+---
+/**
+ * Auto (device setting) -> Light -> Dark -> Auto, as on sneat.app.
+ *
+ * The shared @sneat/astro Header has no slot for extra controls, so the button
+ * starts in a <template> and the script places it beside the header's CTA.
+ * Without JS there is no button and the device setting applies.
+ */
+const label = { auto: 'Theme: same as your device', light: 'Theme: light', dark: 'Theme: dark' };
+---
+<template id="theme-toggle">
+  <button class="theme-toggle" type="button" aria-label={label.auto} title={label.auto} data-label-auto={label.auto} data-label-light={label.light} data-label-dark={label.dark}>
+    <svg data-icon="auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg data-icon="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+  </button>
+</template>
+<script is:inline>
+  (function () {
+    var KEY = 'theme', order = ['auto', 'light', 'dark'], root = document.documentElement;
+    var end = document.querySelector('.site-header .nav-end');
+    if (!end) return;
+    end.prepend(document.getElementById('theme-toggle').content.cloneNode(true));
+    var btn = end.querySelector('.theme-toggle');
+    function current() { return root.dataset.theme || 'auto'; }
+    function sync() { var l = btn.getAttribute('data-label-' + current()); btn.setAttribute('aria-label', l); btn.title = l; }
+    function apply(t) { if (t === 'light' || t === 'dark') root.dataset.theme = t; else delete root.dataset.theme; sync(); }
+    sync();
+    // Keep other open tabs and back/forward-cache restores in step.
+    window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) apply(e.newValue); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { try { apply(localStorage.getItem(KEY)); } catch (x) {} } });
+    btn.addEventListener('click', function () {
+      var t = order[(order.indexOf(current()) + 1) % order.length];
+      apply(t);
+      try { if (t === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, t); } catch (e) {}
+    });
+  })();
+</script>
+<style is:global>
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ash); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+  .theme-toggle:hover { background: var(--paper-2); }
+  .theme-toggle svg { display: none; width: 18px; height: 18px; }
+  :root:not([data-theme]) .theme-toggle [data-icon='auto'],
+  :root[data-theme='light'] .theme-toggle [data-icon='light'],
+  :root[data-theme='dark'] .theme-toggle [data-icon='dark'] { display: block; }
+</style>
