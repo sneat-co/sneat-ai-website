@@ -1,25 +1,168 @@
 ---
+/**
+ * The home page, in sneat.family's layout (founder, 2026-12-30: "current feels
+ * like corporate boring website. It has no soul in it"): people first, a
+ * full-width picture with the headline over it, and what they say beside them.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/home/Hero.astro';
-import Benefits from '../components/home/Benefits.astro';
-import GraphSection from '../components/home/GraphSection.astro';
-import ConfirmShot from '../components/home/ConfirmShot.astro';
-import UseCases from '../components/home/UseCases.astro';
-import TrustBlock from '../components/home/TrustBlock.astro';
-import Ecosystem from '../components/home/Ecosystem.astro';
-import CtaPhoto from '../components/home/CtaPhoto.astro';
+import Pic from '../components/home/Pic.astro';
 import { SITE } from '../config';
-import { HERO } from '../data/hero.ts';
+import { HOME, TELEGRAM } from '../data/home.ts';
 ---
-<BaseLayout title={`${SITE.name} — ${HERO.headline}`} description={SITE.description} transparentNav>
+<BaseLayout title={`${SITE.name} — ${HOME.headline}`} description="Tell Sneat AI the way you would tell a person: milk, a dentist on Tuesday, a new number. It puts each thing where your family will find it.">
   <main id="main">
-    <Hero />
-    <Benefits />
-    <GraphSection />
-    <ConfirmShot />
-    <UseCases />
-    <TrustBlock />
-    <Ecosystem />
-    <CtaPhoto />
+    <section id="hero">
+      <div class="hero-art"><Pic name="walk" alt="A mum walks her son to school, holding his hand and talking happily into her phone" sizes="100vw" eager /></div>
+      <div class="container hero-in">
+        <div class="hero-page">
+          <p class="time">{HOME.time}</p>
+          <h1>{HOME.headline}</h1>
+          <p class="hero-lede">{HOME.lede}</p>
+          <p class="actions">
+            <a class="btn btn-primary" href={TELEGRAM}>Try it on Telegram</a>
+            <a class="btn quiet" href="#say">See what to say</a>
+          </p>
+        </div>
+        <div class="chat" role="group" aria-label="Example conversation">
+          {HOME.chat.map((m) => <p class={m.from}><span class="sr-only">{m.from === 'you' ? 'You: ' : 'Sneat AI: '}</span>{m.text}</p>)}
+          <small>An example chat, simplified.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="say" class="section band-paper-2">
+      <div class="container">
+        <h2>Three things you can say today</h2>
+        <p class="lead">No commands to learn. All three work on Telegram now.</p>
+        <div class="talks">
+          {HOME.say.map((s) => (
+            <article class="talk">
+              <div class="talk-text">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+              <div class="talk-art">
+                <Pic name={s.pic} alt={s.alt} sizes="(max-width: 860px) 100vw, 680px" />
+                <div class="chat over" role="group" aria-label="Example conversation">
+                  <p class="you"><span class="sr-only">You: </span>{s.ask}</p>
+                  <p class="ai"><span class="sr-only">Sneat AI: </span>{s.reply}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="where" class="section">
+      <div class="container split">
+        <div>
+          <h2>It comes to where you already are</h2>
+          <dl class="where">
+            {HOME.where.map((w) => (
+              <div>
+                <dt><a href={w.href}>{w.name}</a> <span class={`st ${w.status}`}>{w.label}</span></dt>
+                <dd>{w.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="art"><Pic name="kitchen" alt="In a kitchen at dusk, a dad holding a baby packs a lunch box and talks to a phone propped against the fruit bowl while his daughter laughs beside him" /></div>
+      </div>
+    </section>
+
+    <section id="next" class="section band-paper-2">
+      <div class="container split art-first">
+        <div>
+          <h2>What it can’t answer yet</h2>
+          <p class="lead">These are the questions we’re building towards. It will show you how it got each answer.</p>
+          <ul class="asks">{HOME.next.map((n) => <li>“{n.ask}”</li>)}</ul>
+          <p><a class="link" href="/roadmap/">See the roadmap</a></p>
+        </div>
+        <div class="art"><Pic name="car" alt="Two school friends buckled into the back seat laugh together on a grey morning, a football between them" /></div>
+      </div>
+    </section>
+
+    <section id="trust" class="section">
+      <div class="container split">
+        <div>
+          <h2>Your family’s business stays yours</h2>
+          <p class="lead">What you tell it lives in your family’s private area, shared only with the people you choose.</p>
+          <p><a class="link" href="/trust/">How it stays safe</a></p>
+        </div>
+        <div class="art"><Pic name="porch" alt="A grandmother whispers a secret to her granddaughter on a porch bench at dusk, a cat on the step" /></div>
+      </div>
+    </section>
+
+    <section id="cta" class="section band-paper-2 end">
+      <div class="container">
+        <h2>Now look up</h2>
+        <p class="lead">The best thing it can do is give you the match, not the group chat about the match.</p>
+        <p class="actions"><a class="btn btn-primary" href={TELEGRAM}>Try it on Telegram</a></p>
+        <div class="art"><Pic name="match" alt="A mum claps on the touchline, her phone put away, as her small daughter runs at the ball in a green kit" sizes="(max-width: 900px) 100vw, 860px" /></div>
+        <small>The people in these pictures are made up.</small>
+      </div>
+    </section>
   </main>
 </BaseLayout>
+<style>
+  h2 { margin: 0; max-width: 24ch; }
+  p { color: var(--ink-muted); }
+  small { font-size: var(--fs-15); color: var(--color-text-faint); }
+  .lead { margin: 14px 0 0; max-width: 60ch; font-size: 19px; }
+  .link { font-weight: 600; text-underline-offset: 3px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+  .quiet { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ash); }
+  .art { overflow: hidden; border-radius: 22px; box-shadow: var(--shadow); }
+
+  .hero-art :global(img) { height: clamp(280px, 44vw, 640px); object-fit: cover; object-position: 60% 12%; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 32px clamp(24px, 5vw, 72px); align-items: end; padding-bottom: clamp(40px, 6vw, 72px); }
+  .hero-page { position: relative; margin-top: clamp(-180px, -14vw, -60px); padding: clamp(24px, 4vw, 44px); background: var(--paper); border-radius: 4px 4px 24px 4px; box-shadow: var(--shadow); }
+  .time { margin: 0; font-weight: 600; color: var(--rose-deep); }
+  .hero-page h1 { margin: 6px 0 0; }
+  .hero-lede { margin: 16px 0 0; font-size: clamp(17px, 1.5vw, 19px); }
+
+  .chat { display: flex; flex-direction: column; gap: 10px; padding-top: 36px; }
+  .chat p { margin: 0; max-width: 86%; padding: 10px 16px; }
+  .chat .you { align-self: flex-end; border-radius: 18px 18px 4px 18px; background: var(--rose); color: var(--paper); }
+  .chat .ai { align-self: flex-start; border-radius: 18px 18px 18px 4px; background: #ece5f3; color: var(--ink); }
+  @media (max-width: 900px) { .hero-in { grid-template-columns: minmax(0, 1fr); } .chat { padding-top: 0; } }
+
+  .talks { display: grid; gap: clamp(48px, 6vw, 80px); margin-top: 40px; }
+  /* Text first in the DOM, so each picture sits under its own heading. */
+  .talk { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px clamp(20px, 4vw, 56px); align-items: center; }
+  .talk:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .talk:nth-child(odd) .talk-art { order: -1; }
+  .talk h3 { margin: 0; font-size: clamp(22px, 2.4vw, 29px); line-height: 1.15; }
+  .talk-text p { margin: 12px 0 0; }
+  .talk-art :global(img) { border-radius: 22px; box-shadow: var(--shadow); }
+  .chat.over { position: relative; margin: -34px clamp(14px, 3vw, 32px) 0; padding-top: 0; gap: 8px; }
+  .over .you { font-size: 19px; box-shadow: 0 10px 24px rgba(31, 35, 51, .18); }
+  .over .ai { background: var(--paper); box-shadow: 0 10px 24px rgba(31, 35, 51, .12); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(28px, 5vw, 64px); align-items: center; }
+  @media (min-width: 861px) { .art-first .art { order: -1; } }
+  @media (max-width: 860px) {
+    .split, .talk, .talk:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+    .talk .talk-art { order: -1; }
+  }
+
+  .where { margin: 28px 0 0; }
+  .where > div { padding: 18px 0; border-top: 1px solid var(--ash); }
+  .where dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-family: var(--font-display); font-size: 21px; }
+  .where dt a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--ash); }
+  .where dd { margin: 4px 0 0; color: var(--ink-muted); }
+  .st { font-family: var(--font-sans); font-size: var(--fs-15); font-weight: 600; color: var(--ink-muted); }
+  .st.live { color: var(--live); }
+  .st.beta { color: #7a5210; }
+
+  .asks { list-style: none; margin: 24px 0 0; padding: 0; }
+  .asks li { padding: 16px 0; border-top: 1px solid var(--ash); font-family: var(--font-display); font-size: 21px; line-height: 1.35; }
+
+  /* The shared footer keeps a gap above itself; close it so the two lilac bands meet. */
+  .end { margin-bottom: calc(-1 * var(--space-5)); text-align: center; }
+  .end h2, .end .lead { margin-inline: auto; }
+  .end .lead { max-width: 44ch; }
+  .end .actions { justify-content: center; }
+  .end .art { max-width: 860px; margin: 40px auto 16px; }
+</style>

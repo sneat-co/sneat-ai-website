@@ -32,19 +32,20 @@ function builtCss() {
 }
 
 const PALETTE = {
-  ink: '#0f1a18',
-  'ink muted': '#4a5c58',
-  paper: '#fffdf9',
-  'paper 2': '#f6f1e8',
-  teal: '#0f766e',
-  'teal deep': '#0b4f4a',
-  'teal wash': '#e3f0ec',
+  ink: '#1f2333',
+  'ink muted': '#545a6e',
+  'paper 2': '#f6f2fa',
+  rose: '#c8405a',
+  'rose deep': '#a8314a',
+  'rose wash': '#f8dde3',
   sun: '#e9a23b',
-  'sun wash': '#fbefd9',
-  ash: '#ded8cd',
+  'sun wash': '#fbe8c4',
+  live: '#24603a',
+  'live wash': '#d7ecd9',
+  ash: '#d9d2e4',
 };
 
-test('built CSS carries all ten palette values from the design review table', () => {
+test('built CSS carries every value of the sneat.family palette', () => {
   const css = builtCss().toLowerCase();
   for (const [role, hex] of Object.entries(PALETTE)) {
     assert.ok(css.includes(hex), `palette value missing from built CSS: ${role} ${hex}`);
@@ -53,17 +54,17 @@ test('built CSS carries all ten palette values from the design review table', ()
 
 test('built CSS contains none of the retired colours', () => {
   const css = builtCss();
-  for (const retired of ['#6366f1', '#5b53f0', '#07110f', '#d97706', '#fdf1dc']) {
+  for (const retired of ['#6366f1', '#5b53f0', '#07110f', '#d97706', '#fdf1dc', '#fffdf9', '#0f766e', '#0b4f4a']) {
     assert.doesNotMatch(css, new RegExp(retired, 'i'), `retired colour still in built CSS: ${retired}`);
   }
 });
 
-test('the display face is Bricolage Grotesque and the accent face is Caveat', () => {
+test('the display face is Young Serif over Instrument Sans, and no heading fakes a bold', () => {
   const css = builtCss();
-  assert.match(css, /Bricolage Grotesque/i, 'display face missing');
-  assert.match(css, /--font-display:\s*'?"?Bricolage Grotesque/i, '--font-display is not Bricolage Grotesque');
-  assert.match(css, /Caveat/i, 'accent handwriting face missing');
-  assert.doesNotMatch(css, /Manrope/i, 'the retired Manrope display face is still bundled');
+  assert.match(css, /--font-display:\s*'?"?Young Serif/i, '--font-display is not Young Serif');
+  assert.match(css, /--font-sans:\s*'?"?Instrument Sans/i, '--font-sans is not Instrument Sans');
+  assert.match(css.replace(/\s+/g, ''), /h1,h2,h3\{[^}]*font-weight:400/);
+  assert.doesNotMatch(css, /Bricolage|Caveat|Manrope/i, 'a retired face is still bundled');
 });
 
 test('body text is set at 17px', () => {
@@ -109,19 +110,9 @@ test('the @sneat/astro chrome keeps the contract spacing, and the site never res
   assert.match(css, /padding-block:var\(--space-4\)var\(--space-2\)/, "the footer's padding no longer resolves through --space-4/--space-2");
 });
 
-test('the image placeholder is a labelled group, so its prompt and alt stay readable to a screen reader', () => {
-  const html = readFileSync(new URL('../src/components/ImagePlaceholder.astro', import.meta.url), 'utf8');
-  assert.match(html, /role="group"/, 'ImagePlaceholder is not role="group"');
-  assert.doesNotMatch(html, /role="img"/, 'role="img" hides the visible prompt and alt text from assistive tech');
-  assert.match(html, /aria-label="Image placeholder"/, 'ImagePlaceholder has no group label');
-});
-
-test('shadows are warm-tinted, never neutral grey', () => {
+test('shadows are tinted with the ink, never neutral grey', () => {
   const css = builtCss().replace(/\s+/g, '');
-  // The bundler may keep rgba() or minify it to an 8-digit hex; accept both,
-  // and assert the tint is the warm ink (30,24,16 / #1e1810), never grey.
-  assert.match(css, /--shadow:018px40px-22px(rgba\(30,24,16,\.?0?28\)|#1e181047)/i, '--shadow is not the warm 18/40/-22 shadow');
-  assert.match(css, /--shadow-sm:02px10px(rgba\(30,24,16,\.?0?10?\)|#1e18101a)/i, '--shadow-sm is not the warm small shadow');
+  assert.match(css, /--shadow:024px60px(rgba\(31,35,51,0?\.16\)|#1f233329)/i, '--shadow is not the sneat.family shadow');
 });
 
 // Strip @font-face and @keyframes blocks: they declare families and frames,

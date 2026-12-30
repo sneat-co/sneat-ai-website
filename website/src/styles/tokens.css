@@ -1,23 +1,21 @@
-/* sneat.ai design system — the ten-value palette from the design review's
-   colour table, plus the type, spacing, shadow and geometry scales it names.
-   Everything else in the site (and every @sneat/astro component, via the
-   contract mapping at the bottom of this block) resolves back to these ten
-   values. No other colour is allowed outside the code-block trio. */
+/* sneat.ai design system — the sneat.family look (founder, 2026-12-30): white
+   pages, ink, a sunset-rose accent, soft lilac bands, Young Serif over
+   Instrument Sans. Everything else in the site, and every @sneat/astro
+   component via the contract mapping at the bottom of this block, resolves
+   back to these values. No dark grounds. */
 :root {
-  /* ---- Palette: the review's table, verbatim ---- */
-  --ink: #0F1A18;        /* headlines and body */
-  --ink-muted: #4A5C58;  /* ledes, secondary, eyebrows */
-  --paper: #FFFDF9;      /* the page ground — warm white, never #fff */
-  --paper-2: #F6F1E8;    /* alternating band — a visible warm cream */
-  --teal: #0F766E;       /* brand: primary buttons, links, logo dot */
-  --teal-deep: #0B4F4A;  /* hover and the one dark band per page */
-  --teal-wash: #E3F0EC;  /* tints only */
-  --sun: #E9A23B;        /* the warm accent — 5% of a page, on consent */
-  --sun-wash: #FBEFD9;   /* the confirm card's ground */
-  --ash: #DED8CD;        /* warm hairlines */
-  /* Paper's own channels, so a gradient can fade the page ground to nothing
-     without inventing an eleventh colour or interpolating through grey. */
-  --paper-rgb: 255 253 249;
+  --ink: #1f2333;        /* headlines and body */
+  --ink-muted: #545a6e;  /* ledes, secondary */
+  --paper: #ffffff;      /* the page ground */
+  --paper-2: #f6f2fa;    /* lilac band */
+  --rose: #c8405a;       /* primary buttons */
+  --rose-deep: #a8314a;  /* hover, links */
+  --rose-wash: #f8dde3;  /* tints only */
+  --sun: #e9a23b;        /* beta, never body text */
+  --sun-wash: #fbe8c4;
+  --live: #24603a;       /* "it works today", and nothing else */
+  --live-wash: #d7ecd9;
+  --ash: #d9d2e4;        /* hairlines */
 
   /* Code blocks and terminal captures keep their own dark trio: they are
      quoted machine output, not part of the page's warm surface language. */
@@ -26,10 +24,9 @@
   --code-border: #1f3532;
 
   /* ---- Type ---- */
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: var(--font-sans);
-  --font-hand: 'Caveat', 'Segoe Script', cursive;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Scale: 64 / 44 / 30 / 22 / 17 / 15 / 13. Two hero-scale steps so one
@@ -76,9 +73,9 @@
   --radius: 18px;
   --radius-sm: 10px;
   --radius-pill: 999px;
-  /* Warm-tinted, agreeing with an upper-left light. Never neutral grey. */
-  --shadow: 0 18px 40px -22px rgba(30, 24, 16, .28);
-  --shadow-sm: 0 2px 10px rgba(30, 24, 16, .10);
+  /* Ink-tinted, as on sneat.family. */
+  --shadow: 0 24px 60px rgba(31, 35, 51, .16);
+  --shadow-sm: 0 2px 8px rgba(31, 35, 51, .07);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --maxw: 1200px;
@@ -95,13 +92,11 @@
 
   --color-text: var(--ink);
   --color-text-muted: var(--ink-muted);
-  /* #5F6D69 measures 5.33:1 against --paper (#FFFDF9), clearing WCAG AA's
-     4.5:1 body-text floor; the prior color-mix landed under 4:1. */
-  --color-text-faint: #5F6D69;
+  --color-text-faint: #5d6377; /* 5.6:1 on --paper-2 */
 
-  --color-accent: var(--teal);
-  --color-accent-strong: var(--teal-deep);
-  --color-accent-soft: var(--teal-wash);
+  --color-accent: var(--rose);
+  --color-accent-strong: var(--rose-deep);
+  --color-accent-soft: var(--rose-wash);
   --color-accent-text: var(--paper);
   --color-danger: color-mix(in srgb, var(--sun) 55%, var(--ink));
 }

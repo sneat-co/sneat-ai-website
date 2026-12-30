@@ -9,8 +9,8 @@ const { status } = Astro.props;
   /* Body font, never monospace: mono belongs to code and terminal output. */
   .status { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-sans); font-size: var(--fs-13); font-weight: 600; letter-spacing: 0; padding: 0.2rem 0.6rem 0.2rem 0.45rem; border-radius: var(--radius-pill); background: var(--pill-bg, var(--paper-2)); color: var(--pill-fg, var(--ink-muted)); white-space: nowrap; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pill-dot, currentColor); }
-  /* Five statuses, three hues: teal, sun and ash. No indigo, no five-colour zoo. */
-  .status--live { --pill-bg: var(--teal-wash); --pill-fg: var(--teal-deep); --pill-dot: var(--teal); }
+  /* Five statuses, three hues: green, sun and ash. No indigo, no five-colour zoo. */
+  .status--live { --pill-bg: var(--live-wash); --pill-fg: var(--live); --pill-dot: var(--live); }
   .status--beta { --pill-bg: var(--sun-wash); --pill-fg: color-mix(in srgb, var(--sun) 45%, var(--ink)); --pill-dot: var(--sun); }
   .status--coming-soon { --pill-bg: var(--paper-2); --pill-fg: var(--ink-muted); --pill-dot: var(--sun); }
   .status--roadmap { --pill-bg: var(--paper-2); --pill-fg: var(--color-text-faint); --pill-dot: var(--ash); }

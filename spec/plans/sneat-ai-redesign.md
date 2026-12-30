@@ -57,7 +57,7 @@ Implement review section 7 Typography, Colour and light, Layout rhythm, Motion i
 
 ### Task 3: Hero photo and graph illustration
 
-**Verifies:** sneat-ai-redesign#ac:hero-photo-and-placeholders
+**Verifies:** sneat-ai-redesign#ac:home-illustrations
 **Depends-On:** 2
 **Status:** planning
 
