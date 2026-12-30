@@ -1,9 +1,10 @@
 /**
  * Every image slot on sneat.ai, in one list.
  *
- * The site has one real photograph (the hero). Every other slot renders an
- * `ImagePlaceholder` showing the generation prompt in full, so the prompts
- * are reviewable on the page itself rather than buried in a brief.
+ * The site has one real photograph (the hero). The other slots are planned,
+ * not mounted: a prompt is a brief for us and never belongs on a public page
+ * (`tests/pages.test.mjs` fails the build if one appears). The home page's
+ * closing illustration is not in this set; it lives in `CtaPhoto.astro`.
  *
  * The prompt recipe is locked: one spine sentence, reused verbatim for every
  * frame, and only the subject clause varies. That is what keeps a generated
@@ -45,15 +46,6 @@ export const IMAGES: ImageSlot[] = [
     alt: 'The confirm card in Sneat Chat: three messages proposed, nothing sent yet, with Confirm, Edit and Cancel',
     prompt: prompt(
       'not generated — a real screenshot of the confirm card captured from Sneat Chat, cropped tight with no window chrome; never draw a user interface',
-    ),
-  },
-  {
-    id: 'home-cta',
-    page: '/',
-    aspect: '21/9',
-    alt: 'An evening kitchen counter with a phone face down beside car keys and a half-read letter',
-    prompt: prompt(
-      'an evening kitchen counter under one warm lamp, a phone face down beside car keys, a half-read letter and a cooling mug, the room quiet after dinner',
     ),
   },
   {
