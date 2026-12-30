@@ -7,6 +7,7 @@ import SneatBaseLayout from '@sneat/astro/layouts/BaseLayout.astro';
 import { i18n } from '../i18n/config';
 import { getSite, getChrome } from '../data/site';
 import RevealScript from '../components/RevealScript.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title: string;
@@ -14,9 +15,11 @@ interface Props {
   transparentNav?: boolean;
   noindex?: boolean;
   ogImage?: string;
+  /** The page draws its own light colours (/v2/): no dark theme, no button. */
+  lightOnly?: boolean;
   jsonld?: Record<string, unknown>[];
 }
-const { title, description, transparentNav = false, noindex = false, ogImage, jsonld = [] } = Astro.props;
+const { title, description, transparentNav = false, noindex = false, lightOnly = false, ogImage, jsonld = [] } = Astro.props;
 const site = getSite();
 const siteJsonld = [
   { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Sneat AI', applicationCategory: 'ProductivityApplication', operatingSystem: 'Web, macOS, Linux', url: 'https://sneat.ai', description: site.description, offers: { '@type': 'Offer', price: '0' }, publisher: { '@type': 'Organization', name: 'Sneat Co.', url: 'https://sneat.co' } },
@@ -36,7 +39,15 @@ const siteJsonld = [
   jsonld={[...siteJsonld, ...jsonld]}
   langSwitcher={false}
 >
-  <slot name="head" slot="head" />
+  <Fragment slot="head">
+    <meta name="theme-color" content="#ffffff" media={lightOnly ? undefined : '(prefers-color-scheme: light)'} />
+    {!lightOnly && <meta name="theme-color" content="#17131f" media="(prefers-color-scheme: dark)" />}
+    {/* A saved choice, before first paint. The button is ThemeToggle.astro. */}
+    {lightOnly
+      ? <script is:inline>document.documentElement.dataset.theme='light';</script>
+      : <script is:inline>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>}
+    <slot name="head" />
+  </Fragment>
   <slot />
-  <Fragment slot="scripts"><RevealScript /><slot name="scripts" /></Fragment>
+  <Fragment slot="scripts">{!lightOnly && <ThemeToggle />}<RevealScript /><slot name="scripts" /></Fragment>
 </SneatBaseLayout>

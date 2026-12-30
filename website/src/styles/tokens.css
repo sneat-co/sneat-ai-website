@@ -2,17 +2,22 @@
    pages, ink, a sunset-rose accent, soft lilac bands, Young Serif over
    Instrument Sans. Everything else in the site, and every @sneat/astro
    component via the contract mapping at the bottom of this block, resolves
-   back to these values. No dark grounds. */
+   back to these values. Light by default, dark from the device setting or the
+   header's theme button (html[data-theme]). No dark grounds in the light theme. */
 :root {
+  color-scheme: light dark;
   --ink: #1f2333;        /* headlines and body */
   --ink-muted: #545a6e;  /* ledes, secondary */
   --paper: #ffffff;      /* the page ground */
   --paper-2: #f6f2fa;    /* lilac band */
+  --paper-3: #ece5f3;    /* a reply on a white page */
+  --bubble: #ffffff;     /* a reply on a lilac band */
   --rose: #c8405a;       /* primary buttons */
   --rose-deep: #a8314a;  /* hover, links */
   --rose-wash: #f8dde3;  /* tints only */
   --sun: #e9a23b;        /* beta, never body text */
   --sun-wash: #fbe8c4;
+  --sun-ink: #7a5210;    /* beta, as text */
   --live: #24603a;       /* "it works today", and nothing else */
   --live-wash: #d7ecd9;
   --ash: #d9d2e4;        /* hairlines */
@@ -100,6 +105,53 @@
   --color-accent-text: var(--paper);
   --color-danger: color-mix(in srgb, var(--sun) 55%, var(--ink));
 }
+
+/* Dark: from the device setting unless the reader chose light, or when they
+   chose dark. Same values as sneat.app. Both blocks must match (tests/design-system). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ink: #f3eef8;
+    --ink-muted: #c3bad0;
+    --paper: #17131f;
+    --paper-2: #201a2b;
+    --paper-3: #2b2338;
+    --bubble: #2b2338;
+    --rose: #f07b8f;
+    --rose-deep: #f7a3b2;
+    --rose-wash: #4a2530;
+    --sun: #f0c87a;
+    --sun-wash: #3d2f12;
+    --sun-ink: #f0c87a;
+    --live: #a6dcb0;
+    --live-wash: #1f3a28;
+    --ash: #3a3149;
+    --shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, .4);
+    --color-text-faint: #a69db4;
+  }
+}
+:root[data-theme='dark'] {
+  --ink: #f3eef8;
+  --ink-muted: #c3bad0;
+  --paper: #17131f;
+  --paper-2: #201a2b;
+  --paper-3: #2b2338;
+  --bubble: #2b2338;
+  --rose: #f07b8f;
+  --rose-deep: #f7a3b2;
+  --rose-wash: #4a2530;
+  --sun: #f0c87a;
+  --sun-wash: #3d2f12;
+  --sun-ink: #f0c87a;
+  --live: #a6dcb0;
+  --live-wash: #1f3a28;
+  --ash: #3a3149;
+  --shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .4);
+  --color-text-faint: #a69db4;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 @media (max-width: 720px) {
   :root {

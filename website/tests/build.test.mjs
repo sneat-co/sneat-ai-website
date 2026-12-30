@@ -12,13 +12,15 @@ test('astro build produced the home and 404 pages', () => {
 });
 
 test('the default OG image is built and is 1200x630', () => {
-  const ogUrl = new URL('og/default.png', dist);
-  assert.ok(existsSync(ogUrl), 'dist/og/default.png missing — run pnpm build:site first');
+  const ogUrl = new URL('og/default.jpg', dist);
+  assert.ok(existsSync(ogUrl), 'dist/og/default.jpg missing — run pnpm build:site first');
   const buf = readFileSync(ogUrl);
-  // PNG IHDR chunk: bytes 0-7 signature, 8-11 chunk length, 12-15 "IHDR",
-  // 16-19 width, 20-23 height (both big-endian uint32).
-  const width = buf.readUInt32BE(16);
-  const height = buf.readUInt32BE(20);
+  // JPEG: walk the segments to the frame header (SOF0-SOF2), which holds
+  // height then width, both big-endian uint16.
+  let at = 2;
+  while (buf[at + 1] < 0xc0 || buf[at + 1] > 0xc2) at += 2 + buf.readUInt16BE(at + 2);
+  const height = buf.readUInt16BE(at + 5);
+  const width = buf.readUInt16BE(at + 7);
   assert.equal(width, 1200);
   assert.equal(height, 630);
 });

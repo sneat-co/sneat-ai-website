@@ -40,7 +40,8 @@ Founder decisions (2026-09-07, verbatim):
 Founder decision, 2026-12-30, replacing decisions 1, 3 and 4 above for the website (the chat is
 unchanged): "current feels like corporate boring website. It has no soul in it" and "chat on the
 go". sneat.ai takes sneat.family's look: white pages, soft lilac bands, a rose accent, Young Serif
-over Instrument Sans, and a full-width illustration with the headline over it. The home page shows
+over Instrument Sans, and a full-width illustration with the headline over it. It is light by
+default, with a dark theme from the device setting or the header's button. The home page shows
 people saying things in the middle of a day. Illustrations are generated; no page may show an image
 placeholder or prompt.
 
@@ -134,6 +135,10 @@ Given the current site, when Phase 1 lands, then the nav, hero and CTA bands lin
 ### AC: design-system-tokens
 
 Given the built CSS, when inspected, then it contains the sneat.family palette values in `tokens.css`, references Young Serif as `--font-display` and Instrument Sans as `--font-sans`, sets consumer body text to 17px, uses monospace only inside `pre`, `code` and terminal captures, and contains no `#6366f1` and no `#5b53f0`.
+
+### AC: dark-theme
+
+Given any built page except `/v2/`, when the device prefers dark or the reader picks dark with the header button, then the page uses the dark palette with every text pair at 4.5:1 or better, and a picked theme survives a reload; with scripting off, the device setting applies and no button shows.
 
 ### AC: home-illustrations
 

@@ -177,3 +177,15 @@ test('cards and tiles never lift on hover; only the button micro-lift survives',
     assert.match(selector, /\.btn|button|\.signin/, `hover lift outside the button policy: "${selector.trim()}"`);
   }
 });
+
+test('the dark theme is the same from the device setting and from the button', () => {
+  const css = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8');
+  const vars = (selector) => {
+    const at = css.indexOf(selector);
+    assert.ok(at > 0, `${selector} is missing`);
+    return [...css.slice(at, css.indexOf('}', at)).matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => `${m[1]}: ${m[2]}`);
+  };
+  const device = vars(":root:not([data-theme='light']) {");
+  assert.ok(device.length > 10);
+  assert.deepEqual(vars(":root[data-theme='dark'] {"), device);
+});

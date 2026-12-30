@@ -284,3 +284,14 @@ test('ChatGPT step one renders exact copyable values in the instructions', () =>
   }
   assert.match(step, /role="status"/);
 });
+
+test('every page follows the device theme and offers the button, except the light-only v2 page', () => {
+  for (const f of ['index.html', 'trust/index.html', 'skills/index.html']) {
+    const html = read(f);
+    assert.match(html, /<template id="theme-toggle">/, f);
+    assert.equal([...html.matchAll(/<meta name="theme-color"/g)].length, 2, f);
+  }
+  const v2 = read('v2/index.html');
+  assert.doesNotMatch(v2, /id="theme-toggle"/);
+  assert.match(v2, /dataset\.theme='light'/);
+});
