@@ -1,8 +1,11 @@
 ---
 // Keep control names easy to spot when switching between tabs.
 const labels = (text: string) =>
-  text.split(/(Add custom MCP server|Create as a plugin|Read only|Read & write|Allow access|No access|OAuth|@)/g);
+  text.split(/(ChatGPT Plugins|Add custom MCP server|Create as a plugin|Read only|Read & write|Allow access|No access|Connection|OAuth|@|\{pluginName\}|\{serverUrl\})/g);
 import BaseLayout from '../layouts/BaseLayout.astro';
+const pluginName = 'Sneat App';
+const serverUrl = 'https://mcp.sneat.app/mcp';
+const pluginsUrl = 'https://chatgpt.com/plugins';
 const t = {
   "title": "Add Sneat App to ChatGPT",
   "description": "Ask what’s on the family calendar, check a shopping list or look up a car’s insurance date. You choose which Spaces ChatGPT can use.",
@@ -20,7 +23,7 @@ const t = {
   "plans": "On Business, you must be an owner or admin. On Enterprise or Edu, an admin can also grant you permission. If the option is missing, ask your admin. Check your organization’s policy before sharing family or personal data.",
   "help": "Check OpenAI’s requirements",
   "add": "Create a plugin",
-  "start": "In ChatGPT Plugins, select + and choose Add custom MCP server. Name it Sneat App. Under Connection, paste the server URL, including /mcp, and choose OAuth.",
+  "start": "In ChatGPT Plugins, select + and choose Add custom MCP server. Name it {pluginName}. Under Connection, paste the server URL {serverUrl} and choose OAuth.",
   "confirm": "Read the risk warning. If you agree, tick the box and select Create as a plugin. Review the tools and install the plugin.",
   "connect": "Choose what to share",
   "account": "When Sneat App opens auth.sneat.co, choose the Google account you use for Sneat App. Choose Read only for your Family Space, or for Personal if you want your own calendar. ChatGPT can read lists, events and assets in each connected Space, including their notes. Use No access for other Spaces.",
@@ -33,6 +36,10 @@ const t = {
   "manage": "Connected assistants",
   "disconnect": "Choose Disconnect to stop future access. Information already shared in chats stays there."
 };
+const inlineValues = new Map([
+  ['{pluginName}', { id: 'mcp-plugin-name', value: pluginName, label: 'Copy plugin name', copied: 'Plugin name copied.' }],
+  ['{serverUrl}', { id: 'mcp-server-url', value: serverUrl, label: 'Copy server URL', copied: 'Server URL copied.' }],
+]);
 ---
 <BaseLayout title={t.title} description={t.preview}>
 <main id="main">
@@ -43,19 +50,19 @@ const t = {
     <p class="preview">{t.preview}</p>
   </header>
   <div class="columns">
-    <aside aria-labelledby="settings">
+    <aside aria-labelledby="settings" data-copy-group>
       <h2 id="settings">{t.details}</h2>
       <dl>
-        <div><dt>{t.name}</dt><dd>Sneat App</dd></div>
+        <div><dt>{t.name}</dt><dd>{pluginName}</dd></div>
         <div><dt>{t.auth}</dt><dd>OAuth</dd></div>
       </dl>
       <label for="mcp-url">{t.server}</label>
       <div class="address">
-        <input id="mcp-url" readonly value="https://mcp.sneat.app/mcp" spellcheck="false" />
-        <button type="button" data-copy-url data-success={t.copied} data-failure={t.manual} hidden>{t.copy}</button>
+        <input id="mcp-url" readonly value={serverUrl} spellcheck="false" />
+        <button type="button" data-copy-target="mcp-url" data-success={t.copied} data-failure={t.manual} hidden>{t.copy}</button>
       </div>
       <p class="feedback" role="status"></p>
-      <a class="btn btn-primary" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-primary" href={pluginsUrl} target="_blank" rel="noopener noreferrer">
         {t.plugins} <span aria-hidden="true">↗</span>
       </a>
     </aside>
@@ -63,10 +70,32 @@ const t = {
       <h2>{t.access}</h2>
       <p>{t.plans} <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">{t.help}</a></p>
       <ol>
-        <li>
+        <li data-copy-group>
           <h2>{t.add}</h2>
-          <p>{labels(t.start).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+          <p>{labels(t.start).map((part, i) => {
+            if (part === 'ChatGPT Plugins') {
+              return <a href={pluginsUrl} target="_blank" rel="noopener noreferrer">{part}</a>;
+            }
+            const copy = inlineValues.get(part);
+            return copy ? (
+              <span class="inline-value"><code id={copy.id}>{copy.value}</code><button
+                type="button"
+                class="inline-copy"
+                aria-label={copy.label}
+                title={copy.label}
+                data-copy-target={copy.id}
+                data-success={copy.copied}
+                data-failure="Selected. Copy it manually."
+                hidden
+              ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="copy-icon" x="8" y="8" width="12" height="12" rx="2" />
+                <path class="copy-icon" d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                <path class="check-icon" d="m5 12 4 4L19 6" />
+              </svg></button></span>
+            ) : i % 2 ? <strong>{part}</strong> : part;
+          })}</p>
           <p>{labels(t.confirm).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+          <p class="feedback inline-feedback" role="status"></p>
         </li>
         <li>
           <h2>{t.connect}</h2>
@@ -91,22 +120,45 @@ const t = {
 </BaseLayout>
 <script>
   const field = document.querySelector<HTMLInputElement>('#mcp-url');
-  const copy = document.querySelector<HTMLButtonElement>('[data-copy-url]');
-  const feedback = document.querySelector<HTMLElement>('.guide .feedback');
-  if (field && copy && feedback) {
-    field.addEventListener('click', () => field.select());
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-      feedback.textContent = '';
-      try {
-        await navigator.clipboard.writeText(field.value);
-        feedback.textContent = copy.dataset.success ?? '';
-      } catch {
-        field.focus();
-        field.select();
-        feedback.textContent = copy.dataset.failure ?? '';
-      }
-    });
+  field?.addEventListener('click', () => field.select());
+
+  for (const group of document.querySelectorAll('[data-copy-group]')) {
+    const feedback = group.querySelector('[role="status"]');
+    if (!feedback) continue;
+
+    let latest = 0;
+    for (const button of group.querySelectorAll<HTMLButtonElement>('[data-copy-target]')) {
+      const target = document.getElementById(button.dataset.copyTarget ?? '');
+      if (!target) continue;
+
+      button.addEventListener('click', async () => {
+        const attempt = ++latest;
+        group.querySelector('[data-copied]')?.removeAttribute('data-copied');
+        feedback.textContent = '';
+        const value = target instanceof HTMLInputElement ? target.value : target.textContent ?? '';
+
+        try {
+          await navigator.clipboard.writeText(value);
+          if (attempt !== latest) return;
+          button.setAttribute('data-copied', '');
+          feedback.textContent = button.dataset.success ?? '';
+        } catch {
+          if (attempt !== latest) return;
+          if (target instanceof HTMLInputElement) {
+            target.focus();
+            target.select();
+          } else {
+            const range = document.createRange();
+            range.selectNodeContents(target);
+            const selection = window.getSelection();
+            selection?.removeAllRanges();
+            selection?.addRange(range);
+          }
+          feedback.textContent = button.dataset.failure ?? '';
+        }
+      });
+      button.hidden = false;
+    }
   }
 </script>
 
@@ -129,8 +181,38 @@ const t = {
   .address { margin-top: 0.4rem; display: flex; gap: 0.25rem; align-items: center; flex-wrap: wrap; padding: 0.3rem; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 0.8rem; }
   input, button { font: inherit; background: transparent; color: inherit; border: 0; }
   input { flex: 1 1 13.5rem; min-width: 0; padding: 0.45rem; font-size: 1rem; }
-  button { flex: 1 0 auto; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--color-accent-strong); padding: 0.65rem; border-radius: 0.55rem; background: var(--color-accent-soft); }
+  .address button { flex: 1 0 auto; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--color-accent-strong); padding: 0.65rem; border-radius: 0.55rem; background: var(--color-accent-soft); }
+  .inline-value {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    gap: 0.28em;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding-inline: 0.42em 0.13em;
+    border: 1px solid var(--color-border);
+    border-radius: 0.4em;
+    background: var(--color-bg-2);
+  }
+  .inline-value code { min-width: 0; font-size: 0.85em; line-height: 1.4; overflow-wrap: anywhere; }
+  .inline-copy {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.3rem;
+    color: var(--color-accent-strong);
+    cursor: pointer;
+  }
+  .inline-copy[hidden] { visibility: hidden; }
+  .inline-copy:hover, .inline-copy[data-copied] { background: var(--color-accent-soft); }
+  .inline-copy:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  .check-icon, [data-copied] .copy-icon { display: none; }
+  [data-copied] .check-icon { display: initial; }
   .feedback { font-size: 0.94rem; margin: 0; color: var(--color-accent-strong); }
+  .inline-feedback { position: absolute; inset-inline: 3rem 0; bottom: 0.15rem; font-size: 0.84rem; }
   .btn { margin-top: 1.3rem; box-sizing: border-box; max-width: 100%; justify-content: center; }
   ol { padding: 0; margin: 1.6rem 0; list-style: none; counter-reset: stage; }
   li { border-top: 1px solid var(--color-border); padding: 1.5rem 0 1.5rem 3rem; counter-increment: stage; position: relative; }
@@ -142,6 +224,7 @@ const t = {
     .columns { grid-template-columns: minmax(0, 1fr); }
     aside { grid-column: 1; }
     li { padding-left: 0; }
+    .inline-feedback { inset-inline-start: 0; }
     li h2 { padding-left: 2.8rem; min-height: 2rem; }
     h1 { font-size: clamp(2rem, 7vw, 3rem); }
   }
