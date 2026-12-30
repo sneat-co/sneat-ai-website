@@ -6,7 +6,7 @@ import { MOMENTS } from '../src/data/moments.ts';
 import { SKILLS } from '../src/data/skills.ts';
 import { CAPABILITIES, STATUS_LABEL } from '../src/data/capabilities.ts';
 import { AGENTS } from '../src/data/agents.ts';
-import { IMAGES } from '../src/data/images.ts';
+import { IMAGES, PROMPT_SPINE } from '../src/data/images.ts';
 const dist = new URL('../dist/', import.meta.url);
 const read = (p) => readFileSync(new URL(p, dist), 'utf8');
 
@@ -240,18 +240,24 @@ test('the home page carries the hand-drawn relationship graph with an accessible
   assert.ok((graph.match(/<path /g) || []).length > 30, 'the graph has too few strokes to be double-drawn');
 });
 
-test('no placeholder prompt appears on more than one built page', () => {
-  // TODO(Task 5): tighten the remaining slots to "on exactly one page" once
-  // Task 5 has mounted every ImagePlaceholder. Until then a prompt may still
-  // legitimately appear nowhere; home-cta is already mounted, so it is exact.
+test('no image prompt or placeholder reaches a built page', () => {
   const htmlFiles = walk(distPath, '.html');
-  const pages = htmlFiles.map((f) => readFileSync(f, 'utf8'));
-  for (const slot of IMAGES) {
-    if (slot.real) continue;
-    const needle = slot.prompt.slice(0, 120);
-    const hits = pages.filter((h) => h.includes(needle)).length;
-    if (slot.id === 'home-cta') assert.equal(hits, 1, `the prompt for ${slot.id} appears on ${hits} pages, expected exactly one`);
-    else assert.ok(hits <= 1, `the prompt for ${slot.id} appears on ${hits} pages, expected at most one`);
+  assert.ok(htmlFiles.length > 5, 'found too few built pages to check');
+  for (const f of htmlFiles) {
+    const html = readFileSync(f, 'utf8');
+    assert.doesNotMatch(html, /image (placeholder|prompt)/i, `${f} shows an image placeholder`);
+    assert.ok(!html.includes(PROMPT_SPINE), `${f} shows an image-generation prompt`);
+  }
+});
+
+test('the home page closes on the kitchen illustration, with alt text and both formats built', () => {
+  const home = read('index.html');
+  const cta = home.slice(home.indexOf('id="cta"'));
+  assert.match(cta, /<img[^>]+src="\/img\/cta-kitchen\.jpg"/);
+  assert.match(cta, /<img[^>]+alt="[^"]{20,}"/);
+  for (const f of ['cta-kitchen.jpg', 'cta-kitchen.webp', 'cta-kitchen@800.jpg', 'cta-kitchen@800.webp']) {
+    const size = statSync(new URL(`img/${f}`, dist)).size;
+    assert.ok(size > 0 && size < 350 * 1024, `${f} is empty or over 350 KB`);
   }
 });
 

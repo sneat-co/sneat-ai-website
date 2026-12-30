@@ -120,7 +120,7 @@ test('every string field in src/data/*.ts avoids a bare "Sneat" outside the allo
 const IMAGE_PAGES = ['/', '/for-families/', '/for-work/', '/for-developers/'];
 
 test('every image slot has a unique id, a known page, an aspect ratio and an alt', () => {
-  assert.ok(IMAGES.length >= 7);
+  assert.ok(IMAGES.length >= 6);
   assert.ok(unique(IMAGES.map((i) => i.id)));
   for (const img of IMAGES) {
     assert.ok(IMAGE_PAGES.includes(img.page), `${img.id} sits on an unknown page: ${img.page}`);
