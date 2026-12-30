@@ -281,3 +281,37 @@ test('ChatGPT setup is reachable and includes connection and revocation details'
   assert.match(pageText(guide), /Business, Enterprise and Edu.*preview.*haven’t verified ChatGPT sign-in/);
   assert.match(pageText(guide), /Add custom MCP server.*OAuth.*Read only.*Allow access/);
 });
+
+test('ChatGPT step one renders exact copyable values in the instructions', () => {
+  const guide = read('chatgpt/index.html');
+  const step = guide.match(/<h2[^>]*>Create a plugin<\/h2>([\s\S]*?)<\/li>/)?.[1];
+  assert.ok(step, 'step one is missing');
+  const instructions = step.match(/<p\b[^>]*>([\s\S]*?)<\/p>/)?.[1];
+  assert.ok(instructions, 'the setup instructions are missing');
+  assert.match(pageText(instructions), /Name it Sneat App\s*\. Under Connection\s*, paste the server URL https:\/\/mcp\.sneat\.app\/mcp and choose OAuth\s*\./);
+
+  const links = [...instructions.matchAll(/<a\b([^>]*)>([^<]+)<\/a>/g)];
+  assert.equal(links.length, 1);
+  const [, linkAttributes, linkText] = links[0];
+  assert.equal(linkText, 'ChatGPT Plugins');
+  assert.match(linkAttributes, /href="https:\/\/chatgpt\.com\/plugins"/);
+  assert.match(linkAttributes, /target="_blank"/);
+  assert.match(linkAttributes, /rel="noopener noreferrer"/);
+  assert.doesNotMatch(guide, /href="https:\/\/mcp\.sneat\.app\/mcp"/);
+
+  const inlineCopies = [...instructions.matchAll(/<code\b([^>]*)>([^<]+)<\/code>\s*<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
+  const expected = [
+    ['mcp-plugin-name', 'Sneat App', 'Copy plugin name'],
+    ['mcp-server-url', 'https://mcp.sneat.app/mcp', 'Copy server URL'],
+  ];
+  assert.equal(inlineCopies.length, expected.length);
+  for (const [index, [id, value, label]] of expected.entries()) {
+    const [, codeAttributes, codeValue, buttonAttributes, icon] = inlineCopies[index];
+    assert.ok(codeAttributes.includes(`id="${id}"`));
+    assert.equal(codeValue, value);
+    assert.ok(buttonAttributes.includes(`data-copy-target="${id}"`));
+    assert.ok(buttonAttributes.includes(`aria-label="${label}"`));
+    assert.match(icon, /<svg\b[^>]*aria-hidden="true"/);
+  }
+  assert.match(step, /role="status"/);
+});
